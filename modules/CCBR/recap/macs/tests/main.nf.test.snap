@@ -1,48 +1,43 @@
 {
-    "hsapiens": {
-        "content": [
-            {
-                "0": [
-
-                ],
-                "recap": [
-
-                ]
-            }
-        ],
-        "meta": {
-            "nf-test": "0.9.1",
-            "nextflow": "24.10.3"
-        },
-        "timestamp": "2025-01-22T11:56:57.195032075"
-    },
-    "hsapiens stub": {
+    "stub creates a RECAP report": {
         "content": [
             {
                 "0": [
                     [
                         {
-                            "id": "test",
-                            "single_end": false
+                            "id": "test"
                         },
-                        "SPT5_T0_1_peaks.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "chip.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RECAP_MACS",
+                        "macs2",
+                        "2.2.9.1"
                     ]
                 ],
                 "recap": [
                     [
                         {
-                            "id": "test",
-                            "single_end": false
+                            "id": "test"
                         },
-                        "SPT5_T0_1_peaks.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "chip.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_macs2": [
+                    [
+                        "RECAP_MACS",
+                        "macs2",
+                        "2.2.9.1"
                     ]
                 ]
             }
         ],
+        "timestamp": "2026-12-22T16:52:17.950706",
         "meta": {
-            "nf-test": "0.9.1",
-            "nextflow": "24.10.3"
-        },
-        "timestamp": "2025-01-22T12:13:32.499838583"
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
     }
 }

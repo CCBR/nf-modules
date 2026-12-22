@@ -1,26 +1,27 @@
 process RECAP_MACS {
 
-    container 'nciccbr/recap:0.3.2'
+    label 'process_single'
+    container 'nciccbr/recap:0.3.0'
 
     input:
         tuple val(meta), path(chip), path(input)
 
     output:
-        tuple val(meta), path("${meta.id}/MACS_RECAP/*.xls"),                                        emit: recap
-        //tuple val(meta), path("${meta.id}/MACS_RECAP/${chip.baseName}.RECAP.bootstrap_1_peaks.bed"), emit: peaks
+        tuple val(meta), path("${meta.id}/MACS_RECAP/*.xls"), emit: recap
+        tuple val("${task.process}"), val('macs2'), eval('macs2 --version | sed "s/^macs2 //"'), topic: versions, emit: versions_macs2
+
+    when:
+        task.ext.when == null || task.ext.when
 
     script:
-    def args      = task.ext.args ?: '-b 1 -e 29 -s 20241211'
-    def outdir    = "${meta.id}"
-    def recap_out = "${outdir}/MACS_RECAP/${chip.baseName}.RECAP.bootstrap_1_peaks.xls"
-    //recap_bed = "${outdir}/MACS_RECAP/${chip.baseName}.RECAP.bootstrap_1_peaks.bed"
+    def args = task.ext.args ?: '-b 1 -e 31 -s 20241211'
     """
-    mkdir -p ${outdir}
+    mkdir -p "${meta.id}"
     RECAP_MACS.sh \\
-        -i ./ \\
-        -t ${chip} \\
-        -c ${input} \\
-        -o ${outdir} \\
+        -i "\$PWD" \\
+        -t "${chip}" \\
+        -c "${input}" \\
+        -o "\$PWD/${meta.id}" \\
         ${args}
     """
 

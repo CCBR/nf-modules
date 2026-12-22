@@ -14,45 +14,51 @@ tools:
       documentation: "https://github.com/theodorejperkins/RECAP"
       tool_dev_url: "https://github.com/theodorejperkins/RECAP"
       doi: "10.1093/bioinformatics/btz150"
-      licence:
-      identifier:
+      licence: ["MIT"]
 
 input:
-  - meta:
-      type: map
-      description: |
-        Groovy Map containing sample information
-        e.g. `[ id:'sample1' ]`
-  - chip:
-      type: file
-      description: ChIP-seq treatment bed file
-      pattern: "*.bed"
-  - input:
-      type: file
-      description: input/control bed file
-      pattern: "*.bed"
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - chip:
+        type: file
+        description: Stranded BED file of ChIP-seq treatment reads
+        pattern: "*.bed"
+    - input:
+        type: file
+        description: Stranded BED file of control reads
+        pattern: "*.bed"
 
 output:
-  - recap:
-      - meta:
+  recap:
+    - - meta:
           type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1', single_end:false ]`
-      - "*.xls":
+          description: Groovy map containing sample information
+      - "${meta.id}/MACS_RECAP/*.xls":
           type: file
-          description: RECAP xls output file
+          description: MACS2 peak table with RECAP and adjusted RECAP p-values
           pattern: "*.xls"
-      - "*.bed":
-          type: file
-          description: RECAP output file in bed format
-          pattern: "*.bed"
-
-  - versions:
-      - "versions.yml":
-          type: file
-          description: File containing software versions
-          pattern: "versions.yml"
+  versions_macs2:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - macs2:
+          type: string
+          description: Name of the tool
+      - 'macs2 --version | sed "s/^macs2 //"':
+          type: eval
+          description: Expression that returns the MACS2 version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - macs2:
+          type: string
+          description: Name of the tool
+      - 'macs2 --version | sed "s/^macs2 //"':
+          type: eval
+          description: Expression that returns the MACS2 version
 
 authors:
   - "@kelly-sovacool"
