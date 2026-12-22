@@ -2,12 +2,12 @@ nextflow_workflow {
 
     name "Test Subworkflow arriba"
     script "../main.nf"
-    workflow "arriba"
+    workflow "ARRIBA"
 
     tag "subworkflows"
     tag "subworkflows/arriba"
-    tag "star/align"
-    tag "arriba/arriba"
+    tag "subworkflows_CCBR"
+    tag "fusion/arriba"
     tag "samtools/sort"
     tag "arriba/visualisation"
 
@@ -36,10 +36,11 @@ nextflow_workflow {
                     [ id:'genome' ],
                     file("/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/gencode.v48.primary_assembly.annotation.gtf.reformat.gtf", checkIfExists: true)
                 ])
-                // Genome FASTA — bare path
-                input[3] = Channel.value(
+                // Genome FASTA — tuple [meta, file]
+                input[3] = Channel.value([
+                    [ id:'genome' ],
                     file("/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/GRCh38.d1.vd1.fa", checkIfExists: true)
-                )
+                ])
                 // Fusion blacklist — use sjdb_placeholder as a stand-in so the blacklist gate fires
                 input[4] = Channel.value(
                     file("/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz", checkIfExists: true)

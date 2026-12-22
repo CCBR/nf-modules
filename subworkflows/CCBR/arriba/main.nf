@@ -1,12 +1,11 @@
-include { FUSION_ARRIBA                             } from '../../../modules/CCBR/fusion_arriba/main.nf'
-include { SAMTOOLS_SORT as SAMTOOLS_SORT_ARRIBA    } from '../../../modules/CCBR/samtools/sort/main.nf'
-include { ARRIBA_VISUALISATION                     } from '../../../modules/nf-core/arriba/visualisation/main.nf'
+include { FUSION_ARRIBA                         } from '../../../modules/CCBR/fusion/arriba/main.nf'
+include { SAMTOOLS_SORT as SAMTOOLS_SORT_ARRIBA } from '../../../modules/CCBR/samtools/sort/main.nf'
+include { ARRIBA_VISUALISATION                  } from '../../../modules/CCBR/arriba/visualisation/main.nf'
 
 // Arriba gene-fusion calling subworkflow.
 //
 // Mirrors the paired-end `arriba` Snakemake rule from RENEE:
-//   1. STAR alignment with Arriba chimeric-detection parameters
-//      (--twopassMode Basic, all --chim* flags — see modules.config STAR_ALIGN_ARRIBA block).
+//   1. STAR alignment with Arriba chimeric-detection parameters.
 //   2. Arriba fusion calling on the unsorted chimeric BAM.
 //   3. samtools sort + index of the chimeric BAM (required for visualisation).
 //   4. draw_fusions.R figure generation via ARRIBA_VISUALISATION.
@@ -15,7 +14,7 @@ include { ARRIBA_VISUALISATION                     } from '../../../modules/nf-c
 // cytobands and protein_domains are optional; visualisation degrades gracefully
 // when they are absent (flags are omitted from the draw_fusions.R call).
 
-workflow arriba {
+workflow ARRIBA {
 
     take:
         ch_reads            // channel: [ val(meta), path(reads) ]         trimmed FASTQ reads (paired-end)
@@ -52,11 +51,13 @@ workflow arriba {
             }
             .set { ch_fusion_arriba_inputs }
 
+        // Share the genome annotation between fusion calling and visualization.
+        ch_gtf = ch_genes_gtf.first()
         FUSION_ARRIBA(
             ch_fusion_arriba_inputs.reads_in,
-            ch_fasta,
-            ch_genes_gtf,
-            ch_star_index,
+            ch_fasta.first(),
+            ch_gtf,
+            ch_star_index.first(),
             ch_fusion_arriba_inputs.blacklist_in
         )
 
@@ -70,19 +71,21 @@ workflow arriba {
             .join( FUSION_ARRIBA.out.fusions )
 
         // Wrap optional reference paths as tuples for ARRIBA_VISUALISATION.
-        // Falls back to a null-meta empty tuple so the process flag is omitted
-        // when the reference file is absent.
+        // Use value channels so every sample gets the same references,
+        // including the empty-tuple fallback when a file is absent.
         ch_prot_vis = ch_protein_domains
             .map { pd -> [ [id: 'reference'], pd ] }
             .ifEmpty( [ [id: 'null'], [] ] )
+            .first()
 
         ch_cyto_vis = ch_cytobands
             .map { cb -> [ [id: 'reference'], cb ] }
             .ifEmpty( [ [id: 'null'], [] ] )
+            .first()
 
         ARRIBA_VISUALISATION(
             ch_vis_input,
-            ch_genes_gtf,
+            ch_gtf,
             ch_prot_vis,
             ch_cyto_vis
         )

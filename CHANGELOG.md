@@ -1,10 +1,18 @@
 ## nf-modules development version
 
+### New modules
+
+- Add `fusion/arriba` for paired-end gene-fusion detection. (#78, @kelly-sovacool)
+- Add `arriba/visualisation` to plot fusion calls as PDFs. (#78, @kelly-sovacool)
+
+### New subworkflows
+
+- Add `arriba` to call fusions, sort and index the chimeric BAM, and render fusion plots. (#78, @kelly-sovacool)
+
 ## nf-modules 0.2.0
 
 ### New modules
 
-- fusion_arriba
 - bedops/bedmap (#37)
 - bedtools/map (#37)
 - bedtools/merge (#37,#39)

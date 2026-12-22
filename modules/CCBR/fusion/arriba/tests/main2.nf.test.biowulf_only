@@ -5,8 +5,8 @@ nextflow_process {
     process "FUSION_ARRIBA"
 
     tag "modules"
-    tag "modules_local"
-    tag "fusion_arriba"
+    tag "modules_CCBR"
+    tag "fusion/arriba"
 
     test("fusion_arriba full - biowulf") {
 

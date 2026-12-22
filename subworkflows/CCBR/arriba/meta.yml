@@ -7,7 +7,8 @@ description: |
   unsorted BAM, (3) samtools sort + index of the chimeric BAM, and
   (4) draw_fusions.R visualisation. The subworkflow is gated on the
   blacklist channel — if no blacklist is supplied all steps are skipped.
-  Single-end reads are excluded. cytobands and protein_domains are optional.
+  Single-end reads are excluded. Reference inputs supply one genome shared
+  by all samples. Cytobands and protein domains are optional.
 keywords:
   - fusion
   - gene-fusion
@@ -15,8 +16,7 @@ keywords:
   - star
   - rna-seq
 components:
-  - star/align
-  - arriba/arriba
+  - fusion/arriba
   - samtools/sort
   - arriba/visualisation
 input:
@@ -40,8 +40,8 @@ input:
   - ch_fasta:
       type: file
       description: |
-        Genome FASTA file (bare path; wrapped internally to a meta tuple).
-        Structure: path(fasta)
+        Genome FASTA file.
+        Structure: [ val(meta4), path(fasta) ]
       pattern: "*.{fa,fasta,fa.gz,fasta.gz}"
   - ch_blacklist:
       type: file

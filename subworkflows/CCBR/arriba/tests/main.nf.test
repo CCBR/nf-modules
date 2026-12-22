@@ -2,12 +2,12 @@ nextflow_workflow {
 
     name "Test Subworkflow arriba"
     script "../main.nf"
-    workflow "arriba"
+    workflow "ARRIBA"
 
     tag "subworkflows"
     tag "subworkflows/arriba"
-    tag "star/align"
-    tag "arriba/arriba"
+    tag "subworkflows_CCBR"
+    tag "fusion/arriba"
     tag "samtools/sort"
     tag "arriba/visualisation"
 
@@ -20,30 +20,31 @@ nextflow_workflow {
             workflow {
                 """
                 // Paired-end trimmed reads
-                input[0] = Channel.of([
-                    [ id:'test', single_end:false ],
-                    [
-                        file("${projectDir}/tests/test_data/arriba/read.R1.fastq.gz", checkIfExists: true),
-                        file("${projectDir}/tests/test_data/arriba/read.R2.fastq.gz", checkIfExists: true)
-                    ]
-                ])
+                def reads = [
+                    file(params.test_data['homo_sapiens']['illumina']['test_rnaseq_1_fastq_gz'], checkIfExists: true),
+                    file(params.test_data['homo_sapiens']['illumina']['test_rnaseq_2_fastq_gz'], checkIfExists: true)
+                ]
+                input[0] = Channel.of(
+                    [[id:'test', single_end:false], reads],
+                    [[id:'test2', single_end:false], reads]
+                )
                 // STAR genome index — tuple [meta, dir]
                 input[1] = Channel.of([
                     [ id:'genome' ],
-                    file("${projectDir}/tests/test_data/hg38_stub/star_index", checkIfExists: true)
+                    file("${projectDir}/modules/CCBR/fusion/arriba/tests/test_data/star_index", checkIfExists: true)
                 ])
                 // Annotation GTF — tuple [meta, file]
                 input[2] = Channel.of([
                     [ id:'genome' ],
-                    file("${projectDir}/tests/test_data/hg38_stub/genes.gtf", checkIfExists: true)
+                    file(params.test_data['homo_sapiens']['genome']['genome_gtf'], checkIfExists: true)
                 ])
                 // Genome FASTA — tuple [meta, file]
                 input[3] = Channel.of([
                     [ id:'genome' ],
-                    file("${projectDir}/tests/test_data/hg38_stub/genome.fa", checkIfExists: true)
+                    file(params.test_data['homo_sapiens']['genome']['genome_fasta'], checkIfExists: true)
                 ])
                 // Fusion blacklist
-                input[4] = Channel.of(file("${projectDir}/tests/test_data/hg38_stub/arriba_blacklist.tsv", checkIfExists: true))
+                input[4] = Channel.value(file(params.test_data['homo_sapiens']['genome']['genome_annotated_interval_tsv'], checkIfExists: true))
                 // known_fusions, cytobands, protein_domains — all optional / absent
                 input[5] = Channel.empty()
                 input[6] = Channel.empty()
@@ -55,6 +56,7 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
+                { assert workflow.out.pdf.collect { meta, pdf -> meta.id }.sort() == ['test', 'test2'] },
                 { assert snapshot(workflow.out).match() }
             )
         }
