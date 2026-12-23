@@ -429,9 +429,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#contributing-to-nf-modules" id="toc-contributing-to-nf-modules" class="nav-link active" data-scroll-target="#contributing-to-nf-modules">Contributing to nf-modules</a>
   <ul class="collapse">
-  <li><a href="#unit-tests" id="toc-unit-tests" class="nav-link" data-scroll-target="#unit-tests">Unit tests</a></li>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start">Before you start</a>
+  <ul class="collapse">
+  <li><a href="#check-that-your-component-is-new" id="toc-check-that-your-component-is-new" class="nav-link" data-scroll-target="#check-that-your-component-is-new">Check that your component is new</a></li>
+  <li><a href="#set-up-your-tools" id="toc-set-up-your-tools" class="nav-link" data-scroll-target="#set-up-your-tools">Set up your tools</a></li>
+  </ul></li>
+  <li><a href="#create-a-module-or-subworkflow" id="toc-create-a-module-or-subworkflow" class="nav-link" data-scroll-target="#create-a-module-or-subworkflow">Create a module or subworkflow</a></li>
+  <li><a href="#write-tests" id="toc-write-tests" class="nav-link" data-scroll-target="#write-tests">Write tests</a></li>
+  <li><a href="#lint-your-code" id="toc-lint-your-code" class="nav-link" data-scroll-target="#lint-your-code">Lint your code</a></li>
   <li><a href="#pre-commit-hooks" id="toc-pre-commit-hooks" class="nav-link" data-scroll-target="#pre-commit-hooks">Pre-commit hooks</a></li>
   <li><a href="#changelog" id="toc-changelog" class="nav-link" data-scroll-target="#changelog">Changelog</a></li>
+  <li><a href="#open-a-pull-request" id="toc-open-a-pull-request" class="nav-link" data-scroll-target="#open-a-pull-request">Open a pull request</a></li>
   <li><a href="#vs-code-extensions" id="toc-vs-code-extensions" class="nav-link" data-scroll-target="#vs-code-extensions">VS code extensions</a></li>
   </ul></li>
   </ul>
@@ -446,25 +454,80 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="contributing-to-nf-modules" class="level1">
 <h1>Contributing to nf-modules</h1>
-<p>Create a new module with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nf-core</span> modules create</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Follow the prompts to name the module, set author information, etc. Then edit the <code>meta.yml</code> and <code>main.nf</code> files as needed.</p>
-<section id="unit-tests" class="level2">
-<h2 class="anchored" data-anchor-id="unit-tests">Unit tests</h2>
-<p>Once you’ve written or updated a module under <code>modules/CCBR/[module-name]</code> and a test workflow under <code>tests/modules/CCBR/[module-name]</code>, then use nf-core tools to automatically create a test YAML file with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nf-core</span> modules create-test-yml <span class="pp">[</span><span class="ss">module</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span> <span class="at">--run-tests</span> <span class="at">--force</span> <span class="at">--no-prompts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Add the module to <code>tests/config/pytest_modules.yml</code></p>
-<p>Run the tests with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">PROFILE</span><span class="op">=</span>docker <span class="ex">nf-core</span> modules test <span class="pp">[</span><span class="ss">module</span><span class="pp">-</span><span class="ss">name</span><span class="pp">]</span> <span class="at">--no-prompts</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This repository holds Nextflow modules and subworkflows that CCBR pipelines share. A <strong>module</strong> wraps a single process, usually one tool or script. A <strong>subworkflow</strong> chains several modules together. The layout follows <a href="https://github.com/nf-core/modules">nf-core/modules</a>, so pipelines can install our components with nf-core tools.</p>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<section id="check-that-your-component-is-new" class="level3">
+<h3 class="anchored" data-anchor-id="check-that-your-component-is-new">Check that your component is new</h3>
+<p>New CCBR modules and subworkflows must differ from what nf-core already provides. The only exception is an unchanged nf-core module needed by a subworkflow in this repository. Keep those copies under <code>modules/nf-core</code>. Search the <a href="https://nf-co.re/modules">nf-core modules</a> and <a href="https://nf-co.re/subworkflows">subworkflows</a> pages, or run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run nf-core modules list remote <span class="op">&lt;</span>tool<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If your pipeline only needs an existing nf-core component, install it from nf-core instead of copying it here. If you’re adapting an nf-core module (for example, using a CCBR container or adding an output), that’s fine. Say what you changed in the module’s <code>meta.yml</code> description, and add a link to the original nf-core code in the “References” section of the README.</p>
+<p>Also check <a href="../modules/CCBR">modules/CCBR</a> and <a href="../subworkflows/CCBR">subworkflows/CCBR</a> so you don’t duplicate one of ours.</p>
+</section>
+<section id="set-up-your-tools" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-your-tools">Set up your tools</h3>
+<p>We use <a href="https://pixi.sh">Pixi</a> on Apple Silicon and Linux x86-64 (including Biowulf) to install the right versions of Nextflow, nf-core tools, and nf-test. After <a href="https://pixi.sh/latest/#installation">installing a current release of Pixi</a>, run commands from the repository root with <code>pixi run &lt;command&gt;</code>. The default environment includes nf-core tools, nf-test, and documentation dependencies. To run tests, use Docker, Podman (<code>--profile podman</code>), or Apptainer (<code>--profile apptainer</code>).</p>
+<section id="on-biowulf" class="level4">
+<h4 class="anchored" data-anchor-id="on-biowulf">On Biowulf</h4>
+<p>Install a current Pixi release in your user account; Biowulf’s <code>pixi/0.40.3</code> module cannot read this repository’s lockfile. Run tests on a compute node, not the login node. For a small test, start an <a href="https://hpc.nih.gov/docs/userguide.html#int">interactive job</a> with <code>sinteractive --cpus-per-task=4 --mem=10g</code>. On the compute node, load <a href="https://hpc.nih.gov/apps/apptainer.html">Apptainer</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load apptainer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>--profile apptainer</code> instead of <code>--profile docker</code> in the test commands below.</p>
+</section>
+</section>
+</section>
+<section id="create-a-module-or-subworkflow" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-module-or-subworkflow">Create a module or subworkflow</h2>
+<ol type="1">
+<li><p>Create a new branch for your work.</p></li>
+<li><p>Generate the files from the nf-core template:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run nf-core modules create <span class="op">&lt;</span>tool<span class="op">&gt;</span>/<span class="op">&lt;</span>subtool<span class="op">&gt;</span> --author @<span class="op">&lt;</span>your-github-username<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For a subworkflow, use <code>pixi run nf-core subworkflows create &lt;name&gt; --author @&lt;your-github-username&gt;</code> instead. The template puts your files in <code>modules/CCBR/&lt;tool&gt;/&lt;subtool&gt;/</code> or <code>subworkflows/CCBR/&lt;name&gt;/</code>. Every module a subworkflow uses must also be in this repository. If one is missing, add it in the same pull request. Put custom or adapted modules under <code>modules/CCBR</code> and unchanged nf-core dependencies under <code>modules/nf-core</code>.</p></li>
+<li><p>Edit <code>main.nf</code>. Set a <code>container</code> with a pinned version tag (not <code>latest</code>), such as one of the <code>nciccbr/*</code> images from <a href="https://github.com/CCBR/dockers2">CCBR/dockers2</a>. The container is the preferred way to run the module. If you also want to support Conda, you can keep the <code>conda</code> line and its environment file.</p></li>
+<li><p>Fill in <code>meta.yml</code> with a description, keywords, the tools used, and every input and output. This file is used to build the <a href="https://ccbr.github.io/nf-modules/">documentation website</a>.</p></li>
+</ol>
+<p><a href="../modules/CCBR/custom/bed2saf">modules/CCBR/custom/bed2saf</a> is a good, small example to copy from.</p>
+</section>
+<section id="write-tests" class="level2">
+<h2 class="anchored" data-anchor-id="write-tests">Write tests</h2>
+<p>Every new module and subworkflow needs tests written with <a href="https://www.nf-test.com/">nf-test</a>. Put them in a <code>tests/</code> folder next to <code>main.nf</code>:</p>
+<pre class="text"><code>modules/CCBR/custom/bed2saf/
+├── main.nf
+├── meta.yml
+└── tests/
+    ├── main.nf.test
+    └── main.nf.test.snap</code></pre>
+<p>Your <code>main.nf.test</code> should include:</p>
+<ul>
+<li>tags for the component, such as <code>modules</code>, <code>modules_CCBR</code>, <code>custom</code>, and <code>custom/bed2saf</code>. Our automated tests use these tags to find which tests to run.</li>
+<li>a test that runs on small example data and saves a snapshot of the outputs</li>
+<li>a stub test (<code>options "-stub-run"</code>) that checks the <code>stub:</code> block in <code>main.nf</code></li>
+</ul>
+<p>For example data, use the nf-core test datasets listed in <a href="../tests/config/test_data.config">tests/config/test_data.config</a>, for example <code>params.test_data['sarscov2']['genome']['test_bed']</code>. If you need your own files, keep them tiny, add them under <a href="../data">data/</a>, and load them with <code>file("${baseDir}/data/&lt;path&gt;")</code>. Never commit real patient data.</p>
+<p>Run the tests and create the snapshot file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run nf-test test <span class="at">--tag</span> <span class="op">&lt;</span>tool<span class="op">&gt;</span>/<span class="op">&lt;</span>subtool<span class="op">&gt;</span> --profile docker <span class="at">--update-snapshot</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <code>main.nf.test.snap</code> and check that the outputs look right. Then run the same command without <code>--update-snapshot</code> to make sure the results are the same each time. Commit the <code>.snap</code> file along with your test.</p>
+<p>Older components have pytest-workflow tests in the top-level <a href="../tests">tests/</a> folder. Don’t add new tests there.</p>
+</section>
+<section id="lint-your-code" class="level2">
+<h2 class="anchored" data-anchor-id="lint-your-code">Lint your code</h2>
+<p>nf-core tools checks that your component follows the expected structure:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run nf-core modules lint <span class="op">&lt;</span>tool<span class="op">&gt;</span>/<span class="op">&lt;</span>subtool<span class="op">&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run nf-core subworkflows lint <span class="op">&lt;</span>name<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Fix any failures before opening a pull request.</p>
 </section>
 <section id="pre-commit-hooks" class="level2">
 <h2 class="anchored" data-anchor-id="pre-commit-hooks">Pre-commit hooks</h2>
 <p>Pre-commit can automatically format your code, check for spelling errors, etc. every time you commit.</p>
 <p>Install <a href="https://pre-commit.com/#installation">pre-commit</a> if you haven’t already, then run <code>pre-commit install</code> to install the hooks specified in <code>.pre-commit-config.yaml</code>. Pre-commit will run the hooks every time you commit.</p>
+<p>Commit messages must follow <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>, for example <code>feat: create custom/bed2saf module</code>.</p>
 </section>
 <section id="changelog" class="level2">
 <h2 class="anchored" data-anchor-id="changelog">Changelog</h2>
-<p>Keep the changelog up to date with all notable changes in <code>CHANGELOG.md</code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p>Keep the changelog up to date with all notable changes in <code>CHANGELOG.md</code><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Add new modules and subworkflows under the development version heading with your pull request number, for example <code>- custom/bed2saf (#50)</code>.</p>
+</section>
+<section id="open-a-pull-request" class="level2">
+<h2 class="anchored" data-anchor-id="open-a-pull-request">Open a pull request</h2>
+<p>Open a pull request into <code>main</code> and fill out every section of the template. Explain what the component does and how it differs from nf-core. GitHub Actions will lint and test your component, and a CCBR team member will review it.</p>
 </section>
 <section id="vs-code-extensions" class="level2">
 <h2 class="anchored" data-anchor-id="vs-code-extensions">VS code extensions</h2>
