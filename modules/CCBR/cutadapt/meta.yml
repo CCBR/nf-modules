@@ -1,46 +1,74 @@
 name: cutadapt
-description: Perform adapter/quality trimming on sequencing reads. Adapted from the nf-core cutadapt module.
+description: |
+  Trim adapters and low-quality bases. Adapted from the nf-core Cutadapt
+  module to use the CCBR adapter bundle and default trimming settings.
+  The default minimum read length is 20 bases. Set `ext.args2` to replace the
+  minimum-length flag (e.g. `-m 35` for single-end or `-m 35:35` for paired-end),
+  or set `ext.args` to replace the default trimming flags entirely.
 keywords:
   - trimming
   - adapter trimming
   - adapters
   - quality trimming
 tools:
-  - cuatadapt:
+  - cutadapt:
       description: |
         Cutadapt finds and removes adapter sequences, primers, poly-A tails and other types of unwanted sequence from your high-throughput sequencing reads.
+      homepage: https://cutadapt.readthedocs.io/
       documentation: https://cutadapt.readthedocs.io/en/stable/index.html
       doi: 10.14806/ej.17.1.200
       licence: ["MIT"]
 input:
-  - meta:
-      type: map
-      description: |
-        Groovy Map containing sample information
-        e.g. [ id:'test', single_end:false ]
-  - reads:
-      type: file
-      description: |
-        List of input FastQ files of size 1 and 2 for single-end and paired-end data,
-        respectively.
+  - - meta:
+        type: map
+        description: Sample metadata, including `id` and `single_end`.
+    - reads:
+        type: file
+        description: One or two input FASTQ files for single-end or paired-end data.
+        pattern: "*.fastq.gz"
 output:
-  - meta:
-      type: map
-      description: |
-        Groovy Map containing sample information
-        e.g. [ id:'test', single_end:false ]
-  - reads:
-      type: file
-      description: The trimmed/modified fastq reads
-      pattern: "*fastq.gz"
-  - log:
-      type: file
-      description: cuatadapt log file
-      pattern: "*cutadapt.log"
-  - versions:
-      type: file
-      description: File containing software versions
-      pattern: "versions.yml"
+  reads:
+    - - meta:
+          type: map
+          description: Sample metadata.
+      - "*.trim.fastq.gz":
+          type: file
+          description: Trimmed FASTQ reads.
+          pattern: "*.trim.fastq.gz"
+  log:
+    - - meta:
+          type: map
+          description: Sample metadata.
+      - "*.log":
+          type: file
+          description: Cutadapt report and diagnostics.
+          pattern: "*.cutadapt.log"
+  versions:
+    - versions.yml:
+        type: file
+        description: Cutadapt version file for existing callers.
+        pattern: "versions.yml"
+  versions_cutadapt:
+    - - ${task.process}:
+          type: string
+          description: Process name.
+      - cutadapt:
+          type: string
+          description: Tool name.
+      - cutadapt --version:
+          type: eval
+          description: Cutadapt version.
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name.
+      - cutadapt:
+          type: string
+          description: Tool name.
+      - cutadapt --version:
+          type: eval
+          description: Cutadapt version.
 authors:
   - "@kelly-sovacool"
 maintainers:
