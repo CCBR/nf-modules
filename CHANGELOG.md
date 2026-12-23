@@ -2,7 +2,7 @@
 
 ### New modules
 
-- Add `fusion/arriba` for paired-end gene-fusion detection. (#78, @kelly-sovacool)
+- Add `fusion/arriba` for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)
 - Add `arriba/visualisation` to plot fusion calls as PDFs. (#78, @kelly-sovacool)
 
 ### New subworkflows
