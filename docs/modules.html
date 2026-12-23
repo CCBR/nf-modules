@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -40,16 +40,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-36b0b5132996e368dba5a78941f6c871.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-1264561899751238a4e6ab59fdc6453a.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-2468e72ddfe7c587df4c87f6e6f42a69.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-cfe59c803710652ce1a56a0517fdf40c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-328cc98e4c900da92c478d59a707ff38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-9d22ea8fe4a2e16f24e3039cd1a89722.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-36bca7c460a3ab7dbe9c3b1f5157e015.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-57cdb2b1e5b8d67cf51323a04d97c6e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -99,12 +100,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -139,7 +134,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-dark"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -162,6 +157,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -191,13 +187,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -289,6 +291,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -303,15 +306,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">nf-modules</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -367,8 +369,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -394,9 +397,9 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(23)</span></div><div class="category" data-category="YWRhcHRlciUyMHRyaW1taW5n">adapter trimming <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YWRhcHRlcnM=">adapters <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YWxpZ25tZW50">alignment <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YW5ub3RhdGlvbg==">annotation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmFt">bam <span class="quarto-category-count">(5)</span></div><div class="category" data-category="YmFtMmZx">bam2fq <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmVk">bed <span class="quarto-category-count">(7)</span></div><div class="category" data-category="YmVkbWFw">bedmap <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmVkb3Bz">bedops <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmVkdG9vbHM=">bedtools <span class="quarto-category-count">(4)</span></div><div class="category" data-category="YmlvcHl0aG9u">biopython <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YnJvYWRQZWFr">broadPeak <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Yndh">bwa <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2F0">cat <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y2hpcHNlcQ==">chipseq <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Y2hyb21vc29tZQ==">chromosome <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29uY2F0ZW5hdGU=">concatenate <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y29uc2Vuc3Vz">consensus <span class="quarto-category-count">(4)</span></div><div class="category" data-category="Y291bnRz">counts <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y3JhbQ==">cram <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZWZmZWN0aXZlJTIwZ2Vub21lJTIwc2l6ZQ==">effective genome size <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmFzdGE=">fasta <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmFzdHE=">fastq <span class="quarto-category-count">(5)</span></div><div class="category" data-category="ZmlsdGVy">filter <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Vub21l">genome <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Vub21pY3M=">genomics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Zm">gff <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z3ppcA==">gzip <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW5kZXg=">index <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW50ZXJ2YWxz">intervals <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ay1tZXI=">k-mer <span class="quarto-category-count">(1)</span></div><div class="category" data-category="a2htZXI=">khmer <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFw">map <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bWFwcGluZw==">mapping <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWVt">mem <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWVyZ2U=">merge <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bm9ybWFsaXphdGlvbg==">normalization <span class="quarto-category-count">(2)</span></div><div class="category" data-category="b3ZlcmxhcHBlZCUyMGJlZA==">overlapped bed <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGVha3M=">peaks <span class="quarto-category-count">(5)</span></div><div class="category" data-category="cGljYXJk">picard <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cXVhbGl0eSUyMHRyaW1taW5n">quality trimming <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVmZXJlbmNl">reference <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2Fm">saf <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2Ft">sam <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2FtdG9vbHM=">samtools <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c2ljZXI=">sicer <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c29ydA==">sort <span class="quarto-category-count">(3)</span></div><div class="category" data-category="c3RhdHM=">stats <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHJpbW1pbmc=">trimming <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dmNm">vcf <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(25)</span></div><div class="category" data-category="YWRhcHRlciUyMHRyaW1taW5n">adapter trimming <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YWRhcHRlcnM=">adapters <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YWxpZ25tZW50">alignment <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YW5ub3RhdGlvbg==">annotation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YXJyaWJh">arriba <span class="quarto-category-count">(2)</span></div><div class="category" data-category="YmFt">bam <span class="quarto-category-count">(5)</span></div><div class="category" data-category="YmFtMmZx">bam2fq <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmVk">bed <span class="quarto-category-count">(7)</span></div><div class="category" data-category="YmVkbWFw">bedmap <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmVkb3Bz">bedops <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YmVkdG9vbHM=">bedtools <span class="quarto-category-count">(4)</span></div><div class="category" data-category="YmlvcHl0aG9u">biopython <span class="quarto-category-count">(1)</span></div><div class="category" data-category="YnJvYWRQZWFr">broadPeak <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Yndh">bwa <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y2F0">cat <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y2hpcHNlcQ==">chipseq <span class="quarto-category-count">(5)</span></div><div class="category" data-category="Y2hyb21vc29tZQ==">chromosome <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y29uY2F0ZW5hdGU=">concatenate <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Y29uc2Vuc3Vz">consensus <span class="quarto-category-count">(4)</span></div><div class="category" data-category="Y291bnRz">counts <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y3JhbQ==">cram <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZWZmZWN0aXZlJTIwZ2Vub21lJTIwc2l6ZQ==">effective genome size <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmFzdGE=">fasta <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmFzdHE=">fastq <span class="quarto-category-count">(5)</span></div><div class="category" data-category="ZmlsdGVy">filter <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZnVzaW9u">fusion <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZnVzaW9uJTIwZGV0ZWN0aW9u">fusion detection <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2VuZSUyMGZ1c2lvbg==">gene fusion <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Vub21l">genome <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Vub21pY3M=">genomics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z2Zm">gff <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z3ppcA==">gzip <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW5kZXg=">index <span class="quarto-category-count">(1)</span></div><div class="category" data-category="aW50ZXJ2YWxz">intervals <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ay1tZXI=">k-mer <span class="quarto-category-count">(1)</span></div><div class="category" data-category="a2htZXI=">khmer <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFw">map <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bWFwcGluZw==">mapping <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWVt">mem <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWVyZ2U=">merge <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bm9ybWFsaXphdGlvbg==">normalization <span class="quarto-category-count">(2)</span></div><div class="category" data-category="b3ZlcmxhcHBlZCUyMGJlZA==">overlapped bed <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGVha3M=">peaks <span class="quarto-category-count">(5)</span></div><div class="category" data-category="cGljYXJk">picard <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cHl0aG9u">python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cXVhbGl0eSUyMHRyaW1taW5n">quality trimming <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cmVmZXJlbmNl">reference <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Uk5BLXNlcQ==">RNA-seq <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c2Fm">saf <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2Ft">sam <span class="quarto-category-count">(4)</span></div><div class="category" data-category="c2FtdG9vbHM=">samtools <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c2ljZXI=">sicer <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c29ydA==">sort <span class="quarto-category-count">(3)</span></div><div class="category" data-category="U1RBUg==">STAR <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c3RhdHM=">stats <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHJpbW1pbmc=">trimming <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dmNm">vcf <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dmlzdWFsaXNhdGlvbg==">visualisation <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -415,8 +418,32 @@ window.Quarto = {
     </div>
 </div>
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="YmVkb3BzJTJDYmVkbWFwJTJDYmVkJTJDaW50ZXJ2YWxz" data-listing-file-modified-sort="1791819253366" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/bedops_bedmap.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="0" data-categories="dmlzdWFsaXNhdGlvbiUyQ2FycmliYSUyQ2Z1c2lvbiUyQ1JOQS1zZXE=" data-listing-file-modified-sort="1798047715134" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/arriba_visualisation.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+arriba_visualisation
+</h5>
+<div class="card-subtitle listing-subtitle">
+Render gene-fusion calls as a PDF with Arriba. Adapted from nf-core/modules.
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('dmlzdWFsaXNhdGlvbg=='); return false;">visualisation</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YXJyaWJh'); return false;">arriba</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZnVzaW9u'); return false;">fusion</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Uk5BLXNlcQ=='); return false;">RNA-seq</div>
+
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-categories="YmVkb3BzJTJDYmVkbWFwJTJDYmVkJTJDaW50ZXJ2YWxz" data-listing-file-modified-sort="1798047715140" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/bedops_bedmap.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -439,8 +466,8 @@ The bedmap program is used to retrieve and process signal or other features over
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="YmVkJTJDdmNmJTJDZ2ZmJTJDbWFwJTJDYmVkdG9vbHM=" data-listing-file-modified-sort="1791819253297" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/bedtools_map.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="2" data-categories="YmVkJTJDdmNmJTJDZ2ZmJTJDbWFwJTJDYmVkdG9vbHM=" data-listing-file-modified-sort="1798047715175" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/bedtools_map.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -465,8 +492,8 @@ Allows one to screen for overlaps between two sets of genomic features. Adapted 
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="YmVkJTJDbWVyZ2UlMkNiZWR0b29scyUyQ292ZXJsYXBwZWQlMjBiZWQ=" data-listing-file-modified-sort="1791819253305" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/bedtools_merge.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="3" data-categories="YmVkJTJDbWVyZ2UlMkNiZWR0b29scyUyQ292ZXJsYXBwZWQlMjBiZWQ=" data-listing-file-modified-sort="1798047715169" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/bedtools_merge.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -489,8 +516,8 @@ combines overlapping or “book-ended” features in an interval file into a sin
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="YmVkJTJDc29ydCUyQ2JlZHRvb2xzJTJDY2hyb21vc29tZQ==" data-listing-file-modified-sort="1791819253311" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/bedtools_sort.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="4" data-categories="YmVkJTJDc29ydCUyQ2JlZHRvb2xzJTJDY2hyb21vc29tZQ==" data-listing-file-modified-sort="1798047715161" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/bedtools_sort.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -513,8 +540,8 @@ Sorts a feature file by chromosome and other criteria. Adapted from https://gith
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="aW5kZXglMkNmYXN0YSUyQ2dlbm9tZSUyQ3JlZmVyZW5jZQ==" data-listing-file-modified-sort="1791819253345" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/bwa_index.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="5" data-categories="aW5kZXglMkNmYXN0YSUyQ2dlbm9tZSUyQ3JlZmVyZW5jZQ==" data-listing-file-modified-sort="1798047715038" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/bwa_index.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -537,8 +564,8 @@ Create BWA index for reference genome. Adapted from the nf-core bwa index module
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="bWVtJTJDYndhJTJDYWxpZ25tZW50JTJDbWFwJTJDZmFzdHElMkNiYW0lMkNzYW0=" data-listing-file-modified-sort="1791819253340" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/bwa_mem.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="6" data-categories="bWVtJTJDYndhJTJDYWxpZ25tZW50JTJDbWFwJTJDZmFzdHElMkNiYW0lMkNzYW0=" data-listing-file-modified-sort="1798047715033" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/bwa_mem.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -567,8 +594,8 @@ Performs fastq alignment to a fasta reference using BWA. Adapted from the nf-cor
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="Y29uY2F0ZW5hdGUlMkNnemlwJTJDY2F0" data-listing-file-modified-sort="1791819253285" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/cat_cat.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="7" data-categories="Y29uY2F0ZW5hdGUlMkNnemlwJTJDY2F0" data-listing-file-modified-sort="1798047715042" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/cat_cat.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -589,8 +616,8 @@ A module for concatenation of gzipped or uncompressed files. Adapted from the nf
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="Y2F0JTJDZmFzdHElMkNjb25jYXRlbmF0ZQ==" data-listing-file-modified-sort="1791819253290" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/cat_fastq.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="8" data-categories="Y2F0JTJDZmFzdHElMkNjb25jYXRlbmF0ZQ==" data-listing-file-modified-sort="1798047715047" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/cat_fastq.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -611,8 +638,8 @@ Concatenates fastq files. Adapted from the nf-core cat module https://github.com
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="8" data-categories="c2ljZXIlMkNwZWFrcyUyQ2NoaXBzZXElMkNiZWQlMkNicm9hZFBlYWs=" data-listing-file-modified-sort="1791819253256" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/convert_sicer.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="9" data-categories="c2ljZXIlMkNwZWFrcyUyQ2NoaXBzZXElMkNiZWQlMkNicm9hZFBlYWs=" data-listing-file-modified-sort="1798047715075" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/convert_sicer.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -637,8 +664,8 @@ convert_sicer
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="9" data-categories="YmFtMmZxJTJDc2FtdG9vbHMlMkNmYXN0cSUyQ3BpY2FyZA==" data-listing-file-modified-sort="1791819253247" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_bam2fastq.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="10" data-categories="YmFtMmZxJTJDc2FtdG9vbHMlMkNmYXN0cSUyQ3BpY2FyZA==" data-listing-file-modified-sort="1798047715081" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_bam2fastq.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -661,8 +688,8 @@ custom_bam2fastq
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="10" data-categories="YmVkJTJDc2FmJTJDYW5ub3RhdGlvbg==" data-listing-file-modified-sort="1791819253276" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_bed2saf.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="11" data-categories="YmVkJTJDc2FmJTJDYW5ub3RhdGlvbg==" data-listing-file-modified-sort="1798047715060" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_bed2saf.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -683,8 +710,8 @@ custom_bed2saf
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="11" data-categories="Y2hpcHNlcSUyQ3BlYWtzJTJDY29uc2Vuc3Vz" data-listing-file-modified-sort="1791819253251" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_combinepeakcounts.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="12" data-categories="Y2hpcHNlcSUyQ3BlYWtzJTJDY29uc2Vuc3Vz" data-listing-file-modified-sort="1798047715092" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_combinepeakcounts.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -705,8 +732,8 @@ combine counts into consensus peaks
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="12" data-categories="cGVha3MlMkNjaGlwc2VxJTJDbm9ybWFsaXphdGlvbiUyQ2NvbnNlbnN1cw==" data-listing-file-modified-sort="1791819253263" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_consensuspeaks.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="13" data-categories="cGVha3MlMkNjaGlwc2VxJTJDbm9ybWFsaXphdGlvbiUyQ2NvbnNlbnN1cw==" data-listing-file-modified-sort="1798047715053" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_consensuspeaks.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -729,8 +756,8 @@ custom_consensuspeaks
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="13" data-categories="ZmFzdHElMkNiaW9weXRob24lMkNweXRob24=" data-listing-file-modified-sort="1791819253239" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_countfastq.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="14" data-categories="ZmFzdHElMkNiaW9weXRob24lMkNweXRob24=" data-listing-file-modified-sort="1798047715070" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_countfastq.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -751,8 +778,8 @@ custom_countfastq
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="14" data-categories="Y2hpcHNlcSUyQ3BlYWtzJTJDY29uc2Vuc3VzJTJDYmVkdG9vbHM=" data-listing-file-modified-sort="1791819253281" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_formatmergedbed.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="15" data-categories="Y2hpcHNlcSUyQ3BlYWtzJTJDY29uc2Vuc3VzJTJDYmVkdG9vbHM=" data-listing-file-modified-sort="1798047715065" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_formatmergedbed.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -775,8 +802,8 @@ custom_formatmergedbed
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="15" data-categories="Y2hpcHNlcSUyQ3BlYWtzJTJDY29uc2Vuc3VzJTJDbm9ybWFsaXphdGlvbg==" data-listing-file-modified-sort="1791819253268" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/custom_normalizepeaks.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="16" data-categories="Y2hpcHNlcSUyQ3BlYWtzJTJDY29uc2Vuc3VzJTJDbm9ybWFsaXphdGlvbg==" data-listing-file-modified-sort="1798047715087" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/custom_normalizepeaks.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -799,8 +826,8 @@ normalize p-values and q-values of consensus peaks with the method from Corces e
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="16" data-categories="dHJpbW1pbmclMkNhZGFwdGVyJTIwdHJpbW1pbmclMkNhZGFwdGVycyUyQ3F1YWxpdHklMjB0cmltbWluZw==" data-listing-file-modified-sort="1791819253360" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/cutadapt.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="17" data-categories="dHJpbW1pbmclMkNhZGFwdGVyJTIwdHJpbW1pbmclMkNhZGFwdGVycyUyQ3F1YWxpdHklMjB0cmltbWluZw==" data-listing-file-modified-sort="1798047715102" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/cutadapt.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -823,8 +850,36 @@ Perform adapter/quality trimming on sequencing reads. Adapted from the nf-core c
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="17" data-categories="a2htZXIlMkNrLW1lciUyQ2VmZmVjdGl2ZSUyMGdlbm9tZSUyMHNpemU=" data-listing-file-modified-sort="1791819253334" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/khmer_uniquekmers.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="18" data-categories="YWxpZ25tZW50JTJDZnVzaW9uJTIwZGV0ZWN0aW9uJTJDUk5BLXNlcSUyQ2dlbmUlMjBmdXNpb24lMkNTVEFSJTJDYXJyaWJh" data-listing-file-modified-sort="1798047715124" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/fusion_arriba.html" class="quarto-grid-link no-external-icon">
+<div class="quarto-grid-item card h-100 card-left">
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+fusion_arriba
+</h5>
+<div class="card-subtitle listing-subtitle">
+<p>Align paired-end RNA-seq reads to a reference genome using STAR and detect gene fusions using Arriba in a single streaming pipeline. Use <code>ext.args</code> to override the default STAR flags and <code>ext.args2</code> to pass additional arguments to Arriba.</p>
+</div>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('YWxpZ25tZW50'); return false;">alignment</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('ZnVzaW9uJTIwZGV0ZWN0aW9u'); return false;">fusion detection</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Uk5BLXNlcQ=='); return false;">RNA-seq</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Z2VuZSUyMGZ1c2lvbg=='); return false;">gene fusion</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('U1RBUg=='); return false;">STAR</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('YXJyaWJh'); return false;">arriba</div>
+
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="19" data-categories="a2htZXIlMkNrLW1lciUyQ2VmZmVjdGl2ZSUyMGdlbm9tZSUyMHNpemU=" data-listing-file-modified-sort="1798047715028" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/khmer_uniquekmers.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -845,8 +900,8 @@ In-memory nucleotide sequence k-mer counting, filtering, graph traversal and mor
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="18" data-categories="ZmFzdHElMkNiYW0lMkNzYW0=" data-listing-file-modified-sort="1791819253355" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/picard_samtofastq.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="20" data-categories="ZmFzdHElMkNiYW0lMkNzYW0=" data-listing-file-modified-sort="1798047715096" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/picard_samtofastq.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -867,8 +922,8 @@ Converts a BAM or SAM file to fastq. Adapted from the nf-core gatk4 samtofastq m
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="19" data-categories="YmFtJTJDZmlsdGVyJTJDc2FtdG9vbHM=" data-listing-file-modified-sort="1791819253328" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/samtools_filteraligned.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="21" data-categories="YmFtJTJDZmlsdGVyJTJDc2FtdG9vbHM=" data-listing-file-modified-sort="1798047715144" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/samtools_filteraligned.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -889,8 +944,8 @@ Filter out aligned reads from a BAM file.
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="20" data-categories="c3RhdHMlMkNtYXBwaW5nJTJDY291bnRzJTJDYmFtJTJDc2FtJTJDY3JhbQ==" data-listing-file-modified-sort="1791819253317" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/samtools_flagstat.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="22" data-categories="c3RhdHMlMkNtYXBwaW5nJTJDY291bnRzJTJDYmFtJTJDc2FtJTJDY3JhbQ==" data-listing-file-modified-sort="1798047715150" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/samtools_flagstat.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -917,8 +972,8 @@ Counts the number of alignments in a BAM/CRAM/SAM file for each FLAG type
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="21" data-categories="c29ydCUyQ2JhbSUyQ3NhbSUyQ2NyYW0=" data-listing-file-modified-sort="1791819253324" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/samtools_sort.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="23" data-categories="c29ydCUyQ2JhbSUyQ3NhbSUyQ2NyYW0=" data-listing-file-modified-sort="1798047715156" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/samtools_sort.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -941,8 +996,8 @@ Sort a SAM/BAM/CRAM file. Adapted from the nf-core samtools sort module.
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="22" data-categories="c29ydCUyQ2JlZCUyQ2dlbm9taWNz" data-listing-file-modified-sort="1791819253350" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
-<a href="../docs/modules/sort_bed.html" class="quarto-grid-link">
+<div class="g-col-1" data-index="24" data-categories="c29ydCUyQ2JlZCUyQ2dlbm9taWNz" data-listing-file-modified-sort="1798047715022" data-listing-reading-time-sort="5" data-listing-word-count-sort="815">
+<a href="../docs/modules/sort_bed.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <div class="card-body post-contents">
 <h5 class="no-anchor card-title listing-title">
@@ -973,15 +1028,50 @@ sort a bed file by chromosome then by start position
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1060,7 +1150,8 @@ sort a bed file by chromosome then by start position
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1069,8 +1160,69 @@ sort a bed file by chromosome then by start position
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1084,6 +1236,7 @@ sort a bed file by chromosome then by start position
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1246,44 +1399,54 @@ sort a bed file by chromosome then by start position
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1381,6 +1544,9 @@ sort a bed file by chromosome then by start position
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

@@ -21,6 +21,28 @@
     "text": "Follow the instructions listed in the HHS vulnerability disclosure policy.\n\n\n\n\nClick on the Security and quality tab of this repository.\nLocate the Report a vulnerability button. If the button is not on the Security and quality landing page, look under the Advisories section in the side bar.\nClick the Report a vulnerability button and submit the form. The developers will receive a notification of your submission."
   },
   {
+    "objectID": "CHANGELOG.html",
+    "href": "CHANGELOG.html",
+    "title": "nf-modules",
+    "section": "",
+    "text": "Add fusion/arriba for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)\nAdd arriba/visualisation to plot fusion calls as PDFs. (#78, @kelly-sovacool)\n\n\n\n\n\nAdd arriba to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE’s container. (#78, @kelly-sovacool)",
+    "crumbs": [
+      "project info",
+      "Changelog"
+    ]
+  },
+  {
+    "objectID": "CHANGELOG.html#nf-modules-development-version",
+    "href": "CHANGELOG.html#nf-modules-development-version",
+    "title": "nf-modules",
+    "section": "",
+    "text": "Add fusion/arriba for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)\nAdd arriba/visualisation to plot fusion calls as PDFs. (#78, @kelly-sovacool)\n\n\n\n\n\nAdd arriba to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE’s container. (#78, @kelly-sovacool)",
+    "crumbs": [
+      "project info",
+      "Changelog"
+    ]
+  },
+  {
     "objectID": "CHANGELOG.html#nf-modules-0.2.0",
     "href": "CHANGELOG.html#nf-modules-0.2.0",
     "title": "nf-modules",
@@ -64,88 +86,95 @@
     "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nA single consensus peak file for each meta.group\n*.{broadPeak,narrowPeak,bed}\n\n\nNA\nversions\nfile\nFile containing software versions\n\n\n\nStructure: [ path(versions.yml) ]\nversions.yml"
   },
   {
-    "objectID": "docs/modules/sort_bed.html",
-    "href": "docs/modules/sort_bed.html",
-    "title": "sort_bed",
+    "objectID": "docs/subworkflows.html",
+    "href": "docs/subworkflows.html",
+    "title": "subworkflows",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install sort/bed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/sort/bed/"
+    "text": "arriba\n\n\nArriba gene-fusion calling subworkflow. Mirrors the paired-end arriba Snakemake rule from RENEE: (1) STAR alignment with chimeric-detection parameters and two-pass basic mode, (2) Arriba fusion calling on the unsorted BAM, (3) samtools sort + index of the chimeric BAM, and (4) draw_fusions.R visualisation. The subworkflow is gated on the blacklist channel — if no blacklist is supplied all steps are skipped. Single-end reads are excluded. Reference inputs supply one genome shared by all samples. Cytobands and protein domains are optional.\n\n\n\nfusion\n\ngene-fusion\n\narriba\n\nstar\n\nrna-seq\n\n\n\n\n\n\n\n\n\n\nconsensus_peaks\n\n\nFind consensus peaks from peak files, and optionally perform normalization. This is an alternative to the custom/consensuspeaks module.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\nfilter_blacklist\n\n\nFilter out reads that align to an index\n\n\n\nbwa\n\nsamtools\n\nfastq\n\nbam\n\nfilter\n\nblacklist\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "sort_bed",
-    "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nBED file, or any tab-delimited text file with at least two columns\n*.bed"
-  },
-  {
-    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "sort_bed",
-    "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\ninput file sorted by first and second columns\n*.bed\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
-  },
-  {
-    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "sort_bed",
-    "section": " Tools",
-    "text": "Tools\n\nGNU_coreutils\n Home       GPL-3.0\nThe GNU Core Utilities are the basic file, shell and text manipulation utilities of the GNU operating system. These are the core utilities which are expected to exist on every operating system."
-  },
-  {
-    "objectID": "docs/modules/samtools_flagstat.html",
-    "href": "docs/modules/samtools_flagstat.html",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/samtools_sort.html",
+    "href": "docs/modules/samtools_sort.html",
+    "title": "samtools_sort",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/flagstat\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/flagstat/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/sort\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/sort/"
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "samtools_sort",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nIndex for BAM/CRAM/SAM file\n*.{bai,crai,sai}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}"
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "samtools_sort",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nflagstat\nfile\nFile containing samtools flagstat output\n*.{flagstat}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nSorted BAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nSorted BAM Index file\n*.bai\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\ncsi\nfile\nBAM index file (optional)\n*.csi"
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "samtools_sort",
     "section": " Tools",
     "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html",
-    "href": "docs/modules/picard_samtofastq.html",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/samtools_filteraligned.html",
+    "href": "docs/modules/samtools_filteraligned.html",
+    "title": "samtools_filteraligned",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install picard/samtofastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/picard/samtofastq/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/filteraligned\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/filteraligned/"
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "samtools_filteraligned",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nSAM or BAM file"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nInput BAM file"
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "samtools_filteraligned",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nfastq\nfile\nfastq files\n*.{fastq}"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nOutput BAM file with only reads that were not aligned\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "samtools_filteraligned",
     "section": " Tools",
-    "text": "Tools\n\npicard\n Home    Docs    Code   MIT\nA set of command line tools (in Java) for manipulating high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."
+    "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
+  },
+  {
+    "objectID": "docs/modules/khmer_uniquekmers.html",
+    "href": "docs/modules/khmer_uniquekmers.html",
+    "title": "khmer_uniquekmers",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install khmer/uniquekmers\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/khmer/uniquekmers/"
+  },
+  {
+    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "khmer_uniquekmers",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfasta\nfile\nfasta file\n*.{fa,fasta}\n\n\nNA\nkmer_size\ninteger\nk-mer size to use\n[0-9]+"
+  },
+  {
+    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "khmer_uniquekmers",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nreport\nfile\nText file containing unique-kmers.py execution report\nreport.txt\n\n\nNA\nkmers\nfile\nText file containing number of kmers\nkmers.txt\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "khmer_uniquekmers",
+    "section": " Tools",
+    "text": "Tools\n\nkhmer\n Home    Docs    Code   BSD License\nkhmer k-mer counting library"
   },
   {
     "objectID": "docs/modules/cutadapt.html",
@@ -400,11 +429,40 @@
     "text": "Tools\n\nbedops\n   Docs    Code   GPLv2\nfast, highly scalable and easily-parallelizable genome analysis toolkit"
   },
   {
+    "objectID": "docs/modules.html",
+    "href": "docs/modules.html",
+    "title": "modules",
+    "section": "",
+    "text": "arriba_visualisation\n\n\nRender gene-fusion calls as a PDF with Arriba. Adapted from nf-core/modules.\n\n\n\nvisualisation\n\narriba\n\nfusion\n\nRNA-seq\n\n\n\n\n\n\n\n\n\n\nbedops_bedmap\n\n\nThe bedmap program is used to retrieve and process signal or other features over regions of interest in BED files\n\n\n\nbedops\n\nbedmap\n\nbed\n\nintervals\n\n\n\n\n\n\n\n\n\n\nbedtools_map\n\n\nAllows one to screen for overlaps between two sets of genomic features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nvcf\n\ngff\n\nmap\n\nbedtools\n\n\n\n\n\n\n\n\n\n\nbedtools_merge\n\n\ncombines overlapping or “book-ended” features in an interval file into a single feature which spans all of the combined features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nmerge\n\nbedtools\n\noverlapped bed\n\n\n\n\n\n\n\n\n\n\nbedtools_sort\n\n\nSorts a feature file by chromosome and other criteria. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nsort\n\nbedtools\n\nchromosome\n\n\n\n\n\n\n\n\n\n\nbwa_index\n\n\nCreate BWA index for reference genome. Adapted from the nf-core bwa index module.\n\n\n\nindex\n\nfasta\n\ngenome\n\nreference\n\n\n\n\n\n\n\n\n\n\nbwa_mem\n\n\nPerforms fastq alignment to a fasta reference using BWA. Adapted from the nf-core bwa-mem module.\n\n\n\nmem\n\nbwa\n\nalignment\n\nmap\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\ncat_cat\n\n\nA module for concatenation of gzipped or uncompressed files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\nconcatenate\n\ngzip\n\ncat\n\n\n\n\n\n\n\n\n\n\ncat_fastq\n\n\nConcatenates fastq files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\ncat\n\nfastq\n\nconcatenate\n\n\n\n\n\n\n\n\n\n\nconvert_sicer\n\n\nConvert SICER output to BED and broadPeak format\n\n\n\nsicer\n\npeaks\n\nchipseq\n\nbed\n\nbroadPeak\n\n\n\n\n\n\n\n\n\n\ncustom_bam2fastq\n\n\nThe module converts a BAM file to FASTQ format. It uses samtools bam2fq if reads are single end, or picard SamToFastq if reads are paired.\n\n\n\nbam2fq\n\nsamtools\n\nfastq\n\npicard\n\n\n\n\n\n\n\n\n\n\ncustom_bed2saf\n\n\nThe module converts a BED file to SAF (simplified annotation format)\n\n\n\nbed\n\nsaf\n\nannotation\n\n\n\n\n\n\n\n\n\n\ncustom_combinepeakcounts\n\n\ncombine counts into consensus peaks\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_consensuspeaks\n\n\nFind consensus peaks from two or more peak files. The consensus_peaks subworkflow is a re-implementation of this module; new pipelines should use the subworkflow instead.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_countfastq\n\n\nCount reads in a fastq file\n\n\n\nfastq\n\nbiopython\n\npython\n\n\n\n\n\n\n\n\n\n\ncustom_formatmergedbed\n\n\nReformat consensus peaks from bedtools merge. Used in the consensus_peaks subworkflow.\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nbedtools\n\n\n\n\n\n\n\n\n\n\ncustom_normalizepeaks\n\n\nnormalize p-values and q-values of consensus peaks with the method from Corces et al. (https://doi.org/10.1126/science.aav1898)\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nnormalization\n\n\n\n\n\n\n\n\n\n\ncutadapt\n\n\nPerform adapter/quality trimming on sequencing reads. Adapted from the nf-core cutadapt module.\n\n\n\ntrimming\n\nadapter trimming\n\nadapters\n\nquality trimming\n\n\n\n\n\n\n\n\n\n\nfusion_arriba\n\n\nAlign paired-end RNA-seq reads to a reference genome using STAR and detect gene fusions using Arriba in a single streaming pipeline. Use ext.args to override the default STAR flags and ext.args2 to pass additional arguments to Arriba.\n\n\n\nalignment\n\nfusion detection\n\nRNA-seq\n\ngene fusion\n\nSTAR\n\narriba\n\n\n\n\n\n\n\n\n\n\nkhmer_uniquekmers\n\n\nIn-memory nucleotide sequence k-mer counting, filtering, graph traversal and more. Adapted from nf-core/modules khmer/uniquekhmers.\n\n\n\nkhmer\n\nk-mer\n\neffective genome size\n\n\n\n\n\n\n\n\n\n\npicard_samtofastq\n\n\nConverts a BAM or SAM file to fastq. Adapted from the nf-core gatk4 samtofastq module.\n\n\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\nsamtools_filteraligned\n\n\nFilter out aligned reads from a BAM file.\n\n\n\nbam\n\nfilter\n\nsamtools\n\n\n\n\n\n\n\n\n\n\nsamtools_flagstat\n\n\nCounts the number of alignments in a BAM/CRAM/SAM file for each FLAG type\n\n\n\nstats\n\nmapping\n\ncounts\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsamtools_sort\n\n\nSort a SAM/BAM/CRAM file. Adapted from the nf-core samtools sort module.\n\n\n\nsort\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsort_bed\n\n\nsort a bed file by chromosome then by start position\n\n\n\nsort\n\nbed\n\ngenomics\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "docs/contributors.html",
+    "href": "docs/contributors.html",
+    "title": "Contributors",
+    "section": "",
+    "text": "Kelly Sovacool, PhD\n\n\n\n\n\n\n\nAlec Silver\n\n\n\n\n\nView the contributors graph on GitHub for more details.",
+    "crumbs": [
+      "project info",
+      "Contributors"
+    ]
+  },
+  {
+    "objectID": "docs/cite.html",
+    "href": "docs/cite.html",
+    "title": "nf-modules",
+    "section": "",
+    "text": "Please cite this software if you use it in a publication:\n\nSovacool K. and Koparde V. (2026). nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines (version v0.2.0). DOI: 10.5281/zenodo.10223357 URL: https://CCBR.github.io/nf-modules/\n\n\nBibtex entry\n@misc{YourReferenceHere,\nauthor = {Sovacool, Kelly and Koparde, Vishal},\ndoi = {10.5281/zenodo.10223357},\nmonth = {9},\ntitle = {nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines},\nurl = {https://CCBR.github.io/nf-modules/},\nyear = {2026}\n}",
+    "crumbs": [
+      "project info",
+      "Citation"
+    ]
+  },
+  {
     "objectID": "docs/index.html",
     "href": "docs/index.html",
     "title": "CCBR/nf-modules",
     "section": "",
-    "text": "Reusable modules and subworkflows for Nextflow pipelines\n  \n\n\nTo re-use a module in your nextflow pipeline, first install nf-core tools, then run\nnf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install [module]\nreplacing [module] with the name of the module you wish to install.\nTo update your local version of a module, run\nnf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  update [module]\nUse the subworkflows command in place of the modules command to install or update subworkflows.\nnf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  update [subworkflow]\nView listings of available modules and subworkflows on the documentation website.\n\n\n\nCome across a bug? Open an issue and include a minimal reproducible example.\nHave a question? Ask it in discussions.\nWant to contribute to this project? Check out the contributing guidelines.\n\n\n\nMany of the modules and subworkflows in this project reuse and adapt code from nf-core/modules. In those cases, credit is noted in the meta.yml file of the module/subworkflow and also listed here:\n\nbedtools adapts the nf-core bedtools module\nbwa adapts the nf-core bwa module\ncat adapts the nf-core cat module\ncutadapt adapts the nf-core cutadapt module\nkhmer adapts the nf-core khmer module\npicard/samtofastq adapts the nf-core gatk4 samtofastq module\nsamtools/sort adapts the nf-core samtools sort module",
+    "text": "Reusable modules and subworkflows for Nextflow pipelines\n  \n\n\nTo re-use a module in your nextflow pipeline, first install nf-core tools, then run\nnf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install [module]\nreplacing [module] with the name of the module you wish to install.\nTo update your local version of a module, run\nnf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  update [module]\nUse the subworkflows command in place of the modules command to install or update subworkflows.\nnf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  update [subworkflow]\nView listings of available modules and subworkflows on the documentation website.\n\n\n\nCome across a bug? Open an issue and include a minimal reproducible example.\nHave a question? Ask it in discussions.\nWant to contribute to this project? Check out the contributing guidelines.\n\n\n\nMany of the modules and subworkflows in this project reuse and adapt code from nf-core/modules. In those cases, credit is noted in the meta.yml file of the module/subworkflow and also listed here:\n\narriba/visualisation adapts the nf-core Arriba visualisation module\nbedtools adapts the nf-core bedtools module\nbwa adapts the nf-core bwa module\ncat adapts the nf-core cat module\ncutadapt adapts the nf-core cutadapt module\nkhmer adapts the nf-core khmer module\npicard/samtofastq adapts the nf-core gatk4 samtofastq module\nsamtools/sort adapts the nf-core samtools sort module",
     "crumbs": [
       "home"
     ]
@@ -434,39 +492,38 @@
     "href": "docs/index.html#references",
     "title": "CCBR/nf-modules",
     "section": "",
-    "text": "Many of the modules and subworkflows in this project reuse and adapt code from nf-core/modules. In those cases, credit is noted in the meta.yml file of the module/subworkflow and also listed here:\n\nbedtools adapts the nf-core bedtools module\nbwa adapts the nf-core bwa module\ncat adapts the nf-core cat module\ncutadapt adapts the nf-core cutadapt module\nkhmer adapts the nf-core khmer module\npicard/samtofastq adapts the nf-core gatk4 samtofastq module\nsamtools/sort adapts the nf-core samtools sort module",
+    "text": "Many of the modules and subworkflows in this project reuse and adapt code from nf-core/modules. In those cases, credit is noted in the meta.yml file of the module/subworkflow and also listed here:\n\narriba/visualisation adapts the nf-core Arriba visualisation module\nbedtools adapts the nf-core bedtools module\nbwa adapts the nf-core bwa module\ncat adapts the nf-core cat module\ncutadapt adapts the nf-core cutadapt module\nkhmer adapts the nf-core khmer module\npicard/samtofastq adapts the nf-core gatk4 samtofastq module\nsamtools/sort adapts the nf-core samtools sort module",
     "crumbs": [
       "home"
     ]
   },
   {
-    "objectID": "docs/cite.html",
-    "href": "docs/cite.html",
-    "title": "nf-modules",
+    "objectID": "docs/modules/arriba_visualisation.html",
+    "href": "docs/modules/arriba_visualisation.html",
+    "title": "arriba_visualisation",
     "section": "",
-    "text": "Please cite this software if you use it in a publication:\n\nSovacool K. and Koparde V. (2026). nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines (version v0.2.0). DOI: 10.5281/zenodo.10223357 URL: https://CCBR.github.io/nf-modules/\n\n\nBibtex entry\n@misc{YourReferenceHere,\nauthor = {Sovacool, Kelly and Koparde, Vishal},\ndoi = {10.5281/zenodo.10223357},\nmonth = {9},\ntitle = {nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines},\nurl = {https://CCBR.github.io/nf-modules/},\nyear = {2026}\n}",
-    "crumbs": [
-      "project info",
-      "Citation"
-    ]
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install arriba/visualisation\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/arriba/visualisation/"
   },
   {
-    "objectID": "docs/contributors.html",
-    "href": "docs/contributors.html",
-    "title": "Contributors",
-    "section": "",
-    "text": "Kelly Sovacool, PhD\n\n\n\n\n\nView the contributors graph on GitHub for more details.",
-    "crumbs": [
-      "project info",
-      "Contributors"
-    ]
+    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "arriba_visualisation",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nSample metadata, e.g. [id:'test', single_end:false].\nNA\n\n\nNA\nbam\nfile\nOptional coordinate-sorted BAM. Pass an empty list to omit.\n*.bam\n\n\nNA\nbai\nfile\nIndex for the BAM. Pass an empty list if no BAM is supplied.\n*.bai\n\n\nNA\nfusions\nfile\nArriba fusion calls.\n*.tsv\n\n\nNA\nmeta2\nmap\nReference annotation metadata.\nNA\n\n\nNA\ngtf\nfile\nGenome annotation.\n*.gtf\n\n\nNA\nmeta3\nmap\nProtein-domain reference metadata.\nNA\n\n\nNA\nprotein_domains\nfile\nOptional protein-domain annotations. Pass an empty list to omit.\n*.gff3\n\n\nNA\nmeta4\nmap\nCytoband reference metadata.\nNA\n\n\nNA\ncytobands\nfile\nOptional Giemsa staining band coordinates. Pass an empty list to omit.\n*.tsv"
   },
   {
-    "objectID": "docs/modules.html",
-    "href": "docs/modules.html",
-    "title": "modules",
-    "section": "",
-    "text": "bedops_bedmap\n\n\nThe bedmap program is used to retrieve and process signal or other features over regions of interest in BED files\n\n\n\nbedops\n\nbedmap\n\nbed\n\nintervals\n\n\n\n\n\n\n\n\n\n\nbedtools_map\n\n\nAllows one to screen for overlaps between two sets of genomic features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nvcf\n\ngff\n\nmap\n\nbedtools\n\n\n\n\n\n\n\n\n\n\nbedtools_merge\n\n\ncombines overlapping or “book-ended” features in an interval file into a single feature which spans all of the combined features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nmerge\n\nbedtools\n\noverlapped bed\n\n\n\n\n\n\n\n\n\n\nbedtools_sort\n\n\nSorts a feature file by chromosome and other criteria. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nsort\n\nbedtools\n\nchromosome\n\n\n\n\n\n\n\n\n\n\nbwa_index\n\n\nCreate BWA index for reference genome. Adapted from the nf-core bwa index module.\n\n\n\nindex\n\nfasta\n\ngenome\n\nreference\n\n\n\n\n\n\n\n\n\n\nbwa_mem\n\n\nPerforms fastq alignment to a fasta reference using BWA. Adapted from the nf-core bwa-mem module.\n\n\n\nmem\n\nbwa\n\nalignment\n\nmap\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\ncat_cat\n\n\nA module for concatenation of gzipped or uncompressed files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\nconcatenate\n\ngzip\n\ncat\n\n\n\n\n\n\n\n\n\n\ncat_fastq\n\n\nConcatenates fastq files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\ncat\n\nfastq\n\nconcatenate\n\n\n\n\n\n\n\n\n\n\nconvert_sicer\n\n\nConvert SICER output to BED and broadPeak format\n\n\n\nsicer\n\npeaks\n\nchipseq\n\nbed\n\nbroadPeak\n\n\n\n\n\n\n\n\n\n\ncustom_bam2fastq\n\n\nThe module converts a BAM file to FASTQ format. It uses samtools bam2fq if reads are single end, or picard SamToFastq if reads are paired.\n\n\n\nbam2fq\n\nsamtools\n\nfastq\n\npicard\n\n\n\n\n\n\n\n\n\n\ncustom_bed2saf\n\n\nThe module converts a BED file to SAF (simplified annotation format)\n\n\n\nbed\n\nsaf\n\nannotation\n\n\n\n\n\n\n\n\n\n\ncustom_combinepeakcounts\n\n\ncombine counts into consensus peaks\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_consensuspeaks\n\n\nFind consensus peaks from two or more peak files. The consensus_peaks subworkflow is a re-implementation of this module; new pipelines should use the subworkflow instead.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_countfastq\n\n\nCount reads in a fastq file\n\n\n\nfastq\n\nbiopython\n\npython\n\n\n\n\n\n\n\n\n\n\ncustom_formatmergedbed\n\n\nReformat consensus peaks from bedtools merge. Used in the consensus_peaks subworkflow.\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nbedtools\n\n\n\n\n\n\n\n\n\n\ncustom_normalizepeaks\n\n\nnormalize p-values and q-values of consensus peaks with the method from Corces et al. (https://doi.org/10.1126/science.aav1898)\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nnormalization\n\n\n\n\n\n\n\n\n\n\ncutadapt\n\n\nPerform adapter/quality trimming on sequencing reads. Adapted from the nf-core cutadapt module.\n\n\n\ntrimming\n\nadapter trimming\n\nadapters\n\nquality trimming\n\n\n\n\n\n\n\n\n\n\nkhmer_uniquekmers\n\n\nIn-memory nucleotide sequence k-mer counting, filtering, graph traversal and more. Adapted from nf-core/modules khmer/uniquekhmers.\n\n\n\nkhmer\n\nk-mer\n\neffective genome size\n\n\n\n\n\n\n\n\n\n\npicard_samtofastq\n\n\nConverts a BAM or SAM file to fastq. Adapted from the nf-core gatk4 samtofastq module.\n\n\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\nsamtools_filteraligned\n\n\nFilter out aligned reads from a BAM file.\n\n\n\nbam\n\nfilter\n\nsamtools\n\n\n\n\n\n\n\n\n\n\nsamtools_flagstat\n\n\nCounts the number of alignments in a BAM/CRAM/SAM file for each FLAG type\n\n\n\nstats\n\nmapping\n\ncounts\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsamtools_sort\n\n\nSort a SAM/BAM/CRAM file. Adapted from the nf-core samtools sort module.\n\n\n\nsort\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsort_bed\n\n\nsort a bed file by chromosome then by start position\n\n\n\nsort\n\nbed\n\ngenomics\n\n\n\n\n\n\nNo matching items"
+    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "arriba_visualisation",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\npdf\nmeta\nmap\nSample metadata.\nNA\n\n\npdf\n*.pdf\nfile\nGene-fusion plots.\n*.pdf\n\n\nversions_arriba\n${task.process}\nstring\nProcess name.\nNA\n\n\nversions_arriba\narriba\nstring\nTool name.\nNA\n\n\nversions_arriba\narriba -h | grep “Version:” 2&gt;&1 | sed “s/Version://”\neval\nArriba version command.\nNA"
+  },
+  {
+    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "arriba_visualisation",
+    "section": " Tools",
+    "text": "Tools\n\narriba\n Home    Docs    Code   MIT\nGene fusion detection and visualization for RNA-seq data."
   },
   {
     "objectID": "docs/modules/bedtools_map.html",
@@ -693,95 +750,137 @@
     "text": "Tools\n\nR\n Home       GPL-3\nR is a free software environment for statistical computing and graphics"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html",
-    "href": "docs/modules/khmer_uniquekmers.html",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/fusion_arriba.html",
+    "href": "docs/modules/fusion_arriba.html",
+    "title": "fusion_arriba",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install khmer/uniquekmers\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/khmer/uniquekmers/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install fusion/arriba\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/fusion/arriba/"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "fusion_arriba",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfasta\nfile\nfasta file\n*.{fa,fasta}\n\n\nNA\nkmer_size\ninteger\nk-mer size to use\n[0-9]+"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\nontologies\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nNA\nreads\nfile\nList of input paired-end FastQ files (size 2).\n\n\n\n\nSingle-end data is not supported.\n*.{fastq,fastq.gz,fq,fq.gz}\nhttp://edamontology.org/format_1930\n\n\n\n\n\nNA\nmeta2\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\nfasta\nfile\nReference genome FASTA file\n*.{fa,fasta,fna}\nhttp://edamontology.org/format_1929\n\n\nNA\nmeta3\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\ngtf\nfile\nGenome annotation GTF file\n*.gtf\nhttp://edamontology.org/format_2306\n\n\nNA\nmeta4\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\nindex\ndirectory\nSTAR genome index directory\nstar\nNULL\n\n\nNA\nblacklist\nfile\nArriba blacklist file listing recurrent artifactual fusions to be\n\n\n\n\nfiltered out.\n*.tsv.gz\nNULL\n\n\n\n\n\nNA\nknown_fusions\nfile\nOptional Arriba known-fusions file passed with -k. Pass [] to omit.\n*.tsv.gz\nNULL"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "fusion_arriba",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nreport\nfile\nText file containing unique-kmers.py execution report\nreport.txt\n\n\nNA\nkmers\nfile\nText file containing number of kmers\nkmers.txt\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\nontologies\n\n\n\n\nfusions\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nfusions\n*.fusions.tsv\nfile\nTSV file containing detected gene fusions\n*.fusions.tsv\nhttp://edamontology.org/format_3475\n\n\nfusions_fail\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nfusions_fail\n*.fusions.discarded.tsv\nfile\nTSV file containing discarded/low-confidence fusion candidates\n*.fusions.discarded.tsv\nhttp://edamontology.org/format_3475\n\n\nbam\nmeta\nmap\nSample metadata\nNA\nNULL\n\n\nbam\n*.Aligned.out.bam\nfile\nUnsorted STAR BAM streamed to Arriba\n*.Aligned.out.bam\nhttp://edamontology.org/format_2572\n\n\nsorted_bam\nmeta\nmap\nSample metadata\nNA\nNULL\n\n\nsorted_bam\n*.sorted.bam\nfile\nCoordinate-sorted chimeric BAM\n*.sorted.bam\nNULL\n\n\nsorted_bam\n*.sorted.bam.bai\nfile\nIndex of the coordinate-sorted BAM\n*.sorted.bam.bai\nNULL\n\n\nlog_final\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_final\n*Log.final.out\nfile\nSTAR final summary log file\n*Log.final.out\nNULL\n\n\nlog_out\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_out\n*Log.out\nfile\nSTAR main log file\n*Log.out\nNULL\n\n\nlog_progress\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_progress\n*Log.progress.out\nfile\nSTAR progress log file\n*Log.progress.out\nNULL\n\n\nversions_star\n\\({task.process}                                                    |string |The name of the process                                                      |NA                      |NULL                                |\n|versions_star   |star                                                               |string |The name of the tool                                                         |NA                      |NULL                                |\n|versions_star   |STAR --version &#124; sed \"s/STAR_//\"                              |eval   |The expression to obtain the version of STAR                                 |NA                      |NULL                                |\n|versions_arriba |\\){task.process}\nstring\nThe name of the process\nNA\nNULL\n\n\nversions_arriba\narriba\nstring\nThe name of the tool\nNA\nNULL\n\n\nversions_arriba\narriba -h | grep ‘Version:’ 2&gt;&1 | sed ‘s/Version://’\neval\nThe expression to obtain the version of Arriba\nNA\nNULL"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "fusion_arriba",
     "section": " Tools",
-    "text": "Tools\n\nkhmer\n Home    Docs    Code   BSD License\nkhmer k-mer counting library"
+    "text": "Tools\n\nstar\n Home    Docs     MIT\nSTAR is a software package for mapping RNA-seq reads against a large reference genome, such as the human genome.\n\n\narriba\n Home    Docs     MIT\nArriba is a command-line tool for the detection of gene fusions from RNA-seq data. It uses the chimeric alignments produced by STAR as input."
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html",
-    "href": "docs/modules/samtools_filteraligned.html",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/picard_samtofastq.html",
+    "href": "docs/modules/picard_samtofastq.html",
+    "title": "picard_samtofastq",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/filteraligned\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/filteraligned/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install picard/samtofastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/picard/samtofastq/"
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "picard_samtofastq",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nInput BAM file"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nSAM or BAM file"
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "picard_samtofastq",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nOutput BAM file with only reads that were not aligned\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nfastq\nfile\nfastq files\n*.{fastq}"
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "picard_samtofastq",
+    "section": " Tools",
+    "text": "Tools\n\npicard\n Home    Docs    Code   MIT\nA set of command line tools (in Java) for manipulating high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html",
+    "href": "docs/modules/samtools_flagstat.html",
+    "title": "samtools_flagstat",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/flagstat\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/flagstat/"
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "samtools_flagstat",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nIndex for BAM/CRAM/SAM file\n*.{bai,crai,sai}"
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "samtools_flagstat",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nflagstat\nfile\nFile containing samtools flagstat output\n*.{flagstat}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "samtools_flagstat",
     "section": " Tools",
     "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
   },
   {
-    "objectID": "docs/modules/samtools_sort.html",
-    "href": "docs/modules/samtools_sort.html",
-    "title": "samtools_sort",
+    "objectID": "docs/modules/sort_bed.html",
+    "href": "docs/modules/sort_bed.html",
+    "title": "sort_bed",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/sort\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/sort/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install sort/bed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/sort/bed/"
   },
   {
-    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "samtools_sort",
+    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "sort_bed",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nBED file, or any tab-delimited text file with at least two columns\n*.bed"
   },
   {
-    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "samtools_sort",
+    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "sort_bed",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nSorted BAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nSorted BAM Index file\n*.bai\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\ncsi\nfile\nBAM index file (optional)\n*.csi"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\ninput file sorted by first and second columns\n*.bed\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "samtools_sort",
+    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "sort_bed",
     "section": " Tools",
-    "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
+    "text": "Tools\n\nGNU_coreutils\n Home       GPL-3.0\nThe GNU Core Utilities are the basic file, shell and text manipulation utilities of the GNU operating system. These are the core utilities which are expected to exist on every operating system."
   },
   {
-    "objectID": "docs/subworkflows.html",
-    "href": "docs/subworkflows.html",
-    "title": "subworkflows",
+    "objectID": "docs/subworkflows/arriba.html",
+    "href": "docs/subworkflows/arriba.html",
+    "title": "arriba",
     "section": "",
-    "text": "consensus_peaks\n\n\nFind consensus peaks from peak files, and optionally perform normalization. This is an alternative to the custom/consensuspeaks module.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\nfilter_blacklist\n\n\nFilter out reads that align to an index\n\n\n\nbwa\n\nsamtools\n\nfastq\n\nbam\n\nfilter\n\nblacklist\n\n\n\n\n\n\nNo matching items"
+    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install arriba\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/arriba/"
+  },
+  {
+    "objectID": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "arriba",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nch_reads\nfile\nTrimmed paired-end FASTQ reads (single-end samples are filtered out).\n\n\n\nStructure: [ val(meta), path(reads) ]\n*.fastq.gz\n\n\n\n\n\nNA\nch_star_index\ndirectory\nSTAR genome index directory.\n\n\n\nStructure: [ val(meta2), path(index) ]\nNA\n\n\n\n\n\nNA\nch_genes_gtf\nfile\nGenome annotation GTF file.\n\n\n\nStructure: [ val(meta3), path(gtf) ]\n*.gtf\n\n\n\n\n\nNA\nch_fasta\nfile\nGenome FASTA file.\n\n\n\nStructure: [ val(meta4), path(fasta) ]\n*.{fa,fasta,fa.gz,fasta.gz}\n\n\n\n\n\nNA\nch_blacklist\nfile\nArriba fusion blacklist. If empty the entire subworkflow is skipped.\n\n\n\nStructure: path(blacklist)\n*.tsv.gz\n\n\n\n\n\nNA\nch_known_fusions\nfile\nOptional Arriba known-fusions file. Pass an empty channel to omit.\n\n\n\nStructure: path(known_fusions)\n*.tsv.gz\n\n\n\n\n\nNA\nch_cytobands\nfile\nOptional cytobands file for draw_fusions.R. Pass an empty channel to omit.\n\n\n\nStructure: path(cytobands)\n*.tsv\n\n\n\n\n\nNA\nch_protein_domains\nfile\nOptional protein-domains file for draw_fusions.R. Pass an empty channel to omit.\n\n\n\nStructure: path(protein_domains)\n*.gff3"
+  },
+  {
+    "objectID": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "arriba",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfusions\nfile\nArriba fusion calls that pass all filters (highest to lowest confidence).\n\n\n\nStructure: [ val(meta), path(*.fusions.tsv) ]\n*.fusions.tsv\n\n\n\n\n\nNA\nfusions_fail\nfile\nArriba fusion calls classified as artefacts or observed in healthy tissue.\n\n\n\nStructure: [ val(meta), path(*.fusions.discarded.tsv) ]\n*.fusions.discarded.tsv\n\n\n\n\n\nNA\nbam\nfile\nChimeric BAM sorted by coordinate (with BAI index) for Arriba visualisation.\n\n\n\nStructure: [ val(meta), path(sorted.bam), path(sorted.bam.bai) ]\n*.bam\n\n\n\n\n\nNA\npdf\nfile\nGene-fusion visualisation figure produced by draw_fusions.R.\n\n\n\nStructure: [ val(meta), path(*.pdf) ]\n*.pdf\n\n\n\n\n\nNA\nstar_log\nfile\nSTAR alignment summary log (Log.final.out).\n\n\n\nStructure: [ val(meta), path(*Log.final.out) ]\n*Log.final.out"
   },
   {
     "objectID": "docs/subworkflows/filter_blacklist.html",
