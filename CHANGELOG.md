@@ -1,5 +1,14 @@
 ## nf-modules development version
 
+### New modules
+
+- Add `fusion/arriba` for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)
+- Add `arriba/visualisation` to plot fusion calls as PDFs. (#78, @kelly-sovacool)
+
+### New subworkflows
+
+- Add `arriba` to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE's container. (#78, @kelly-sovacool)
+
 ## nf-modules 0.2.0
 
 ### New modules

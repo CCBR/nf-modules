@@ -49,6 +49,7 @@ Want to **contribute** to this project? Check out the [contributing guidelines](
 Many of the modules and subworkflows in this project reuse and adapt code from [nf-core/modules](https://github.com/nf-core/modules).
 In those cases, credit is noted in the `meta.yml` file of the module/subworkflow and also listed here:
 
+- [arriba/visualisation](modules/CCBR/arriba/visualisation) adapts the [nf-core Arriba visualisation module](https://github.com/nf-core/modules/tree/6d46786420b4d7bc88eba026eb389c0c5535d120/modules/nf-core/arriba/visualisation)
 - [bedtools](modules/CCBR/bedtools) adapts the [nf-core bedtools module](https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools)
 - [bwa](modules/CCBR/bwa) adapts the [nf-core bwa module](https://github.com/nf-core/chipseq/tree/51eba00b32885c4d0bec60db3cb0a45eb61e34c5/modules/nf-core/modules/bwa)
 - [cat](modules/cat) adapts the [nf-core cat module](https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat)
