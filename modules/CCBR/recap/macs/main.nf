@@ -9,6 +9,7 @@ process RECAP_MACS {
     output:
         tuple val(meta), path("${meta.id}/MACS_RECAP/*.xls"), emit: recap
         tuple val("${task.process}"), val('macs2'), eval('macs2 --version | sed "s/^macs2 //"'), topic: versions, emit: versions_macs2
+        tuple val("${task.process}"), val('recap'), eval('grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.'), topic: versions, emit: versions_recap
 
     when:
         task.ext.when == null || task.ext.when

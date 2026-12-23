@@ -51,7 +51,7 @@ output:
   - versions:
       type: tuple
       description: |
-        Versions of the selected peak callers and RECAP, also available on the versions topic.
+        Versions of the selected peak callers, RECAP, and the BED converter, also available on the versions topic.
         Structure: [ val(process), val(tool), val(version) ]
 authors:
   - "@kelly-sovacool"

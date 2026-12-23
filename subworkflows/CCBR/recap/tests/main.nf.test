@@ -55,6 +55,7 @@ nextflow_workflow {
             def (reportMeta, report) = workflow.out.recap[0]
             def (peakMeta, peaks) = workflow.out.peaks[0]
             assert peakMeta == reportMeta && peakMeta == [id: 'test', rep: '1', rep_type: 'bio', motif: 'CTCF', peak_caller: 'macs']
+            assert workflow.out.versions.collect { it[1] }.toSet() == ['macs2', 'recap', 'python'] as Set
 
             def table = path(report).readLines().findAll { it && !it.startsWith('#') }
             def columns = table.first().split('\t').toList()
@@ -120,7 +121,7 @@ nextflow_workflow {
             def peaks = workflow.out.peaks.collectEntries { meta, bed -> [(meta.peak_caller): bed] }
             assert reports.keySet() == ['sicer', 'diffreps'] as Set
             assert peaks.keySet() == ['sicer', 'diffreps'] as Set
-            assert workflow.out.versions.collect { it[1] }.toSet() == ['sicer2', 'diffreps', 'recap'] as Set
+            assert workflow.out.versions.collect { it[1] }.toSet() == ['sicer2', 'diffreps', 'recap', 'python'] as Set
 
             peaks.each { caller, bed ->
                 def table = path(reports[caller]).readLines().findAll { it && !it.startsWith('#') }

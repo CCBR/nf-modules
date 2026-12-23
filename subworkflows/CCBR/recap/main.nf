@@ -38,7 +38,7 @@ workflow RECAP {
     if ('macs' in callers) {
         RECAP_MACS ( ch_tagalign )
         ch_recap = ch_recap.mix(RECAP_MACS.out.recap.map(add_caller('macs')))
-        ch_versions = ch_versions.mix(RECAP_MACS.out.versions_macs2)
+        ch_versions = ch_versions.mix(RECAP_MACS.out.versions_macs2, RECAP_MACS.out.versions_recap)
     }
     if ('sicer' in callers) {
         RECAP_SICER ( ch_tagalign, sicer_species )
@@ -52,6 +52,7 @@ workflow RECAP {
     }
 
     RECAP_TO_BED ( ch_recap )
+    ch_versions = ch_versions.mix(RECAP_TO_BED.out.versions_python)
 
     emit:
     recap    = ch_recap               // channel: [ val(meta + peak_caller), path(report) ]
