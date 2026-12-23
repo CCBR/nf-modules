@@ -12,8 +12,10 @@ nextflow_process {
 
     def bedInputs = '''
         def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-inputs-')
-        def chip = fixture.resolve('chip.bed').toFile()
-        def control = fixture.resolve('control.bed').toFile()
+        def chip = fixture.resolve('treatment/reads.bed').toFile()
+        def control = fixture.resolve('control/reads.bed').toFile()
+        java.nio.file.Files.createDirectories(chip.parentFile.toPath())
+        java.nio.file.Files.createDirectories(control.parentFile.toPath())
         def sizes = fixture.resolve('genome.sizes').toFile()
         def bedLine = { chr, start, strand ->
             [chr, start, start + 50, '.', 0, strand].join('\\t')
@@ -48,7 +50,7 @@ nextflow_process {
             assert process.success
             def (meta, report) = process.out.recap[0]
             assert meta == [id: 'test']
-            assert path(report).fileName.toString() == 'chip.RECAP.bootstrap_2.txt'
+            assert path(report).fileName.toString() == 'treatment.RECAP.bootstrap_2.txt'
             def table = path(report).readLines().findAll { !it.startsWith('#') }
             def header = table.first().split('\t').toList()
             assert header.take(3) == ['Chrom', 'Start', 'End']

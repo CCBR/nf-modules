@@ -32,11 +32,11 @@ output:
     - - meta:
           type: map
           description: Groovy map containing sample information
-      - "re-mix/${chip.baseName}.bootstrap_*.bed":
+      - "re-mix/treatment.bootstrap_*.bed":
           type: file
           description: Re-mixed treatment reads, one file per bootstrap
           pattern: "*.bootstrap_*.bed"
-      - "re-mix/${control.baseName}.bootstrap_*.bed":
+      - "re-mix/control.bootstrap_*.bed":
           type: file
           description: Re-mixed control reads, one file per bootstrap
           pattern: "*.bootstrap_*.bed"

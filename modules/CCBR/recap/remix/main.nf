@@ -4,10 +4,10 @@ process RECAP_REMIX {
     container 'nciccbr/recap:v0.4.0'
 
     input:
-    tuple val(meta), path(chip), path(control)
+    tuple val(meta), path(chip, stageAs: 'treatment.bed'), path(control, stageAs: 'control.bed')
 
     output:
-    tuple val(meta), path("re-mix/${chip.baseName}.bootstrap_*.bed"), path("re-mix/${control.baseName}.bootstrap_*.bed"), emit: remix
+    tuple val(meta), path('re-mix/treatment.bootstrap_*.bed'), path('re-mix/control.bootstrap_*.bed'), emit: remix
     tuple val("${task.process}"), val('recap_remix'), eval('grep -m1 "^VERSION=" "$(command -v RECAP_Re-Mix.sh)" | tr -dc 0-9.'), topic: versions, emit: versions_recap
 
     when:
@@ -18,8 +18,8 @@ process RECAP_REMIX {
     """
     RECAP_Re-Mix.sh \\
         -i "\$PWD" \\
-        -t "${chip}" \\
-        -c "${control}" \\
+        -t treatment.bed \\
+        -c control.bed \\
         -o "\$PWD" \\
         ${args}
     """
@@ -27,6 +27,6 @@ process RECAP_REMIX {
     stub:
     """
     mkdir -p re-mix
-    touch "re-mix/${chip.baseName}.bootstrap_1.bed" "re-mix/${control.baseName}.bootstrap_1.bed"
+    touch "re-mix/treatment.bootstrap_1.bed" "re-mix/control.bootstrap_1.bed"
     """
 }

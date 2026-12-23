@@ -4,7 +4,7 @@ process RECAP_MACS {
     container 'nciccbr/recap:v0.4.0'
 
     input:
-        tuple val(meta), path(chip), path(input)
+        tuple val(meta), path(chip, stageAs: 'treatment.bed'), path(input, stageAs: 'control.bed')
 
     output:
         tuple val(meta), path("${meta.id}/MACS_RECAP/*.xls"), emit: recap

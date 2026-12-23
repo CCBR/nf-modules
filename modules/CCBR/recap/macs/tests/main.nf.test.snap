@@ -7,7 +7,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "treatment.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "1": [
@@ -22,7 +22,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "treatment.RECAP.bootstrap_1_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "versions_macs2": [

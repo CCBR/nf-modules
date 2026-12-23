@@ -4,7 +4,7 @@ process RECAP_DIFFREPS {
     container 'nciccbr/recap:v0.4.0'
 
     input:
-    tuple val(meta), path(chip), path(control)
+    tuple val(meta), path(chip, stageAs: 'treatment.bed'), path(control, stageAs: 'control.bed')
     path(chrom_sizes)
 
     output:

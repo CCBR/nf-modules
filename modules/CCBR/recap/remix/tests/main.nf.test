@@ -12,8 +12,10 @@ nextflow_process {
 
     def bedInputs = '''
         def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-remix-')
-        def chip = fixture.resolve('chip.bed').toFile()
-        def control = fixture.resolve('control.bed').toFile()
+        def chip = fixture.resolve('treatment/reads.bed').toFile()
+        def control = fixture.resolve('control/reads.bed').toFile()
+        java.nio.file.Files.createDirectories(chip.parentFile.toPath())
+        java.nio.file.Files.createDirectories(control.parentFile.toPath())
         chip.text = (1..200).collect { "chr1\\t${it * 100}\\t${it * 100 + 50}\\tchip${it}\\t0\\t+" }.join('\\n') + '\\n'
         control.text = (1..100).collect { "chr1\\t${it * 100}\\t${it * 100 + 50}\\tcontrol${it}\\t0\\t-" }.join('\\n') + '\\n'
         input[0] = Channel.of([[id: 'test'], file(chip, checkIfExists: true), file(control, checkIfExists: true)])
@@ -31,7 +33,7 @@ nextflow_process {
             assert meta == [id: 'test']
             chips = chips.sort { it.toString() }
             controls = controls.sort { it.toString() }
-            assert chips*.toString()*.tokenize('/')*.last() == ['chip.bootstrap_1.bed', 'chip.bootstrap_2.bed']
+            assert chips*.toString()*.tokenize('/')*.last() == ['treatment.bootstrap_1.bed', 'treatment.bootstrap_2.bed']
             assert controls*.toString()*.tokenize('/')*.last() == ['control.bootstrap_1.bed', 'control.bootstrap_2.bed']
             def reads = (0..1).collect { i -> [path(chips[i]).readLines(), path(controls[i]).readLines()] }
             assert reads.every { chip, control -> chip.size() == 200 && control.size() == 100 }

@@ -7,7 +7,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.RECAP.bootstrap_1-W200-G600-islands-summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "treatment.RECAP.bootstrap_1-W200-G600-islands-summary:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "1": [
@@ -29,7 +29,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.RECAP.bootstrap_1-W200-G600-islands-summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "treatment.RECAP.bootstrap_1-W200-G600-islands-summary:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "versions_recap": [
@@ -48,7 +48,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-23T16:14:22.23146141",
+        "timestamp": "2026-12-23T16:43:45.485575976",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"

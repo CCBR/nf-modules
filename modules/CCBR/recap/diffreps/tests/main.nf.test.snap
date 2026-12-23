@@ -30,7 +30,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.RECAP.bootstrap_1.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "treatment.RECAP.bootstrap_1.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "1": [
@@ -52,7 +52,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.RECAP.bootstrap_1.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                        "treatment.RECAP.bootstrap_1.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "versions_diffreps": [
@@ -71,7 +71,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-23T16:13:27.311241673",
+        "timestamp": "2026-12-23T16:42:50.757923853",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"

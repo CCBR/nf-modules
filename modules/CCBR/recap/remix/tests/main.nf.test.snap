@@ -8,8 +8,8 @@
                             "id": "test"
                         },
                         [
-                            "chip.bootstrap_1.bed:md5,4c9c76ab58d81a7a11bb1f335c873706",
-                            "chip.bootstrap_2.bed:md5,1d5d109aeb2b4700c13bb400e1cf1a8d"
+                            "treatment.bootstrap_1.bed:md5,4c9c76ab58d81a7a11bb1f335c873706",
+                            "treatment.bootstrap_2.bed:md5,1d5d109aeb2b4700c13bb400e1cf1a8d"
                         ],
                         [
                             "control.bootstrap_1.bed:md5,d8b1f9709572955158c3ed6081cd27d3",
@@ -30,8 +30,8 @@
                             "id": "test"
                         },
                         [
-                            "chip.bootstrap_1.bed:md5,4c9c76ab58d81a7a11bb1f335c873706",
-                            "chip.bootstrap_2.bed:md5,1d5d109aeb2b4700c13bb400e1cf1a8d"
+                            "treatment.bootstrap_1.bed:md5,4c9c76ab58d81a7a11bb1f335c873706",
+                            "treatment.bootstrap_2.bed:md5,1d5d109aeb2b4700c13bb400e1cf1a8d"
                         ],
                         [
                             "control.bootstrap_1.bed:md5,d8b1f9709572955158c3ed6081cd27d3",
@@ -48,7 +48,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-23T16:22:22.026115095",
+        "timestamp": "2026-12-23T16:43:23.419751223",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"
@@ -62,7 +62,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "treatment.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
                         "control.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
@@ -78,7 +78,7 @@
                         {
                             "id": "test"
                         },
-                        "chip.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "treatment.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
                         "control.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
@@ -91,7 +91,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-23T13:44:20.799221069",
+        "timestamp": "2026-12-23T16:43:29.503980219",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"
