@@ -7,7 +7,7 @@
 
 ### New subworkflows
 
-- Add `arriba` to call fusions, sort and index the chimeric BAM, and render fusion plots. (#78, @kelly-sovacool)
+- Add `arriba` to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE's container. (#78, @kelly-sovacool)
 
 ## nf-modules 0.2.0
 

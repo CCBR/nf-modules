@@ -6,8 +6,6 @@ process FUSION_ARRIBA {
     tag "$meta.id"
     label 'process_high'
 
-    // TODO nf-core: See section in main README for further information regarding finding and adding container addresses to the section below.
-    conda "${moduleDir}/environment.yml"
     container "docker.io/nciccbr/ccbr_arriba_2.0.0:v0.0.1"
 
     input:
@@ -25,6 +23,7 @@ process FUSION_ARRIBA {
     tuple val(meta), path("*Log.final.out")          , emit: log_final
     tuple val(meta), path("*Log.out")                , emit: log_out
     tuple val(meta), path("*Log.progress.out")       , emit: log_progress
+    tuple val(meta), path("*.sorted.bam"), path("*.sorted.bam.bai"), emit: sorted_bam
     tuple val("${task.process}"), val('star'),   eval('STAR --version | sed "s/STAR_//"'),                                   emit: versions_star,   topic: versions
     tuple val("${task.process}"), val('arriba'), eval('arriba -h | grep \'Version:\' 2>&1 |  sed \'s/Version:\\s//\''), emit: versions_arriba, topic: versions
 
@@ -55,6 +54,8 @@ process FUSION_ARRIBA {
     }
 
     """
+    set -o pipefail
+
     # Optimal readlength for sjdbOverhang = max(ReadLength) - 1 [Default: 100]
     readlength=\$(
         zcat -f ${reads[0]} | \\
@@ -85,6 +86,10 @@ process FUSION_ARRIBA {
         ${known_fusions_arg} \\
         ${args_arriba}
 
+    samtools sort -@ ${task.cpus} -m 2G -T sort -O bam \\
+        ${prefix}.Aligned.out.bam > ${prefix}.Aligned.out.sorted.bam
+    samtools index ${prefix}.Aligned.out.sorted.bam ${prefix}.Aligned.out.sorted.bam.bai
+
     # Temporary STAR directories
     # are not always cleaned up by STAR, especially in case of errors, and can take up a lot of space
     rm -rf ${prefix}._STARtmp
@@ -105,6 +110,7 @@ process FUSION_ARRIBA {
     touch ${prefix}.fusions.tsv
     touch ${prefix}.fusions.discarded.tsv
     touch ${prefix}.Aligned.out.bam
+    touch ${prefix}.Aligned.out.sorted.bam ${prefix}.Aligned.out.sorted.bam.bai
     touch ${prefix}.Log.final.out
     touch ${prefix}.Log.out
     touch ${prefix}.Log.progress.out

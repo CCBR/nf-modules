@@ -17,7 +17,6 @@ keywords:
   - rna-seq
 components:
   - fusion/arriba
-  - samtools/sort
   - arriba/visualisation
 input:
   - ch_reads:

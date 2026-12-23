@@ -2,10 +2,7 @@ process ARRIBA_VISUALISATION {
     tag "$meta.id"
     label 'process_medium'
 
-    conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
-        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/27/27475cdcdbcc8c0ffb6b5ca8c2e6567dbe490edb96f5df4e8f01f4f95912dcd3/data' :
-        'community.wave.seqera.io/library/arriba_wget:a3e48cf793a0b654' }"
+    container "docker.io/nciccbr/ccbr_arriba_2.0.0:v0.0.1"
 
     input:
     tuple val(meta), path(bam), path(bai), path(fusions)
@@ -27,7 +24,7 @@ process ARRIBA_VISUALISATION {
     def arg_protein_domains = protein_domains ? "--proteinDomains=$protein_domains" : ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
-    draw_fusions.R \\
+    R_LIBS_SITE=/usr/local/lib/R/site-library draw_fusions.R \\
         --fusions=$fusions \\
         --output=${prefix}.pdf \\
         --annotation=$gtf \\

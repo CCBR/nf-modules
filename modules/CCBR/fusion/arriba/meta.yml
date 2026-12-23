@@ -124,6 +124,18 @@ output:
           pattern: "*.Aligned.out.bam"
           ontologies:
             - edam: http://edamontology.org/format_2572 # BAM
+  sorted_bam:
+    - - meta:
+          type: map
+          description: Sample metadata
+      - "*.sorted.bam":
+          type: file
+          description: Coordinate-sorted chimeric BAM
+          pattern: "*.sorted.bam"
+      - "*.sorted.bam.bai":
+          type: file
+          description: Index of the coordinate-sorted BAM
+          pattern: "*.sorted.bam.bai"
   log_final:
     - - meta:
           type: map

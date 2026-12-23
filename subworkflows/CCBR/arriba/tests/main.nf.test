@@ -8,7 +8,6 @@ nextflow_workflow {
     tag "subworkflows/arriba"
     tag "subworkflows_CCBR"
     tag "fusion/arriba"
-    tag "samtools/sort"
     tag "arriba/visualisation"
 
     test("arriba - homo_sapiens - paired_end - stub") {

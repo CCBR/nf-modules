@@ -8,7 +8,6 @@ nextflow_workflow {
     tag "subworkflows/arriba"
     tag "subworkflows_CCBR"
     tag "fusion/arriba"
-    tag "samtools/sort"
     tag "arriba/visualisation"
 
         test("arriba full") {
@@ -22,8 +21,8 @@ nextflow_workflow {
                 input[0] = Channel.of([
                     [ id:'test', single_end:false ],
                     [
-                        file('${projectDir}/tests/test_data/arriba/read.R1.fastq.gz', checkIfExists: true),
-                        file('${projectDir}/tests/test_data/arriba/read.R2.fastq.gz', checkIfExists: true)
+                        file(params.test_data['homo_sapiens']['illumina']['test_rnaseq_1_fastq_gz'], checkIfExists: true),
+                        file(params.test_data['homo_sapiens']['illumina']['test_rnaseq_2_fastq_gz'], checkIfExists: true)
                     ]
                 ])
                 // STAR genome index — tuple [meta, dir]
@@ -41,7 +40,7 @@ nextflow_workflow {
                     [ id:'genome' ],
                     file("/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/GRCh38.d1.vd1.fa", checkIfExists: true)
                 ])
-                // Fusion blacklist — use sjdb_placeholder as a stand-in so the blacklist gate fires
+                // Fusion blacklist
                 input[4] = Channel.value(
                     file("/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz", checkIfExists: true)
                 )
