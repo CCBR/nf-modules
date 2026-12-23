@@ -55,6 +55,10 @@ Use `--profile apptainer` instead of `--profile docker` in the test commands bel
 
 3. Edit `main.nf`. Set a `container` with a pinned version tag (not `latest`), such as one of the `nciccbr/*` images from [CCBR/dockers2](https://github.com/CCBR/dockers2).
    The container is the preferred way to run the module. If you also want to support Conda, you can keep the `conda` line and its environment file.
+
+   If a module's custom process script lives in a separate file, commit it in the module's `templates/` directory next to `main.nf` and load it with `template 'script.py'` in the `script:` block.
+   Don't rely on the source pipeline's `bin/` directory. See [custom/countfastq](../modules/CCBR/custom/countfastq) for an example.
+
 4. Fill in `meta.yml` with a description, keywords, the tools used, and every input and output.
    This file is used to build the [documentation website](https://ccbr.github.io/nf-modules/).
 
