@@ -25,21 +25,17 @@ Also check [modules/CCBR](../modules/CCBR) and [subworkflows/CCBR](../subworkflo
 ### Set up your tools
 
 We use [Pixi](https://pixi.sh) on Apple Silicon and Linux x86-64 (including Biowulf) to install the right versions of Nextflow, nf-core tools, and nf-test.
-After [installing a current release of Pixi](https://pixi.sh/latest/#installation), run commands from the repository root. Use `pixi run nf-core` for nf-core tools and `pixi run -e test nf-test` for nf-test.
+After [installing a current release of Pixi](https://pixi.sh/latest/#installation), run commands from the repository root with `pixi run <command>`. The default environment includes nf-core tools, nf-test, and documentation dependencies.
 To run tests, use Docker, Podman (`--profile podman`), or Apptainer (`--profile apptainer`).
 
 #### On Biowulf
 
 Install a current Pixi release in your user account; Biowulf's `pixi/0.40.3` module cannot read this repository's lockfile.
 Run tests on a compute node, not the login node. For a small test, start an [interactive job](https://hpc.nih.gov/docs/userguide.html#int) with `sinteractive --cpus-per-task=4 --mem=10g`.
-On the compute node, load [Apptainer](https://hpc.nih.gov/apps/apptainer.html), set up the NIH bind paths, and keep the image caches on `/data`:
+On the compute node, load [Apptainer](https://hpc.nih.gov/apps/apptainer.html):
 
 ```sh
 module load apptainer
-source /usr/local/current/apptainer/app_conf/sing_binds
-export APPTAINER_CACHEDIR="/data/$USER/.apptainer"
-export NXF_APPTAINER_CACHEDIR="/data/$USER/.nextflow/apptainer"
-mkdir -p "$NXF_APPTAINER_CACHEDIR"
 ```
 
 Use `--profile apptainer` instead of `--profile docker` in the test commands below.
@@ -91,7 +87,7 @@ Never commit real patient data.
 Run the tests and create the snapshot file:
 
 ```sh
-pixi run -e test nf-test test --tag <tool>/<subtool> --profile docker --update-snapshot
+pixi run nf-test test --tag <tool>/<subtool> --profile docker --update-snapshot
 ```
 
 Open `main.nf.test.snap` and check that the outputs look right.
