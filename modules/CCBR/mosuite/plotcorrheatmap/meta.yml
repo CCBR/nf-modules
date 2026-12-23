@@ -1,0 +1,59 @@
+name: mosuite_plotcorrheatmap
+description: Plot a clustered sample correlation-distance heatmap from a MOSuite dataset.
+keywords:
+  - mosuite
+  - multiomics
+  - correlation
+  - heatmap
+tools:
+  - mosuite:
+      description: R package for differential multi-omics analysis.
+      homepage: https://github.com/CCBR/MOSuite
+      documentation: https://ccbr.github.io/MOSuite/
+      licence:
+        - MIT
+input:
+  - - meta:
+        type: map
+        description: Dataset metadata, including a unique id.
+    - moo:
+        type: file
+        description: Serialized MOSuite multiOmicDataSet.
+        pattern: "*.rds"
+  - options:
+      type: map
+      description: Named overrides for the defaults in main.nf. Pass an empty map to use defaults.
+output:
+  figures:
+    - - meta:
+          type: map
+          description: Dataset metadata, including a unique id.
+      - figures/correlation/${prefix}.png:
+          type: file
+          description: Clustered sample correlation-distance heatmap.
+          pattern: "*.png"
+  versions_mosuite:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - mosuite:
+          type: string
+          description: The name of the tool
+      - Rscript -e 'cat(as.character(packageVersion("MOSuite")))':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - mosuite:
+          type: string
+          description: The name of the tool
+      - Rscript -e 'cat(as.character(packageVersion("MOSuite")))':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

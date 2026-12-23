@@ -16,6 +16,7 @@ components:
   - mosuite/diffcounts
   - mosuite/filterdiff
   - mosuite/plotexprheatmap
+  - mosuite/plotcorrheatmap
   - mosuite/plotpca2d
   - mosuite/plotpca3d
   - mosuite/plotvolcanoenhanced
@@ -91,6 +92,9 @@ output:
   - pca_2d_figures:
       type: file
       description: Channel of [meta, figures/pca/*.png] tuples from mosuite/plotpca2d.
+  - corr_heatmap_figures:
+      type: file
+      description: Channel of [meta, figures/correlation/*.png] tuples from mosuite/plotcorrheatmap.
   - pca_2d_html:
       type: file
       description: Channel of [meta, figures/pca/*.html] tuples from mosuite/plotpca2d.

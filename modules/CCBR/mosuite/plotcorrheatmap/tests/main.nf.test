@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test Process MOSUITE_PLOTCORRHEATMAP"
+    script "../main.nf"
+    process "MOSUITE_PLOTCORRHEATMAP"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "mosuite"
+    tag "mosuite/plotcorrheatmap"
+    tag "mosuite/createdataset"
+
+    setup {
+        run("MOSUITE_CREATEDATASET") {
+            script "../../createdataset/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                    [id: 'training'],
+                    file(params.test_data['mosuite']['samplesheet'], checkIfExists: true),
+                    file(params.test_data['mosuite']['counts'], checkIfExists: true)
+                ])
+                input[1] = [:]
+                """
+            }
+        }
+    }
+
+    ["training counts", "training counts - stub"].each { name ->
+        test(name) {
+            if (name.endsWith(" - stub")) {
+                options "-stub-run"
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = MOSUITE_CREATEDATASET.out.moo
+                    input[1] = [
+                        count_type: 'raw', sub_count_type: 'null',
+                        group_colname: 'Group,Batch', label_colname: 'null',
+                        image_width: 4, image_height: 3, dpi: 72
+                    ]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.figures.size() == 1
+                assert process.out.figures[0][0] == [id: 'training']
+                if (!name.endsWith(" - stub")) {
+                    def header = file(process.out.figures[0][1]).withInputStream { it.readNBytes(24) }
+                    assert java.util.Arrays.copyOf(header, 8).encodeHex().toString() == "89504e470d0a1a0a"
+                    def dimensions = java.nio.ByteBuffer.wrap(header, 16, 8)
+                    assert dimensions.getInt() == 288
+                    assert dimensions.getInt() == 216
+                }
+                assert snapshot(
+                    figures: process.out.figures.collect { row -> [row[0], file(row[1]).name] },
+                    versions: process.out.versions_mosuite
+                ).match()
+            }
+        }
+    }
+}

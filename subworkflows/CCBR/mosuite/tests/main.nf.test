@@ -14,6 +14,7 @@ nextflow_workflow {
     tag "mosuite/diffcounts"
     tag "mosuite/filterdiff"
     tag "mosuite/plotexprheatmap"
+    tag "mosuite/plotcorrheatmap"
     tag "mosuite/plotpca2d"
     tag "mosuite/plotpca3d"
     tag "mosuite/plotvolcanoenhanced"
@@ -21,7 +22,7 @@ nextflow_workflow {
     tag "mosuite/plotvenndiagram"
     tag "mosuite/exportproperties"
 
-    ["synthetic counts", "synthetic counts - stub"].each { name ->
+    ["training counts", "training counts - stub"].each { name ->
         test(name) {
             if (name.endsWith(" - stub")) {
                 options "-stub-run"
@@ -31,11 +32,11 @@ nextflow_workflow {
                 workflow {
                     """
                     input[0] = channel.of([
-                                        [id: 'synthetic'],
-                                        file("${baseDir}/data/mosuite/samplesheet.csv", checkIfExists: true),
-                                        file("${baseDir}/data/mosuite/counts.csv", checkIfExists: true)
+                                        [id: 'training'],
+                                        file(params.test_data['mosuite']['samplesheet'], checkIfExists: true),
+                                        file(params.test_data['mosuite']['counts'], checkIfExists: true)
                                     ])
-                    input[1] = [group_colname: 'Condition', batch_colname: 'Batch', contrasts: 'B-A,C-A,B-C']
+                    input[1] = [group_colname: 'Group', batch_colname: 'Batch', contrasts: 'B-A,C-A,B-C']
                     input[2] = [plotexprheatmap: [image_width: 8, image_height: 6]]
                     """
                 }
@@ -43,7 +44,7 @@ nextflow_workflow {
 
             then {
                 assert workflow.success
-                assert workflow.out.versions.size() == 14
+                assert workflow.out.versions.size() == 15
                 if (!name.endsWith(" - stub")) {
                     def differentialTable = path(workflow.out.diff_table[0][1])
                     assert differentialTable.readLines().first().contains("B-A_logFC")
@@ -67,6 +68,7 @@ nextflow_workflow {
                     filter_diff_figures: workflow.out.filter_diff_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
                     heatmap_moo: workflow.out.heatmap_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
                     heatmap_figures: workflow.out.heatmap_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    corr_heatmap_figures: workflow.out.corr_heatmap_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
                     pca_2d_figures: workflow.out.pca_2d_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
                     pca_2d_html: workflow.out.pca_2d_html.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
                     pca_3d_figures: workflow.out.pca_3d_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },

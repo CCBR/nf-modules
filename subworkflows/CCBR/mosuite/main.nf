@@ -6,6 +6,7 @@ include { MOSUITE_BATCHCORRECTCOUNTS } from '../../../modules/CCBR/mosuite/batch
 include { MOSUITE_DIFFCOUNTS } from '../../../modules/CCBR/mosuite/diffcounts/main'
 include { MOSUITE_FILTERDIFF } from '../../../modules/CCBR/mosuite/filterdiff/main'
 include { MOSUITE_PLOTEXPRHEATMAP } from '../../../modules/CCBR/mosuite/plotexprheatmap/main'
+include { MOSUITE_PLOTCORRHEATMAP } from '../../../modules/CCBR/mosuite/plotcorrheatmap/main'
 include { MOSUITE_PLOTPCA2D } from '../../../modules/CCBR/mosuite/plotpca2d/main'
 include { MOSUITE_PLOTPCA3D } from '../../../modules/CCBR/mosuite/plotpca3d/main'
 include { MOSUITE_PLOTVOLCANOENHANCED } from '../../../modules/CCBR/mosuite/plotvolcanoenhanced/main'
@@ -48,6 +49,7 @@ workflow MOSUITE {
             group_columns: "${design.group_colname},${design.batch_colname}",
         ],
         plotpca2d: [group_colname: design.group_colname, label_colname: design.label_colname],
+        plotcorrheatmap: [group_colname: design.group_colname, label_colname: design.label_colname],
         plotpca3d: [group_colname: design.group_colname, label_colname: design.label_colname],
         plotvolcanoenhanced: [:],
         plotvolcanosummary: [:],
@@ -62,6 +64,7 @@ workflow MOSUITE {
     MOSUITE_DIFFCOUNTS(MOSUITE_FILTERCOUNTS.out.moo, defaults.diffcounts + (options.diffcounts ?: [:]))
     MOSUITE_FILTERDIFF(MOSUITE_DIFFCOUNTS.out.moo, defaults.filterdiff + (options.filterdiff ?: [:]))
     MOSUITE_PLOTEXPRHEATMAP(MOSUITE_NORMALIZECOUNTS.out.moo, defaults.plotexprheatmap + (options.plotexprheatmap ?: [:]))
+    MOSUITE_PLOTCORRHEATMAP(MOSUITE_NORMALIZECOUNTS.out.moo, defaults.plotcorrheatmap + (options.plotcorrheatmap ?: [:]))
     MOSUITE_PLOTPCA2D(MOSUITE_NORMALIZECOUNTS.out.moo, defaults.plotpca2d + (options.plotpca2d ?: [:]))
     MOSUITE_PLOTPCA3D(MOSUITE_NORMALIZECOUNTS.out.moo, defaults.plotpca3d + (options.plotpca3d ?: [:]))
     MOSUITE_PLOTVOLCANOENHANCED(MOSUITE_FILTERDIFF.out.moo, defaults.plotvolcanoenhanced + (options.plotvolcanoenhanced ?: [:]))
@@ -77,6 +80,7 @@ workflow MOSUITE {
         MOSUITE_DIFFCOUNTS.out.versions_mosuite,
         MOSUITE_FILTERDIFF.out.versions_mosuite,
         MOSUITE_PLOTEXPRHEATMAP.out.versions_mosuite,
+        MOSUITE_PLOTCORRHEATMAP.out.versions_mosuite,
         MOSUITE_PLOTPCA2D.out.versions_mosuite,
         MOSUITE_PLOTPCA3D.out.versions_mosuite,
         MOSUITE_PLOTVOLCANOENHANCED.out.versions_mosuite,
@@ -103,6 +107,7 @@ workflow MOSUITE {
     filter_diff_figures = MOSUITE_FILTERDIFF.out.figures // channel: [ meta, path ]
     heatmap_moo = MOSUITE_PLOTEXPRHEATMAP.out.moo // channel: [ meta, path ]
     heatmap_figures = MOSUITE_PLOTEXPRHEATMAP.out.figures // channel: [ meta, path ]
+    corr_heatmap_figures = MOSUITE_PLOTCORRHEATMAP.out.figures // channel: [ meta, path ]
     pca_2d_figures = MOSUITE_PLOTPCA2D.out.figures // channel: [ meta, path ]
     pca_2d_html = MOSUITE_PLOTPCA2D.out.html // channel: [ meta, path ]
     pca_3d_figures = MOSUITE_PLOTPCA3D.out.figures // channel: [ meta, path ]

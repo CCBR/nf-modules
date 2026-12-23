@@ -1,0 +1,54 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        "corr_heatmap.png"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTCORRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:19:51.943659",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        "corr_heatmap.png"
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTCORRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:19:45.804542",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
