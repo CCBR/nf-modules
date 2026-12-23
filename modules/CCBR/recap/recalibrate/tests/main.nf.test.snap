@@ -1,0 +1,84 @@
+{
+    "recalibrates p-values against all re-mixed tables": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "peaks.RECAP.tsv:md5,d906b65fcfde1d189a6156e11b325d96"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RECAP_RECALIBRATE",
+                        "recap",
+                        "1.2.6"
+                    ]
+                ],
+                "recap": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "peaks.RECAP.tsv:md5,d906b65fcfde1d189a6156e11b325d96"
+                    ]
+                ],
+                "versions_recap": [
+                    [
+                        "RECAP_RECALIBRATE",
+                        "recap",
+                        "1.2.6"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:13:48.90007995",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "stub creates a RECAP table": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "peaks.RECAP.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RECAP_RECALIBRATE",
+                        "recap",
+                        "1.2.6"
+                    ]
+                ],
+                "recap": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "peaks.RECAP.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_recap": [
+                    [
+                        "RECAP_RECALIBRATE",
+                        "recap",
+                        "1.2.6"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:13:54.473649542",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

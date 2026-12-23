@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test Process RECAP_RECALIBRATE"
+    script "../main.nf"
+    process "RECAP_RECALIBRATE"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "recap"
+    tag "recap/recalibrate"
+
+    def tableInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-tables-')
+        def write = { name, pvalues ->
+            def table = fixture.resolve(name).toFile()
+            table.text = 'chrom\\tstart\\tend\\tpvalue\\n' +
+                pvalues.withIndex().collect { p, i -> "chr1\\t${i * 100}\\t${i * 100 + 50}\\t${p}\\n" }.join('')
+            file(table, checkIfExists: true)
+        }
+        input[0] = Channel.of([
+            [id: 'test'],
+            write('peaks.tsv', [0.0001, 0.02, 0.3, 0.9]),
+            [write('peaks.bootstrap_1.tsv', [0.01, 0.2, 0.5]), write('peaks.bootstrap_2.tsv', [0.05, 0.4, 0.8])]
+        ])
+    '''
+
+    test("recalibrates p-values against all re-mixed tables") {
+
+        when {
+            process { tableInputs }
+        }
+
+        then {
+            assert process.success
+            def (meta, report) = process.out.recap[0]
+            assert meta == [id: 'test']
+            assert path(report).fileName.toString() == 'peaks.RECAP.tsv'
+            def table = path(report).readLines()*.split('\t')*.toList()
+            assert table[0] == ['chrom', 'start', 'end', 'pvalue', 'RECAP', 'BH(RECAP)']
+            def recap = table.drop(1).collect { it[4].toDouble() }
+            assert recap.size() == 4
+            assert recap == recap.sort(false)
+            assert recap.every { 0 <= it && it <= 1 }
+            assert recap.last() == 1
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+    test("stub creates a RECAP table") {
+
+        options "-stub"
+
+        when {
+            process { tableInputs }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}

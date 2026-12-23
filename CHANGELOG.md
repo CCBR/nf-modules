@@ -1,13 +1,18 @@
 ## nf-modules development version
 
-### New modules
-
-- Add `fusion/arriba` for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)
-- Add `arriba/visualisation` to plot fusion calls as PDFs. (#78, @kelly-sovacool)
-
-### New subworkflows
-
-- Add `arriba` to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE's container. (#78, @kelly-sovacool)
+- Add RECAP support for recalibrating peak p-values and producing BED5 peaks. (#49, @kelly-sovacool)
+  - Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads.
+  - Add the `RECAP` subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads.
+  - Use the RECAP `v0.4.0` container.
+  - Add `recap/tobed` to convert RECAP peak tables to BED5.
+  - Add `recap/sicer` and `recap/diffreps` to recalibrate SICER2 and diffReps peaks.
+  - Add `recap/remix` and `recap/recalibrate` to recalibrate peaks from any peak caller.
+  - Let the `RECAP` subworkflow run any combination of MACS2, SICER2, and diffReps, recording each in `meta.peak_caller`.
+  - Convert SICER2, diffReps, and generic RECAP tables to BED5 with `recap/tobed`.
+- Add Arriba support for paired-end gene-fusion detection and visualization. (#78, @kelly-sovacool)
+  - Add `fusion/arriba`, which accepts STAR indexes built with or without a GTF.
+  - Add `arriba/visualisation` to plot fusion calls as PDFs.
+  - Add the `arriba` subworkflow to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE's container.
 
 ## nf-modules 0.2.0
 

@@ -1,0 +1,82 @@
+nextflow_process {
+
+    name "Test Process RECAP_MACS"
+    script "../main.nf"
+    process "RECAP_MACS"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "recap"
+    tag "recap/macs"
+
+    def bedInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-inputs-')
+        def chip = fixture.resolve('treatment/reads.bed').toFile()
+        def control = fixture.resolve('control/reads.bed').toFile()
+        java.nio.file.Files.createDirectories(chip.parentFile.toPath())
+        java.nio.file.Files.createDirectories(control.parentFile.toPath())
+        def bedLine = { chr, start, strand ->
+            [chr, start, start + 50, '.', 0, strand].join('\\t')
+        }
+
+        // Shared background reads and treatment-only strand pairs, sized so MACS2 can fit its default model.
+        chip.withWriter('UTF-8') { writer ->
+            (1..150000).each { writer.writeLine(bedLine('chrI', it * 2000, '+')) }
+        }
+        java.nio.file.Files.copy(chip.toPath(), control.toPath())
+        chip.withWriterAppend('UTF-8') { writer ->
+            (1..640).each {
+                writer.writeLine(bedLine('chrII', it * 2000, '+'))
+                writer.writeLine(bedLine('chrII', it * 2000 + 100, '-'))
+            }
+        }
+        control.withWriterAppend('UTF-8') { writer ->
+            writer.writeLine(bedLine('chrII', 1500000, '+'))
+        }
+
+        input[0] = Channel.of([[id: 'test'], file(chip, checkIfExists: true), file(control, checkIfExists: true)])
+    '''
+
+    test("synthetic BED reads produce recalibrated peaks") {
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assert process.success
+            assert process.out.recap.size() == 1
+            def (meta, report) = process.out.recap[0]
+            assert meta.id == 'test'
+            def table = path(report).readLines().findAll { it && !it.startsWith('#') }
+            assert table.size() > 1
+            def header = table.first().split('\t').toList()
+            assert header.takeRight(2) == ['RECAP', 'BH(RECAP)']
+            assert table.drop(1).every { row ->
+                def values = row.split('\t')
+                values.size() == header.size() &&
+                    values[0] == 'chrII' &&
+                    values.takeRight(2).every { 0 <= it.toDouble() && it.toDouble() <= 1 }
+            }
+        }
+
+    }
+
+    test("stub creates a RECAP report") {
+
+        options "-stub"
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

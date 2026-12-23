@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_tobed"
+description: Convert RECAP peak tables from MACS2, SICER2, diffReps, or other peak callers to BED5 with zero-based coordinates and -log10(RECAP p-value) scores.
+keywords:
+  - RECAP
+  - bed
+  - ChIP-seq
+tools:
+  - RECAP:
+      description: RE-CAlibration of P-values from ChIP-seq peak calling.
+      homepage: "https://github.com/CCBR/RECAP"
+      documentation: "https://github.com/CCBR/RECAP"
+      tool_dev_url: "https://github.com/CCBR/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - report:
+        type: file
+        description: |
+          RECAP peak table with a header row and a RECAP column, or a headerless SICER2 RECAP table.
+          MACS2, SICER2, and diffReps tables are detected from their headers and converted to BED coordinates.
+          Other tables need chromosome, start, and end columns in BED coordinates, such as chr/chrom, start, and end.
+          Peaks are named from a name column when present, otherwise as chrom:start-end.
+        pattern: "*"
+output:
+  peaks:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "${task.ext.prefix ?: report.baseName}.bed":
+          type: file
+          description: |
+            BED5 peaks with zero-based coordinates and a -log10(RECAP p-value) score.
+            Zero p-values are floored to the smallest positive normal float.
+          pattern: "*.bed"
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - python:
+          type: string
+          description: Name of the tool
+      - 'python3 --version | sed "s/^Python //"':
+          type: eval
+          description: Expression that returns the Python version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - python:
+          type: string
+          description: Name of the tool
+      - 'python3 --version | sed "s/^Python //"':
+          type: eval
+          description: Expression that returns the Python version
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"
