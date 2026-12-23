@@ -2,7 +2,7 @@
 authors = ["Kelly Sovacool <kelly.sovacool@nih.gov>"]
 channels = ["conda-forge", "bioconda"]
 name = "nf-modules"
-platforms = ["osx-arm64"]
+platforms = ["osx-arm64", "linux-64"]
 version = "0.1.0"
 
 [tasks]

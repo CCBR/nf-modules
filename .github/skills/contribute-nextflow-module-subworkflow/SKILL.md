@@ -60,7 +60,7 @@ The repo is laid out like nf-core/modules (`.nf-core.yml` sets `repository_type:
 
 For a port, reuse a CCBR/nf-modules checkout in the workspace or clone it into a separate workspace folder outside the pipeline checkout. If no such location is available, ask the user to make a destination checkout available. Check the Git remotes to confirm the destination is CCBR/nf-modules or a fork. Keep the pipeline checkout unchanged.
 
-Run the contribution commands below from the root of the CCBR/nf-modules checkout. Use `pixi run` for the repo's tool versions. nf-test reads `nf-test.config` from that checkout.
+Run the contribution commands below from the root of the CCBR/nf-modules checkout. Use `pixi run nf-core` for nf-core tools and `pixi run -e test nf-test` for nf-test. nf-test reads `nf-test.config` from that checkout.
 
 Before writing code, identify:
 
@@ -136,8 +136,8 @@ For subworkflows, make sure all required modules are in the destination checkout
 If you used `nf-core modules create` or `nf-core subworkflows create` in step 3, edit the `tests/main.nf.test` it created. If you already have a `main.nf` but no test, generate a starter test with the command for your component:
 
 ```sh
-pixi run nf-test generate process modules/CCBR/<tool>/<subtool>/main.nf
-pixi run nf-test generate workflow subworkflows/CCBR/<name>/main.nf
+pixi run -e test nf-test generate process modules/CCBR/<tool>/<subtool>/main.nf
+pixi run -e test nf-test generate workflow subworkflows/CCBR/<name>/main.nf
 ```
 
 The generator writes `main.nf.test` in the same folder as `main.nf`. Move it into the component's `tests/` directory and set `script "../main.nf"`.
@@ -219,14 +219,16 @@ For a subworkflow, use `nextflow_workflow` with `script "../main.nf"`, `workflow
 
 ### 6. Run the tests and generate snapshots
 
-Start Docker or Podman, then create the snapshot and run the tests again without `--update-snapshot` to confirm the results are stable:
+Start the container engine, then create the snapshot and run the tests again without `--update-snapshot` to confirm the results are stable:
 
 ```sh
-pixi run nf-test test --tag <tool>/<subtool> --profile docker --update-snapshot
-pixi run nf-test test --tag <tool>/<subtool> --profile docker
+pixi run -e test nf-test test --tag <tool>/<subtool> --profile docker --update-snapshot
+pixi run -e test nf-test test --tag <tool>/<subtool> --profile docker
 ```
 
-Use `--tag subworkflows/<name>` for subworkflows, and `--profile podman` if that's the user's available container engine. Open `main.nf.test.snap` and check it:
+Use `--tag subworkflows/<name>` for subworkflows. If using Podman, replace `--profile docker` with `--profile podman`. On Biowulf, follow the [compute-node and Apptainer setup in the contributor guide](https://github.com/CCBR/nf-modules/blob/main/.github/CONTRIBUTING.md#on-biowulf) and use `--profile apptainer`.
+
+Open `main.nf.test.snap` and check it:
 
 - every output channel appears, and the md5 sums belong to real content rather than an empty file (unless empty is expected)
 - the version entries show the tool versions you expect
@@ -267,7 +269,7 @@ This example shows how to port a component like `custom/bed2saf`. That module no
 1. In the project checkout, read the conversion script and its caller. Identify the BED input, the SAF output, and any settings that only apply to the pipeline.
 2. In the CCBR/nf-modules checkout, check for an equivalent in nf-core and CCBR/nf-modules before writing code.
 3. For a new port, put `CUSTOM_BED2SAF` and its `meta.yml` in `modules/CCBR/custom/bed2saf/`. Pass the BED file as an input so the module can run without the project checkout. Add an nf-test using `params.test_data['sarscov2']['genome']['test_bed']`.
-4. From the CCBR/nf-modules checkout, run `pixi run nf-test test --tag custom/bed2saf --profile docker --update-snapshot`, review the snapshot, and rerun without `--update-snapshot`. Then run `pixi run nf-core modules lint custom/bed2saf`.
+4. From the CCBR/nf-modules checkout, run `pixi run -e test nf-test test --tag custom/bed2saf --profile docker --update-snapshot` (use `--profile apptainer` on Biowulf), review the snapshot, and rerun without `--update-snapshot`. Then run `pixi run nf-core modules lint custom/bed2saf`.
 
 ### Request that duplicates nf-core
 
@@ -281,5 +283,5 @@ User: "Add a samtools index module."
 - Don't push to `main`, publish releases, or merge PRs. Releases go through the draft-release workflow and a human.
 - Ask before deleting or rewriting existing modules. Other CCBR pipelines install them, so changes to inputs, outputs, or process names can break those pipelines. Point out breaking changes in the PR and the changelog.
 - Make contribution changes only in the CCBR/nf-modules checkout. Update the source pipeline only if the user separately requests it.
-- Tests with real data need Docker or Podman and network access to download containers and nf-core test data. If those aren't available, still write the tests, run the stub test without `--profile` (it runs locally, but `eval` version commands need the tool on your `PATH`), and tell the user which tests you couldn't run.
+- Tests with real data need Docker, Podman, or Apptainer and network access to download containers and nf-core test data. If those aren't available, still write the tests, run the stub test without `--profile` (it runs locally, but `eval` version commands need the tool on your `PATH`), and tell the user which tests you couldn't run.
 - The top-level `tests/` directory holds legacy pytest-workflow tests for older components. Use nf-test for new work, and don't remove the legacy tests unless the user asks.
