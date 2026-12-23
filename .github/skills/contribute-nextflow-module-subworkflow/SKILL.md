@@ -111,6 +111,9 @@ If the nf-core CLI can't run, copy the structure of an existing component. `modu
 
 When porting code, pass required inputs explicitly. Keep pipeline-specific paths and defaults out of the shared component, and check that any helper scripts it needs are available without the source checkout.
 
+If a module's custom process script lives in a separate file, commit it in the module's `templates/` directory next to `main.nf` and load it with `template 'script.py'` in the `script:` block.
+Don't rely on the source pipeline's `bin/` directory. See `modules/CCBR/custom/countfastq` for an example.
+
 Model new modules on `modules/CCBR/custom/bed2saf/main.nf`:
 
 - Pick a resource `label` (`process_single`, `process_low`, `process_medium`, `process_high`).
