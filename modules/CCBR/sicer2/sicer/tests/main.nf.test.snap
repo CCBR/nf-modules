@@ -1,0 +1,125 @@
+{
+    "synthetic hg38 BED reads": {
+        "content": [
+            {
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-G600-islands-summary:md5,50180ce72c0ef8412693f0f99ed90c1f"
+                    ]
+                ],
+                "island_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-G600-FDR0.01-island.bed:md5,f5b40cdb9f824d43ad1ec4f4698dbcfb"
+                    ]
+                ],
+                "versions_sicer2": [
+                    [
+                        "SICER2_SICER",
+                        "sicer2",
+                        "1.0.3"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:10:59.232955",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic hg38 BED reads - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-G600-islands-summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-G600-FDR0.01-island.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300.scoreisland:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-normalized.wig:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    [
+                        "SICER2_SICER",
+                        "sicer2",
+                        "1.0.3"
+                    ]
+                ],
+                "island_bed": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-G600-FDR0.01-island.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-G600-islands-summary:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "scoreisland": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300.scoreisland:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_sicer2": [
+                    [
+                        "SICER2_SICER",
+                        "sicer2",
+                        "1.0.3"
+                    ]
+                ],
+                "wig": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip-W300-normalized.wig:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:11:07.13088",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

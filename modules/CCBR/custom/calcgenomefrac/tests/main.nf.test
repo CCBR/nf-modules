@@ -1,0 +1,60 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_CALCGENOMEFRAC"
+    script "../main.nf"
+    process "CUSTOM_CALCGENOMEFRAC"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "custom"
+    tag "custom/calcgenomefrac"
+
+    test("sarscov2 genome sizes") {
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'sarscov2' ],
+                    file(params.test_data['sarscov2']['genome']['genome_sizes'], checkIfExists: true)
+                ]
+                input[1] = 25000
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("sarscov2 genome sizes - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = [
+                    [ id:'sarscov2' ],
+                    file(params.test_data['sarscov2']['genome']['genome_sizes'], checkIfExists: true)
+                ]
+                input[1] = 25000
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

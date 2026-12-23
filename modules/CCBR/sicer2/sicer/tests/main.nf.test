@@ -1,0 +1,80 @@
+nextflow_process {
+
+    name "Test Process SICER2_SICER"
+    script "../main.nf"
+    process "SICER2_SICER"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "sicer2"
+    tag "sicer2/sicer"
+
+    // SICER2 only supports its built-in genomes, so these reads use hg38 chromosome names.
+    def bedInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'sicer-inputs-')
+        def chip = fixture.resolve('chip.bed').toFile()
+        def control = fixture.resolve('control.bed').toFile()
+        def bedLine = { chr, start, strand ->
+            [chr, start, start + 50, '.', 0, strand].join('\\t')
+        }
+        def background = { writer ->
+            (1..999).each { writer.writeLine(bedLine('chr1', it * 2000, '+')) }
+            (0..199).each { k -> (0..3).each { j -> writer.writeLine(bedLine('chr1', k * 9000 + 500 + j * 10, '-')) } }
+        }
+
+        // Shared chr1 background plus treatment-enriched chr2 clusters.
+        chip.withWriter('UTF-8') { writer ->
+            background(writer)
+            (0..29).each { k -> (0..59).each { j -> writer.writeLine(bedLine('chr2', 100000 + k * 20000 + j * 5, j % 2 ? '-' : '+')) } }
+        }
+        control.withWriter('UTF-8') { writer ->
+            background(writer)
+            (1..199).each { writer.writeLine(bedLine('chr2', it * 5000 + 7, '+')) }
+        }
+
+        input[0] = Channel.of([[id: 'test'], file(chip, checkIfExists: true), file(control, checkIfExists: true), 200])
+        input[1] = 0.85
+        input[2] = 'hg38'
+    '''
+
+    test("synthetic hg38 BED reads") {
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assert process.success
+            def islands = path(process.out.peak[0][1]).readLines()
+            assert path(process.out.peak[0][1]).fileName.toString() == 'chip-W300-G600-islands-summary'
+            // islands summary columns: chrom, start, end, ChIP count, control count, p-value, fold change, FDR
+            assert islands.size() > 0
+            assert islands.every { it.split('\t').size() == 8 }
+            assert islands.any { it.startsWith('chr2\t') }
+            assert snapshot([
+                peak: process.out.peak,
+                island_bed: process.out.island_bed,
+                versions_sicer2: process.out.versions_sicer2
+            ]).match()
+        }
+
+    }
+
+    test("synthetic hg38 BED reads - stub") {
+
+        options "-stub-run"
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

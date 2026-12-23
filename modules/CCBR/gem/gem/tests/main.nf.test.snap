@@ -1,0 +1,117 @@
+{
+    "sarscov2 tagAlign - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.filtered.narrowPeak:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.narrowPeak:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "3": [
+                    [
+                        "GEM_GEM",
+                        "gem",
+                        "3.4"
+                    ]
+                ],
+                "event": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.filtered.narrowPeak:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "unfiltered_peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.narrowPeak:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_gem": [
+                    [
+                        "GEM_GEM",
+                        "gem",
+                        "3.4"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:19:02.279586",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "sarscov2 tagAlign": {
+        "content": [
+            {
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.filtered.narrowPeak:md5,f3cd90ca759a5c57720ef8a95b5b8da1"
+                    ]
+                ],
+                "unfiltered_peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.narrowPeak:md5,f3cd90ca759a5c57720ef8a95b5b8da1"
+                    ]
+                ],
+                "event": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.GEM_events.txt:md5,081b974e171e11e2ead68f5ddad1089d"
+                    ]
+                ],
+                "versions_gem": [
+                    [
+                        "GEM_GEM",
+                        "gem",
+                        "3.4"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:20:58.982862",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

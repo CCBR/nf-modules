@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "custom_plotpeakwidths"
+description: |
+  Combine peak coordinates from many samples and peak callers into one table and plot a histogram of peak widths.
+  GEM peaks are left out of the plot when other callers are present, because GEM peaks always have the same width.
+  Adapted from CCBR/CHAMPAGNE.
+keywords:
+  - peaks
+  - peak width
+  - plot
+  - chipseq
+tools:
+  - R:
+      description: |
+        R is a free software environment for statistical computing and graphics.
+      homepage: https://www.r-project.org/
+      documentation: https://cran.r-project.org/manuals.html
+      licence: ["GPL-2.0-or-later"]
+      identifier: ""
+input:
+  - - sample_ids:
+        type: list
+        description: Sample ID for each peak file
+    - peak_tools:
+        type: list
+        description: Peak caller for each peak file
+    - peaks:
+        type: file
+        description: Peak files in a BED-like format, in the same order as sample_ids and peak_tools
+        pattern: "*.{bed,narrowPeak,broadPeak}"
+        ontologies: []
+output:
+  peak_meta:
+    - peak_meta.tsv:
+        type: file
+        description: Table of peak coordinates with columns sample_id, tool, chrom, chromStart, and chromEnd
+        pattern: "peak_meta.tsv"
+        ontologies: []
+  plots:
+    - "*.png":
+        type: file
+        description: Histogram of peak widths per peak caller
+        pattern: "*.png"
+        ontologies: []
+  versions_r:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - r-base:
+          type: string
+          description: The name of the tool
+      - 'R --version 2>&1 | head -n 1 | sed "s/^R version //; s/ .*//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - r-base:
+          type: string
+          description: The name of the tool
+      - 'R --version 2>&1 | head -n 1 | sed "s/^R version //; s/ .*//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

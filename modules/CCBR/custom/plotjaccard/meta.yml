@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "custom_plotjaccard"
+description: |
+  Combine pairwise Jaccard rows from custom/jaccardindex and plot them as a heatmap and PCAs.
+  Adapted from CCBR/CHAMPAGNE.
+keywords:
+  - jaccard
+  - peaks
+  - plot
+  - pca
+tools:
+  - R:
+      description: |
+        R is a free software environment for statistical computing and graphics.
+      homepage: https://www.r-project.org/
+      documentation: https://cran.r-project.org/manuals.html
+      licence: ["GPL-2.0-or-later"]
+      identifier: ""
+input:
+  - jaccards:
+      type: file
+      description: Jaccard rows from custom/jaccardindex, without headers
+      pattern: "jaccard_*.txt"
+      ontologies: []
+output:
+  jaccard:
+    - jaccard_all.txt:
+        type: file
+        description: Combined Jaccard table with a header
+        pattern: "jaccard_all.txt"
+        ontologies: []
+  plots:
+    - "*.png":
+        type: file
+        description: Jaccard heatmap and PCA plots
+        pattern: "*.png"
+        ontologies: []
+  versions_r:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - r-base:
+          type: string
+          description: The name of the tool
+      - 'R --version 2>&1 | head -n 1 | sed "s/^R version //; s/ .*//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - r-base:
+          type: string
+          description: The name of the tool
+      - 'R --version 2>&1 | head -n 1 | sed "s/^R version //; s/ .*//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

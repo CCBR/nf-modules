@@ -1,0 +1,66 @@
+{
+    "pairwise jaccard rows": {
+        "content": [
+            {
+                "jaccard": [
+                    "jaccard_all.txt:md5,b2a44839e9fc6ba18c92835cb17ba224"
+                ],
+                "versions_r": [
+                    [
+                        "CUSTOM_PLOTJACCARD",
+                        "r-base",
+                        "4.3.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:24:35.689854",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "pairwise jaccard rows - stub": {
+        "content": [
+            {
+                "0": [
+                    "jaccard_all.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "1": [
+                    [
+                        "jaccard_heatmap_all.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "jaccard_pca_all.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CUSTOM_PLOTJACCARD",
+                        "r-base",
+                        "4.3.0"
+                    ]
+                ],
+                "jaccard": [
+                    "jaccard_all.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    [
+                        "jaccard_heatmap_all.png:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "jaccard_pca_all.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_r": [
+                    [
+                        "CUSTOM_PLOTJACCARD",
+                        "r-base",
+                        "4.3.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:24:44.419519",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

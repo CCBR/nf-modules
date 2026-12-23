@@ -1,0 +1,75 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_PLOTJACCARD"
+    script "../main.nf"
+    process "CUSTOM_PLOTJACCARD"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "custom"
+    tag "custom/plotjaccard"
+
+    // all-vs-all pairs (excluding self pairs) for three samples and two peak callers
+    def jaccardInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'jaccard-inputs-')
+        def peakSets = []
+        ['macs_narrow', 'macs_broad'].each { tool ->
+            ['sample1', 'sample2', 'sample3'].each { sample -> peakSets << [tool, sample] }
+        }
+        def files = []
+        peakSets.eachWithIndex { a, i ->
+            peakSets.eachWithIndex { b, j ->
+                if (i != j) {
+                    def jaccard = (a[0] == b[0] ? 0.5 : 0.2) + 0.01 * (i + j)
+                    def f = fixture.resolve("jaccard_${a[0]}_${a[1]}_vs_${b[0]}_${b[1]}.txt").toFile()
+                    f.text = [
+                        "${a[1]}.peaks", a[1], a[0], "${b[1]}.peaks", b[1], b[0],
+                        100 * (i + j + 1), 1000, jaccard, i + j + 1
+                    ].join('\\t') + '\\n'
+                    files << file(f, checkIfExists: true)
+                }
+            }
+        }
+        input[0] = files
+    '''
+
+    test("pairwise jaccard rows") {
+
+        when {
+            process { jaccardInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.plots[0]*.fileName*.toString().sort() == ['jaccard_heatmap_all.png', 'jaccard_pca_all.png', 'jaccard_pca_tool.png'] },
+                { assert path(process.out.jaccard[0]).readLines().size() == 31 },
+                { assert snapshot(
+                    [
+                        jaccard: process.out.jaccard,
+                        versions_r: process.out.versions_r
+                    ]
+                ).match() }
+            )
+        }
+
+    }
+
+    test("pairwise jaccard rows - stub") {
+
+        options "-stub-run"
+
+        when {
+            process { jaccardInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

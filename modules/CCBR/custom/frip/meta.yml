@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "custom_frip"
+description: |
+  Calculate the fraction of reads in peaks (FRiP) for one alignment file and one set of peaks.
+  Writes one tab-delimited row with the peak caller, peak sample, BAM sample, read counts, FRiP, and the number of bases in peaks (millions).
+  Adapted from CCBR/CHAMPAGNE.
+keywords:
+  - frip
+  - peaks
+  - chipseq
+  - quality control
+tools:
+  - pybedtools:
+      description: |
+        A Python wrapper for BEDTools.
+      homepage: https://daler.github.io/pybedtools/
+      documentation: https://daler.github.io/pybedtools/
+      doi: "10.1093/bioinformatics/btr539"
+      licence: ["MIT"]
+      identifier: biotools:pybedtools
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'sample1' ]
+    - bam:
+        type: file
+        description: Sorted BAM file
+        pattern: "*.bam"
+        ontologies: []
+    - bai:
+        type: file
+        description: BAM index
+        pattern: "*.bai"
+        ontologies: []
+    - peaks:
+        type: file
+        description: Peak file in a BED-like format
+        pattern: "*.{bed,narrowPeak,broadPeak}"
+        ontologies: []
+    - peak_tool:
+        type: string
+        description: Name of the peak caller that produced the peaks (e.g. macs_narrow)
+  - chrom_sizes:
+      type: file
+      description: Tab-delimited file of chromosome names and lengths
+      pattern: "*.{sizes,txt,tsv}"
+      ontologies: []
+output:
+  frip:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'sample1' ]
+      - "*.FRiP.txt":
+          type: file
+          description: Tab-delimited FRiP table with a header and one row
+          pattern: "*.FRiP.txt"
+          ontologies: []
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version 2>&1 | sed "s/^Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+  versions_pybedtools:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pybedtools:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import pybedtools; print(pybedtools.__version__)"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python3 --version 2>&1 | sed "s/^Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - pybedtools:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "import pybedtools; print(pybedtools.__version__)"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

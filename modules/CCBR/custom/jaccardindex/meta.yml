@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "custom_jaccardindex"
+description: |
+  Calculate the Jaccard index between two peak sets with bedtools jaccard.
+  Writes one tab-delimited row with the file name, label (meta.group if set, otherwise meta.id), and peak caller of each set,
+  followed by the intersection, union, Jaccard index, and number of intersections.
+  Adapted from CCBR/CHAMPAGNE.
+keywords:
+  - jaccard
+  - peaks
+  - overlap
+  - bedtools
+tools:
+  - bedtools:
+      description: |
+        A set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types.
+      homepage: https://bedtools.readthedocs.io
+      documentation: https://bedtools.readthedocs.io/en/latest/content/tools/jaccard.html
+      doi: "10.1093/bioinformatics/btq033"
+      licence: ["MIT"]
+      identifier: biotools:bedtools
+input:
+  - - metaA:
+        type: map
+        description: |
+          Groovy Map containing information for the first peak set
+          e.g. [ id:'sample1', group:'treatment' ]
+    - peakA:
+        type: file
+        description: First peak file in a BED-like format
+        pattern: "*.{bed,narrowPeak,broadPeak}"
+        ontologies: []
+    - toolA:
+        type: string
+        description: Peak caller for the first peak set
+    - metaB:
+        type: map
+        description: |
+          Groovy Map containing information for the second peak set
+          e.g. [ id:'sample2', group:'control' ]
+    - peakB:
+        type: file
+        description: Second peak file in a BED-like format
+        pattern: "*.{bed,narrowPeak,broadPeak}"
+        ontologies: []
+    - toolB:
+        type: string
+        description: Peak caller for the second peak set
+  - chrom_sizes:
+      type: file
+      description: Tab-delimited file of chromosome names and lengths
+      pattern: "*.{sizes,txt,tsv}"
+      ontologies: []
+output:
+  jaccard:
+    - - metaA:
+          type: map
+          description: Groovy Map containing information for the first peak set
+      - metaB:
+          type: map
+          description: Groovy Map containing information for the second peak set
+      - "jaccard_*.txt":
+          type: file
+          description: Tab-delimited file with one row of Jaccard statistics and no header
+          pattern: "jaccard_*.txt"
+          ontologies: []
+  versions_bedtools:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - bedtools:
+          type: string
+          description: The name of the tool
+      - 'bedtools --version | sed "s/^bedtools v//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - bedtools:
+          type: string
+          description: The name of the tool
+      - 'bedtools --version | sed "s/^bedtools v//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

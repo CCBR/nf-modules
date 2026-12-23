@@ -1,0 +1,59 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_FRIP"
+    script "../main.nf"
+    process "CUSTOM_FRIP"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "custom"
+    tag "custom/frip"
+
+    def fripInputs = '''
+        input[0] = [
+            [ id:'test' ],
+            file(params.test_data['sarscov2']['illumina']['test_paired_end_sorted_bam'], checkIfExists: true),
+            file(params.test_data['sarscov2']['illumina']['test_paired_end_sorted_bam_bai'], checkIfExists: true),
+            file(params.test_data['sarscov2']['genome']['test_bed'], checkIfExists: true),
+            'macs_narrow'
+        ]
+        input[1] = file(params.test_data['sarscov2']['genome']['genome_sizes'], checkIfExists: true)
+    '''
+
+    test("sarscov2 bam and bed") {
+
+        when {
+            process { fripInputs }
+        }
+
+        then {
+            def rows = path(process.out.frip[0][1]).readLines()*.split('\t')
+            assertAll(
+                { assert process.success },
+                { assert rows.size() == 2 },
+                { assert rows[0].toList() == ['bedtool', 'bedsample', 'bamsample', 'bamcondition', 'n_reads', 'n_overlap_reads', 'FRiP', 'n_basesM'] },
+                { assert rows[1].take(4).toList() == ['macs_narrow', 'test', 'test', 'paired_end.sorted'] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("sarscov2 bam and bed - stub") {
+
+        options "-stub-run"
+
+        when {
+            process { fripInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

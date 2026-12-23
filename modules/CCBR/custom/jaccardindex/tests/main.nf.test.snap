@@ -1,0 +1,100 @@
+{
+    "narrow vs broad peaks - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "group": "groupA"
+                        },
+                        {
+                            "id": "test"
+                        },
+                        "jaccard_macs_narrow_test_vs_macs_broad_test.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CUSTOM_JACCARDINDEX",
+                        "bedtools",
+                        "2.27.1"
+                    ]
+                ],
+                "jaccard": [
+                    [
+                        {
+                            "id": "test",
+                            "group": "groupA"
+                        },
+                        {
+                            "id": "test"
+                        },
+                        "jaccard_macs_narrow_test_vs_macs_broad_test.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_bedtools": [
+                    [
+                        "CUSTOM_JACCARDINDEX",
+                        "bedtools",
+                        "2.27.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:14:12.457259",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "narrow vs broad peaks with the same base name": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test",
+                            "group": "groupA"
+                        },
+                        {
+                            "id": "test"
+                        },
+                        "jaccard_macs_narrow_test_vs_macs_broad_test.txt:md5,a05119e7e3c6c163bc17b7f72fc5e132"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CUSTOM_JACCARDINDEX",
+                        "bedtools",
+                        "2.27.1"
+                    ]
+                ],
+                "jaccard": [
+                    [
+                        {
+                            "id": "test",
+                            "group": "groupA"
+                        },
+                        {
+                            "id": "test"
+                        },
+                        "jaccard_macs_narrow_test_vs_macs_broad_test.txt:md5,a05119e7e3c6c163bc17b7f72fc5e132"
+                    ]
+                ],
+                "versions_bedtools": [
+                    [
+                        "CUSTOM_JACCARDINDEX",
+                        "bedtools",
+                        "2.27.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:16:26.559894",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

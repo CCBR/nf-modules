@@ -1,0 +1,84 @@
+{
+    "sarscov2 genome sizes": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "sarscov2"
+                        },
+                        "0.8381105635455429"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CUSTOM_CALCGENOMEFRAC",
+                        "python",
+                        "3.14.7"
+                    ]
+                ],
+                "genome_frac": [
+                    [
+                        {
+                            "id": "sarscov2"
+                        },
+                        "0.8381105635455429"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CUSTOM_CALCGENOMEFRAC",
+                        "python",
+                        "3.14.7"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:54:12.217391",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "sarscov2 genome sizes - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "sarscov2"
+                        },
+                        "0.75"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CUSTOM_CALCGENOMEFRAC",
+                        "python",
+                        "3.14.7"
+                    ]
+                ],
+                "genome_frac": [
+                    [
+                        {
+                            "id": "sarscov2"
+                        },
+                        "0.75"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CUSTOM_CALCGENOMEFRAC",
+                        "python",
+                        "3.14.7"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:54:23.937065",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
