@@ -37,6 +37,7 @@ nextflow_process {
                     file("${moduleDir}/tests/test_data/star_index", checkIfExists: true)
                 ])
                 input[4] = file(params.test_data['homo_sapiens']['genome']['genome_annotated_interval_tsv'], checkIfExists: true)
+                input[5] = []
                 """
             }
         }
@@ -78,6 +79,7 @@ nextflow_process {
                     file("${moduleDir}/tests/test_data/star_index", checkIfExists: true)
                 ])
                 input[4] = file(params.test_data['homo_sapiens']['genome']['genome_annotated_interval_tsv'], checkIfExists: true)
+                input[5] = []
                 """
             }
         }

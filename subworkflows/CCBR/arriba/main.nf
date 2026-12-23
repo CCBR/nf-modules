@@ -58,7 +58,8 @@ workflow ARRIBA {
             ch_fasta.first(),
             ch_gtf,
             ch_star_index.first(),
-            ch_fusion_arriba_inputs.blacklist_in
+            ch_fusion_arriba_inputs.blacklist_in,
+            ch_known_fusions.ifEmpty( [] ).first()
         )
 
         // Sort and index the chimeric BAM (CCBR samtools/sort writes BAI in one step).

@@ -16,6 +16,7 @@ process FUSION_ARRIBA {
     tuple val(meta3), path(gtf)
     tuple val(meta4), path(index)
     path(blacklist)
+    path(known_fusions)
 
     output:
     tuple val(meta), path("*.fusions.tsv")          , emit: fusions
@@ -47,6 +48,7 @@ process FUSION_ARRIBA {
     ].join(' ')
     def args_arriba = task.ext.args2 ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
+    def known_fusions_arg = known_fusions ? "-k ${known_fusions}" : ''
 
     if (meta.single_end) {
         error "FUSION_ARRIBA requires paired-end reads, but single-end data was provided for sample: ${meta.id}"
@@ -55,7 +57,7 @@ process FUSION_ARRIBA {
     """
     # Optimal readlength for sjdbOverhang = max(ReadLength) - 1 [Default: 100]
     readlength=\$(
-        zcat ${reads[0]} | \\
+        zcat -f ${reads[0]} | \\
         awk -v maxlen=100 'NR%4==2 {if (length(\$1) > maxlen+0) maxlen=length(\$1)}; \\
         END {print maxlen-1}'
     )
@@ -66,7 +68,7 @@ process FUSION_ARRIBA {
         --genomeDir ${index} \\
         --genomeLoad NoSharedMemory \\
         --readFilesIn ${reads[0]} ${reads[1]} \\
-        --readFilesCommand zcat \\
+        --readFilesCommand zcat -f \\
         --outStd BAM_Unsorted \\
         --outSAMtype BAM Unsorted \\
         --outSAMunmapped Within \\
@@ -80,6 +82,7 @@ process FUSION_ARRIBA {
         -a ${fasta} \\
         -g ${gtf} \\
         -b ${blacklist} \\
+        ${known_fusions_arg} \\
         ${args_arriba}
 
     # Temporary STAR directories

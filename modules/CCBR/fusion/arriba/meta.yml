@@ -83,6 +83,11 @@ input:
         Arriba blacklist file listing recurrent artifactual fusions to be
         filtered out.
       pattern: "*.tsv.gz"
+  - known_fusions:
+      type: file
+      description: |
+        Optional Arriba known-fusions file passed with `-k`. Pass `[]` to omit.
+      pattern: "*.tsv.gz"
 
 output:
   fusions:

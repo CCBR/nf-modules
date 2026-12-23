@@ -36,6 +36,7 @@ nextflow_process {
                     file("/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/STAR/2.7.6a/genome", checkIfExists: true)
                 ])
                 input[4] = file("/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz", checkIfExists: true)
+                input[5] = []
                 """
             }
         }
