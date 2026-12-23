@@ -55,7 +55,10 @@ nextflow_process {
                 values.size() == 10 && values.takeRight(2).every { 0 <= it.toDouble() && it.toDouble() <= 1 }
             }
             assert table.any { it.startsWith('chr2\t') }
-            assert snapshot(process.out.versions_sicer2, process.out.versions_recap).match()
+            assert snapshot([
+                versions_sicer2: process.out.versions_sicer2,
+                versions_recap: process.out.versions_recap
+            ]).match()
         }
 
     }

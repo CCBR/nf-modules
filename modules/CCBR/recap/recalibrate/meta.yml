@@ -35,7 +35,7 @@ output:
     - - meta:
           type: map
           description: Groovy map containing sample information
-      - '${task.ext.prefix ?: "${original.baseName}.RECAP"}.${original.extension ?: ''txt''}':
+      - "${task.ext.prefix ?: original.baseName + '.RECAP'}.${original.extension ?: 'txt'}":
           type: file
           description: Original peak table with RECAP and BH(RECAP) columns appended
           pattern: "*"

@@ -54,7 +54,10 @@ nextflow_process {
             assert bed.sicer == [['chr1', '400', '600', 'chr1:400-600', '1.0']]
             assert bed.diffreps == [['chr2', '99820', '100520', 'chr2:99820-100520', '3.0']]
             assert bed.other.collect { it.take(4) } == [['chr3', '10', '20', 'chr3:10-20']]
-            assert snapshot(process.out.peaks.sort { it[0].id }).match()
+            assert snapshot([
+                peaks: process.out.peaks.sort { it[0].id },
+                versions_python: process.out.versions_python
+            ]).match()
         }
     }
 
@@ -65,7 +68,10 @@ nextflow_process {
         }
         then {
             assert process.success
-            assert snapshot(process.out.peaks.sort { it[0].id }).match()
+            assert snapshot([
+                peaks: process.out.peaks.sort { it[0].id },
+                versions_python: process.out.versions_python
+            ]).match()
         }
     }
 }

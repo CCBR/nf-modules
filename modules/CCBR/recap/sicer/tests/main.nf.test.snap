@@ -56,22 +56,24 @@
     },
     "synthetic BED reads produce recalibrated SICER islands": {
         "content": [
-            [
-                [
-                    "RECAP_SICER",
-                    "sicer2",
-                    "1.0.3"
+            {
+                "versions_sicer2": [
+                    [
+                        "RECAP_SICER",
+                        "sicer2",
+                        "1.0.3"
+                    ]
+                ],
+                "versions_recap": [
+                    [
+                        "RECAP_SICER",
+                        "recap",
+                        "1.2.6"
+                    ]
                 ]
-            ],
-            [
-                [
-                    "RECAP_SICER",
-                    "recap",
-                    "1.2.6"
-                ]
-            ]
+            }
         ],
-        "timestamp": "2026-12-23T16:14:16.159855882",
+        "timestamp": "2026-12-23T16:33:17.937056726",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"

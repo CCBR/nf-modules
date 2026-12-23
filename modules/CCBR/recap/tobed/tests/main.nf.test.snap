@@ -1,34 +1,58 @@
 {
     "stub creates a BED file": {
         "content": [
-            [
-                [
-                    {
-                        "id": "diffreps"
-                    },
-                    "diffreps.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+            {
+                "peaks": [
+                    [
+                        {
+                            "id": "diffreps"
+                        },
+                        "diffreps.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "macs"
+                        },
+                        "macs.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "other"
+                        },
+                        "other.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "sicer"
+                        },
+                        "sicer-W200-G600-islands-summary.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
                 ],
-                [
-                    {
-                        "id": "macs"
-                    },
-                    "macs.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                [
-                    {
-                        "id": "other"
-                    },
-                    "other.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
-                ],
-                [
-                    {
-                        "id": "sicer"
-                    },
-                    "sicer-W200-G600-islands-summary.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                "versions_python": [
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ],
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ],
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ],
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ]
                 ]
-            ]
+            }
         ],
-        "timestamp": "2026-12-23T13:43:05.367643624",
+        "timestamp": "2026-12-23T16:33:36.254542821",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"
@@ -36,34 +60,58 @@
     },
     "converts MACS2, SICER2, diffReps, and generic RECAP reports": {
         "content": [
-            [
-                [
-                    {
-                        "id": "diffreps"
-                    },
-                    "diffreps.bed:md5,8bd359e6674ace271485b8bb1e940620"
+            {
+                "peaks": [
+                    [
+                        {
+                            "id": "diffreps"
+                        },
+                        "diffreps.bed:md5,8bd359e6674ace271485b8bb1e940620"
+                    ],
+                    [
+                        {
+                            "id": "macs"
+                        },
+                        "macs.bed:md5,ccf497fbb5b954bdbd2e5bc25d9c361e"
+                    ],
+                    [
+                        {
+                            "id": "other"
+                        },
+                        "other.bed:md5,c116ee70d601924c01f55326a57db64b"
+                    ],
+                    [
+                        {
+                            "id": "sicer"
+                        },
+                        "sicer-W200-G600-islands-summary.bed:md5,5179410462538baaad4c67241e015865"
+                    ]
                 ],
-                [
-                    {
-                        "id": "macs"
-                    },
-                    "macs.bed:md5,ccf497fbb5b954bdbd2e5bc25d9c361e"
-                ],
-                [
-                    {
-                        "id": "other"
-                    },
-                    "other.bed:md5,c116ee70d601924c01f55326a57db64b"
-                ],
-                [
-                    {
-                        "id": "sicer"
-                    },
-                    "sicer-W200-G600-islands-summary.bed:md5,5179410462538baaad4c67241e015865"
+                "versions_python": [
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ],
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ],
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ],
+                    [
+                        "RECAP_TOBED",
+                        "python",
+                        "3.8.10"
+                    ]
                 ]
-            ]
+            }
         ],
-        "timestamp": "2026-12-23T13:43:01.074583992",
+        "timestamp": "2026-12-23T16:33:30.287206152",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.4"

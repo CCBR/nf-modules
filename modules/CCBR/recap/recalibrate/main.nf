@@ -7,7 +7,7 @@ process RECAP_RECALIBRATE {
     tuple val(meta), path(original, stageAs: 'original/*'), path(remix, stageAs: 'remix/remix.bootstrap_?')
 
     output:
-    tuple val(meta), path("${task.ext.prefix ?: "${original.baseName}.RECAP"}.${original.extension ?: 'txt'}"), emit: recap
+    tuple val(meta), path("${task.ext.prefix ?: original.baseName + '.RECAP'}.${original.extension ?: 'txt'}"), emit: recap
     tuple val("${task.process}"), val('recap'), eval('grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.'), topic: versions, emit: versions_recap
 
     when:
@@ -15,7 +15,7 @@ process RECAP_RECALIBRATE {
 
     script:
     def args = task.ext.args ?: ''
-    def prefix = task.ext.prefix ?: "${original.baseName}.RECAP"
+    def prefix = task.ext.prefix ?: original.baseName + '.RECAP'
     def bootstrap = remix instanceof List ? remix.size() : 1
     if (!(args =~ /--header/) || !(args =~ /--pvalCol/) || !(args =~ /--delim/) || !(args =~ /--software/)) {
         error "RECAP_RECALIBRATE requires --header, --pvalCol, --delim, and --software in task.ext.args"
@@ -33,7 +33,7 @@ process RECAP_RECALIBRATE {
     """
 
     stub:
-    def prefix = task.ext.prefix ?: "${original.baseName}.RECAP"
+    def prefix = task.ext.prefix ?: original.baseName + '.RECAP'
     """
     touch "${prefix}.${original.extension ?: 'txt'}"
     """
