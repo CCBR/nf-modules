@@ -1,44 +1,38 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "recap"
-description: Sort and index alignments for RECAP.
+description: Recalibrate MACS2 peak p-values from treatment and control tagAlign reads and emit BED5 peaks for benchmarking.
 keywords:
   - RECAP
   - ChIP-seq
-  - BAM
+  - tagAlign
 components:
-  - samtools/sort
+  - recap/macs
 input:
-  - ch_bam:
+  - ch_tagalign:
       type: file
       description: |
-        The input channel containing the BAM/CRAM/SAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.{bam,cram,sam}"
+        Channel containing paired treatment and control reads in stranded BED (tagAlign) format.
+        Structure: [ val(meta), path(treatment), path(control) ]
+      pattern: "*.bed"
 output:
-  - bam:
+  - recap:
       type: file
       description: |
-        Channel containing BAM files
-        Structure: [ val(meta), path(bam) ]
-      pattern: "*.bam"
-  - bai:
+        MACS2 peak table with raw and adjusted RECAP p-values.
+        Structure: [ val(meta), path(report) ]
+      pattern: "*.xls"
+  - peaks:
       type: file
       description: |
-        Channel containing indexed BAM (BAI) files
-        Structure: [ val(meta), path(bai) ]
-      pattern: "*.bai"
-  - csi:
-      type: file
-      description: |
-        Channel containing CSI files
-        Structure: [ val(meta), path(csi) ]
-      pattern: "*.csi"
+        BED5 peaks with zero-based coordinates and a -log10(RECAP p-value) score for MSPC.
+        Zero p-values are floored to the smallest positive normal float before conversion.
+        Structure: [ val(meta), path(peaks) ]
+      pattern: "*.bed"
   - versions:
-      type: file
+      type: tuple
       description: |
-        File containing software versions
-        Structure: [ path(versions.yml) ]
-      pattern: "versions.yml"
+        MACS2 version, also available on the versions topic.
+        Structure: [ val(process), val(tool), val(version) ]
 authors:
   - "@kelly-sovacool"
 maintainers:

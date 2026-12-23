@@ -1,17 +1,36 @@
-include { SAMTOOLS_SORT } from '../../../modules/CCBR/samtools/sort/main'
+include { RECAP_MACS } from '../../../modules/CCBR/recap/macs/main'
+
+process RECAP_TO_BED {
+    tag { meta.id }
+    label 'process_single'
+    container 'nciccbr/recap:0.3.0'
+
+    input:
+    tuple val(meta), path(report)
+
+    output:
+    tuple val(meta), path("${report.baseName}.bed"), emit: peaks
+
+    script:
+    template 'recap_to_bed.py'
+
+    stub:
+    """
+    touch "${report.baseName}.bed"
+    """
+}
 
 workflow RECAP {
 
     take:
-    ch_bam
+    ch_tagalign
 
     main:
-
-    SAMTOOLS_SORT ( ch_bam )
+    RECAP_MACS ( ch_tagalign )
+    RECAP_TO_BED ( RECAP_MACS.out.recap )
 
     emit:
-    bam      = SAMTOOLS_SORT.out.bam.map { meta, bam, bai -> tuple(meta, bam) }
-    bai      = SAMTOOLS_SORT.out.bam.map { meta, bam, bai -> tuple(meta, bai) }
-    csi      = SAMTOOLS_SORT.out.csi
-    versions = SAMTOOLS_SORT.out.versions.first()
+    recap    = RECAP_MACS.out.recap
+    peaks    = RECAP_TO_BED.out.peaks
+    versions = RECAP_MACS.out.versions_macs2
 }
