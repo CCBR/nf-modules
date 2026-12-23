@@ -25,7 +25,7 @@
     "href": "CHANGELOG.html",
     "title": "nf-modules",
     "section": "",
-    "text": "Add fusion/arriba for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)\nAdd arriba/visualisation to plot fusion calls as PDFs. (#78, @kelly-sovacool)\n\n\n\n\n\nAdd arriba to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE’s container. (#78, @kelly-sovacool)",
+    "text": "Add RECAP support for recalibrating peak p-values and producing BED5 peaks. (#49, @kelly-sovacool)\n\nAdd the RECAP/MACS module for recalibrating peak p-values from stranded BED reads.\nAdd the RECAP subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads.\nUse the RECAP v0.4.0 container.\nAdd recap/tobed to convert RECAP peak tables to BED5.\nAdd recap/sicer and recap/diffreps to recalibrate SICER2 and diffReps peaks.\nAdd recap/remix and recap/recalibrate to recalibrate peaks from any peak caller.\nLet the RECAP subworkflow run any combination of MACS2, SICER2, and diffReps, recording each in meta.peak_caller.\nConvert SICER2, diffReps, and generic RECAP tables to BED5 with recap/tobed.\n\nAdd Arriba support for paired-end gene-fusion detection and visualization. (#78, @kelly-sovacool)\n\nAdd fusion/arriba, which accepts STAR indexes built with or without a GTF.\nAdd arriba/visualisation to plot fusion calls as PDFs.\nAdd the arriba subworkflow to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE’s container.",
     "crumbs": [
       "project info",
       "Changelog"
@@ -36,7 +36,7 @@
     "href": "CHANGELOG.html#nf-modules-development-version",
     "title": "nf-modules",
     "section": "",
-    "text": "Add fusion/arriba for paired-end gene-fusion detection. It accepts STAR indexes built with or without a GTF. (#78, @kelly-sovacool)\nAdd arriba/visualisation to plot fusion calls as PDFs. (#78, @kelly-sovacool)\n\n\n\n\n\nAdd arriba to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE’s container. (#78, @kelly-sovacool)",
+    "text": "Add RECAP support for recalibrating peak p-values and producing BED5 peaks. (#49, @kelly-sovacool)\n\nAdd the RECAP/MACS module for recalibrating peak p-values from stranded BED reads.\nAdd the RECAP subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads.\nUse the RECAP v0.4.0 container.\nAdd recap/tobed to convert RECAP peak tables to BED5.\nAdd recap/sicer and recap/diffreps to recalibrate SICER2 and diffReps peaks.\nAdd recap/remix and recap/recalibrate to recalibrate peaks from any peak caller.\nLet the RECAP subworkflow run any combination of MACS2, SICER2, and diffReps, recording each in meta.peak_caller.\nConvert SICER2, diffReps, and generic RECAP tables to BED5 with recap/tobed.\n\nAdd Arriba support for paired-end gene-fusion detection and visualization. (#78, @kelly-sovacool)\n\nAdd fusion/arriba, which accepts STAR indexes built with or without a GTF.\nAdd arriba/visualisation to plot fusion calls as PDFs.\nAdd the arriba subworkflow to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE’s container.",
     "crumbs": [
       "project info",
       "Changelog"
@@ -65,397 +65,494 @@
     ]
   },
   {
-    "objectID": "docs/subworkflows/consensus_peaks.html",
-    "href": "docs/subworkflows/consensus_peaks.html",
-    "title": "consensus_peaks",
+    "objectID": "docs/subworkflows/filter_blacklist.html",
+    "href": "docs/subworkflows/filter_blacklist.html",
+    "title": "filter_blacklist",
     "section": "",
-    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install consensus/peaks\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/consensus_peaks/"
+    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install filter/blacklist\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/filter_blacklist/"
   },
   {
-    "objectID": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "consensus_peaks",
+    "objectID": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "filter_blacklist",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nch_peaks\nfile\nThe input channel containing the peak files.\n\n\n\n\nStructure: [ val(meta), path(peak) ]. Meta must contain a group variable by which the peaks will be grouped for consensus calling. |*.{bed/narrowPeak/broadPeak} | |NA |normalize |boolean |Whether to normalize p-values and q-values for consensus peaks. |NA |"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nch_fastq_input\nmap\nA channel containing fastq files\n\n\nNA\nch_blacklist_index\nfile\nA BWA index created by running BWA/INDEX on a fasta file of blacklisted regions/"
   },
   {
-    "objectID": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "consensus_peaks",
+    "objectID": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "filter_blacklist",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nA single consensus peak file for each meta.group\n*.{broadPeak,narrowPeak,bed}\n\n\nNA\nversions\nfile\nFile containing software versions\n\n\n\nStructure: [ path(versions.yml) ]\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nreads\nmap\nReads from the fastq files that do not align to the blacklist\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/subworkflows.html",
-    "href": "docs/subworkflows.html",
-    "title": "subworkflows",
+    "objectID": "docs/subworkflows/arriba.html",
+    "href": "docs/subworkflows/arriba.html",
+    "title": "arriba",
     "section": "",
-    "text": "arriba\n\n\nArriba gene-fusion calling subworkflow. Mirrors the paired-end arriba Snakemake rule from RENEE: (1) STAR alignment with chimeric-detection parameters and two-pass basic mode, (2) Arriba fusion calling on the unsorted BAM, (3) samtools sort + index of the chimeric BAM, and (4) draw_fusions.R visualisation. The subworkflow is gated on the blacklist channel — if no blacklist is supplied all steps are skipped. Single-end reads are excluded. Reference inputs supply one genome shared by all samples. Cytobands and protein domains are optional.\n\n\n\nfusion\n\ngene-fusion\n\narriba\n\nstar\n\nrna-seq\n\n\n\n\n\n\n\n\n\n\nconsensus_peaks\n\n\nFind consensus peaks from peak files, and optionally perform normalization. This is an alternative to the custom/consensuspeaks module.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\nfilter_blacklist\n\n\nFilter out reads that align to an index\n\n\n\nbwa\n\nsamtools\n\nfastq\n\nbam\n\nfilter\n\nblacklist\n\n\n\n\n\n\nNo matching items"
+    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install arriba\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/arriba/"
   },
   {
-    "objectID": "docs/modules/samtools_sort.html",
-    "href": "docs/modules/samtools_sort.html",
-    "title": "samtools_sort",
-    "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/sort\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/sort/"
-  },
-  {
-    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "samtools_sort",
+    "objectID": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "arriba",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nch_reads\nfile\nTrimmed paired-end FASTQ reads (single-end samples are filtered out).\n\n\n\nStructure: [ val(meta), path(reads) ]\n*.fastq.gz\n\n\n\n\n\nNA\nch_star_index\ndirectory\nSTAR genome index directory.\n\n\n\nStructure: [ val(meta2), path(index) ]\nNA\n\n\n\n\n\nNA\nch_genes_gtf\nfile\nGenome annotation GTF file.\n\n\n\nStructure: [ val(meta3), path(gtf) ]\n*.gtf\n\n\n\n\n\nNA\nch_fasta\nfile\nGenome FASTA file.\n\n\n\nStructure: [ val(meta4), path(fasta) ]\n*.{fa,fasta,fa.gz,fasta.gz}\n\n\n\n\n\nNA\nch_blacklist\nfile\nArriba fusion blacklist. If empty the entire subworkflow is skipped.\n\n\n\nStructure: path(blacklist)\n*.tsv.gz\n\n\n\n\n\nNA\nch_known_fusions\nfile\nOptional Arriba known-fusions file. Pass an empty channel to omit.\n\n\n\nStructure: path(known_fusions)\n*.tsv.gz\n\n\n\n\n\nNA\nch_cytobands\nfile\nOptional cytobands file for draw_fusions.R. Pass an empty channel to omit.\n\n\n\nStructure: path(cytobands)\n*.tsv\n\n\n\n\n\nNA\nch_protein_domains\nfile\nOptional protein-domains file for draw_fusions.R. Pass an empty channel to omit.\n\n\n\nStructure: path(protein_domains)\n*.gff3"
   },
   {
-    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "samtools_sort",
+    "objectID": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "arriba",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nSorted BAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nSorted BAM Index file\n*.bai\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\ncsi\nfile\nBAM index file (optional)\n*.csi"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfusions\nfile\nArriba fusion calls that pass all filters (highest to lowest confidence).\n\n\n\nStructure: [ val(meta), path(*.fusions.tsv) ]\n*.fusions.tsv\n\n\n\n\n\nNA\nfusions_fail\nfile\nArriba fusion calls classified as artefacts or observed in healthy tissue.\n\n\n\nStructure: [ val(meta), path(*.fusions.discarded.tsv) ]\n*.fusions.discarded.tsv\n\n\n\n\n\nNA\nbam\nfile\nChimeric BAM sorted by coordinate (with BAI index) for Arriba visualisation.\n\n\n\nStructure: [ val(meta), path(sorted.bam), path(sorted.bam.bai) ]\n*.bam\n\n\n\n\n\nNA\npdf\nfile\nGene-fusion visualisation figure produced by draw_fusions.R.\n\n\n\nStructure: [ val(meta), path(*.pdf) ]\n*.pdf\n\n\n\n\n\nNA\nstar_log\nfile\nSTAR alignment summary log (Log.final.out).\n\n\n\nStructure: [ val(meta), path(*Log.final.out) ]\n*Log.final.out"
   },
   {
-    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "samtools_sort",
+    "objectID": "docs/modules/sort_bed.html",
+    "href": "docs/modules/sort_bed.html",
+    "title": "sort_bed",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install sort/bed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/sort/bed/"
+  },
+  {
+    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "sort_bed",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nBED file, or any tab-delimited text file with at least two columns\n*.bed"
+  },
+  {
+    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "sort_bed",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\ninput file sorted by first and second columns\n*.bed\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "sort_bed",
+    "section": " Tools",
+    "text": "Tools\n\nGNU_coreutils\n Home       GPL-3.0\nThe GNU Core Utilities are the basic file, shell and text manipulation utilities of the GNU operating system. These are the core utilities which are expected to exist on every operating system."
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html",
+    "href": "docs/modules/samtools_flagstat.html",
+    "title": "samtools_flagstat",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/flagstat\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/flagstat/"
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "samtools_flagstat",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nIndex for BAM/CRAM/SAM file\n*.{bai,crai,sai}"
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "samtools_flagstat",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nflagstat\nfile\nFile containing samtools flagstat output\n*.{flagstat}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "samtools_flagstat",
     "section": " Tools",
     "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html",
-    "href": "docs/modules/samtools_filteraligned.html",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/recap_tobed.html",
+    "href": "docs/modules/recap_tobed.html",
+    "title": "recap_tobed",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/filteraligned\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/filteraligned/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap/tobed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/recap/tobed/"
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/recap_tobed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/recap_tobed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap_tobed",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nInput BAM file"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nNA\nreport\nfile\nRECAP peak table with a header row and a RECAP column, or a headerless SICER2 RECAP table.\n\n\n\n\nMACS2, SICER2, and diffReps tables are detected from their headers and converted to BED coordinates. Other tables need chromosome, start, and end columns in BED coordinates, such as chr/chrom, start, and end. Peaks are named from a name column when present, otherwise as chrom:start-end. |* |"
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/recap_tobed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/recap_tobed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap_tobed",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nOutput BAM file with only reads that were not aligned\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\npeaks\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\npeaks\n\\({task.ext.prefix ?: report.baseName}.bed   |file   |BED5 peaks with zero-based coordinates and a -log10(RECAP p-value) score.\nZero p-values are floored to the smallest positive normal float. |*.bed   |\n|versions_python |\\){task.process}\nstring\nName of the process\nNA\n\n\nversions_python\npython\nstring\nName of the tool\nNA\n\n\nversions_python\npython3 –version | sed “s/^Python //”\neval\nExpression that returns the Python version\nNA"
   },
   {
-    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "samtools_filteraligned",
+    "objectID": "docs/modules/recap_tobed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/recap_tobed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "recap_tobed",
     "section": " Tools",
-    "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
+    "text": "Tools\n\nRECAP\n Home    Docs    Code   MIT\nRE-CAlibration of P-values from ChIP-seq peak calling."
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html",
-    "href": "docs/modules/khmer_uniquekmers.html",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/recap_remix.html",
+    "href": "docs/modules/recap_remix.html",
+    "title": "recap_remix",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install khmer/uniquekmers\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/khmer/uniquekmers/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap/remix\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/recap/remix/"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/recap_remix.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/recap_remix.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap_remix",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfasta\nfile\nfasta file\n*.{fa,fasta}\n\n\nNA\nkmer_size\ninteger\nk-mer size to use\n[0-9]+"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nNA\nchip\nfile\nBED file of ChIP-seq treatment reads\n*.bed\n\n\nNA\ncontrol\nfile\nBED file of control reads\n*.bed"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/recap_remix.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/recap_remix.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap_remix",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nreport\nfile\nText file containing unique-kmers.py execution report\nreport.txt\n\n\nNA\nkmers\nfile\nText file containing number of kmers\nkmers.txt\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nremix\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nremix\nre-mix/treatment.bootstrap_*.bed\nfile\nRe-mixed treatment reads, one file per bootstrap\n.bootstrap_.bed\n\n\nremix\nre-mix/control.bootstrap_*.bed\nfile\nRe-mixed control reads, one file per bootstrap\n.bootstrap_.bed\n\n\nversions_recap\n\\({task.process}                                                         |string |Name of the process                              |NA                |\n|versions_recap |recap_remix                                                             |string |Name of the tool                                 |NA                |\n|versions_recap |grep -m1 \"^VERSION=\" \"\\)(command -v RECAP_Re-Mix.sh)” | tr -dc 0-9.\neval\nExpression that returns the RECAP re-mix version\nNA"
   },
   {
-    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "khmer_uniquekmers",
+    "objectID": "docs/modules/recap_remix.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/recap_remix.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "recap_remix",
     "section": " Tools",
-    "text": "Tools\n\nkhmer\n Home    Docs    Code   BSD License\nkhmer k-mer counting library"
+    "text": "Tools\n\nRECAP\n Home    Docs    Code   MIT\nRE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
   },
   {
-    "objectID": "docs/modules/cutadapt.html",
-    "href": "docs/modules/cutadapt.html",
-    "title": "cutadapt",
+    "objectID": "docs/modules/recap_macs.html",
+    "href": "docs/modules/recap_macs.html",
+    "title": "recap_macs",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install cutadapt\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/cutadapt/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap/macs\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/recap/macs/"
   },
   {
-    "objectID": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "cutadapt",
+    "objectID": "docs/modules/recap_macs.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/recap_macs.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap_macs",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nreads\nfile\nList of input FastQ files of size 1 and 2 for single-end and paired-end data,\n\n\nrespectively."
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nNA\nchip\nfile\nStranded BED file of ChIP-seq treatment reads\n*.bed\n\n\nNA\ninput\nfile\nStranded BED file of control reads\n*.bed"
   },
   {
-    "objectID": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "cutadapt",
+    "objectID": "docs/modules/recap_macs.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/recap_macs.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap_macs",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nreads\nfile\nThe trimmed/modified fastq reads\n*fastq.gz\n\n\nNA\nlog\nfile\ncuatadapt log file\n*cutadapt.log\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nrecap\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nrecap\n\\({meta.id}/MACS_RECAP/*.xls                                          |file   |MACS2 peak table with RECAP and adjusted RECAP p-values |*.xls   |\n|versions_macs2 |\\){task.process}\nstring\nName of the process\nNA\n\n\nversions_macs2\nmacs2\nstring\nName of the tool\nNA\n\n\nversions_macs2\nmacs2 –version | sed “s/^macs2 //”\neval\nExpression that returns the MACS2 version\nNA\n\n\nversions_recap\n\\({task.process}                                                      |string |Name of the process                                     |NA      |\n|versions_recap |recap                                                                |string |Name of the tool                                        |NA      |\n|versions_recap |grep -m1 \"^our .version\" \"\\)(command -v RECAP.pl)” | tr -dc 0-9.\neval\nExpression that returns the RECAP.pl version\nNA"
   },
   {
-    "objectID": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "cutadapt",
+    "objectID": "docs/modules/recap_macs.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/recap_macs.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "recap_macs",
     "section": " Tools",
-    "text": "Tools\n\ncuatadapt\n   Docs     MIT\nCutadapt finds and removes adapter sequences, primers, poly-A tails and other types of unwanted sequence from your high-throughput sequencing reads."
+    "text": "Tools\n\nRECAP\n Home    Docs    Code   MIT\nRE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
   },
   {
-    "objectID": "docs/modules/custom_formatmergedbed.html",
-    "href": "docs/modules/custom_formatmergedbed.html",
-    "title": "custom_formatmergedbed",
+    "objectID": "docs/modules/picard_samtofastq.html",
+    "href": "docs/modules/picard_samtofastq.html",
+    "title": "picard_samtofastq",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/formatmergedbed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/formatmergedbed/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install picard/samtofastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/picard/samtofastq/"
   },
   {
-    "objectID": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_formatmergedbed",
+    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "picard_samtofastq",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nmerged_bed\nfile\nMerged output file from calling\n\n\n\n\nbedtools merge -c 1,5,6,7,8,9 -o count,collapse,collapse,collapse,collapse,collapse on a concatenated & sorted peak file |*.bed |"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nSAM or BAM file"
   },
   {
-    "objectID": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_formatmergedbed",
+    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "picard_samtofastq",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nA narrow peak bed file with the best p-value for each consensus peak\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nfastq\nfile\nfastq files\n*.{fastq}"
   },
   {
-    "objectID": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_formatmergedbed",
+    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "picard_samtofastq",
+    "section": " Tools",
+    "text": "Tools\n\npicard\n Home    Docs    Code   MIT\nA set of command line tools (in Java) for manipulating high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."
+  },
+  {
+    "objectID": "docs/modules/fusion_arriba.html",
+    "href": "docs/modules/fusion_arriba.html",
+    "title": "fusion_arriba",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install fusion/arriba\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/fusion/arriba/"
+  },
+  {
+    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "fusion_arriba",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\nontologies\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nNA\nreads\nfile\nList of input paired-end FastQ files (size 2).\n\n\n\n\nSingle-end data is not supported.\n*.{fastq,fastq.gz,fq,fq.gz}\nhttp://edamontology.org/format_1930\n\n\n\n\n\nNA\nmeta2\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\nfasta\nfile\nReference genome FASTA file\n*.{fa,fasta,fna}\nhttp://edamontology.org/format_1929\n\n\nNA\nmeta3\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\ngtf\nfile\nGenome annotation GTF file\n*.gtf\nhttp://edamontology.org/format_2306\n\n\nNA\nmeta4\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\nindex\ndirectory\nSTAR genome index directory\nstar\nNULL\n\n\nNA\nblacklist\nfile\nArriba blacklist file listing recurrent artifactual fusions to be\n\n\n\n\nfiltered out.\n*.tsv.gz\nNULL\n\n\n\n\n\nNA\nknown_fusions\nfile\nOptional Arriba known-fusions file passed with -k. Pass [] to omit.\n*.tsv.gz\nNULL"
+  },
+  {
+    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "fusion_arriba",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\nontologies\n\n\n\n\nfusions\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nfusions\n*.fusions.tsv\nfile\nTSV file containing detected gene fusions\n*.fusions.tsv\nhttp://edamontology.org/format_3475\n\n\nfusions_fail\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nfusions_fail\n*.fusions.discarded.tsv\nfile\nTSV file containing discarded/low-confidence fusion candidates\n*.fusions.discarded.tsv\nhttp://edamontology.org/format_3475\n\n\nbam\nmeta\nmap\nSample metadata\nNA\nNULL\n\n\nbam\n*.Aligned.out.bam\nfile\nUnsorted STAR BAM streamed to Arriba\n*.Aligned.out.bam\nhttp://edamontology.org/format_2572\n\n\nsorted_bam\nmeta\nmap\nSample metadata\nNA\nNULL\n\n\nsorted_bam\n*.sorted.bam\nfile\nCoordinate-sorted chimeric BAM\n*.sorted.bam\nNULL\n\n\nsorted_bam\n*.sorted.bam.bai\nfile\nIndex of the coordinate-sorted BAM\n*.sorted.bam.bai\nNULL\n\n\nlog_final\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_final\n*Log.final.out\nfile\nSTAR final summary log file\n*Log.final.out\nNULL\n\n\nlog_out\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_out\n*Log.out\nfile\nSTAR main log file\n*Log.out\nNULL\n\n\nlog_progress\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_progress\n*Log.progress.out\nfile\nSTAR progress log file\n*Log.progress.out\nNULL\n\n\nversions_star\n\\({task.process}                                                    |string |The name of the process                                                      |NA                      |NULL                                |\n|versions_star   |star                                                               |string |The name of the tool                                                         |NA                      |NULL                                |\n|versions_star   |STAR --version &#124; sed \"s/STAR_//\"                              |eval   |The expression to obtain the version of STAR                                 |NA                      |NULL                                |\n|versions_arriba |\\){task.process}\nstring\nThe name of the process\nNA\nNULL\n\n\nversions_arriba\narriba\nstring\nThe name of the tool\nNA\nNULL\n\n\nversions_arriba\narriba -h | grep ‘Version:’ 2&gt;&1 | sed ‘s/Version://’\neval\nThe expression to obtain the version of Arriba\nNA\nNULL"
+  },
+  {
+    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "fusion_arriba",
+    "section": " Tools",
+    "text": "Tools\n\nstar\n Home    Docs     MIT\nSTAR is a software package for mapping RNA-seq reads against a large reference genome, such as the human genome.\n\n\narriba\n Home    Docs     MIT\nArriba is a command-line tool for the detection of gene fusions from RNA-seq data. It uses the chimeric alignments produced by STAR as input."
+  },
+  {
+    "objectID": "docs/modules/custom_normalizepeaks.html",
+    "href": "docs/modules/custom_normalizepeaks.html",
+    "title": "custom_normalizepeaks",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/normalizepeaks\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/normalizepeaks/"
+  },
+  {
+    "objectID": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_normalizepeaks",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\ncount\nfile\nconsensus peak file from custom/combinepeakcounts\n*.bed\n\n\nNA\npeaks\nfile\nmerged and sorted peak file\n*.bed"
+  },
+  {
+    "objectID": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_normalizepeaks",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nconsensus peak file with normalized p-values and q-values\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_normalizepeaks",
     "section": " Tools",
     "text": "Tools\n\nR\n Home       GPL-3\nR is a free software environment for statistical computing and graphics"
   },
   {
-    "objectID": "docs/modules/custom_consensuspeaks.html",
-    "href": "docs/modules/custom_consensuspeaks.html",
-    "title": "custom_consensuspeaks",
+    "objectID": "docs/modules/custom_countfastq.html",
+    "href": "docs/modules/custom_countfastq.html",
+    "title": "custom_countfastq",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/consensuspeaks\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/consensuspeaks/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/countfastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/countfastq/"
   },
   {
-    "objectID": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_consensuspeaks",
+    "objectID": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_countfastq",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nPeak files\n*.{broadPeak,narrowPeak,bed}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nfastq\nfile\nfastq file\n*.{fastq.gz}"
   },
   {
-    "objectID": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_consensuspeaks",
+    "objectID": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_countfastq",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nA single consensus peak file\n*.{broadPeak,narrowPeak,bed}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\ncount\nfile\nPlain text file containing the number of reads in the fastq files\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_consensuspeaks",
+    "objectID": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_countfastq",
     "section": " Tools",
-    "text": "Tools\n\nPython\n Home       Python License 2.0\nThe Python Programming Language\n\n\nbedtools\n   Docs     MIT\nA set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types.\n\n\nbedops\n   Docs    Code   GPLv2\nfast, highly scalable and easily-parallelizable genome analysis toolkit\n\n\nbedSort\n   Docs    \nUCSC Genome Browser tool for sorting .bed files by chrom,chromStart."
+    "text": "Tools\n\nBiopython\n Home      Code   BSD 3-Clause\nPython tools for computational molecular biology"
   },
   {
-    "objectID": "docs/modules/custom_bed2saf.html",
-    "href": "docs/modules/custom_bed2saf.html",
-    "title": "custom_bed2saf",
+    "objectID": "docs/modules/custom_combinepeakcounts.html",
+    "href": "docs/modules/custom_combinepeakcounts.html",
+    "title": "custom_combinepeakcounts",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/bed2saf\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/bed2saf/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/combinepeakcounts\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/combinepeakcounts/"
   },
   {
-    "objectID": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_bed2saf",
+    "objectID": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_combinepeakcounts",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nBED file\n*.bed"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\ncounts\nfile\npeak file from bedops/bedmap\n*.bed"
   },
   {
-    "objectID": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_bed2saf",
+    "objectID": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_combinepeakcounts",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nsaf\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nsaf\n*.saf\nfile\nSAF file\n*.saf\n\n\nversions_python\n${task.process}\nstring\nThe name of the process\nNA\n\n\nversions_python\npython\nstring\nThe name of the tool\nNA\n\n\nversions_python\npython –version 2&gt;&1 | sed “s/^Python //”\neval\nThe expression to obtain the version of the tool\nNA"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nconsensus peak file\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_bed2saf",
+    "objectID": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_combinepeakcounts",
     "section": " Tools",
-    "text": "Tools\n\nPython\n Home       Python License 2.0\nThe Python Programming Language"
+    "text": "Tools\n\nR\n Home       GPL-3\nR is a free software environment for statistical computing and graphics"
   },
   {
-    "objectID": "docs/modules/convert_sicer.html",
-    "href": "docs/modules/convert_sicer.html",
-    "title": "convert_sicer",
+    "objectID": "docs/modules/custom_bam2fastq.html",
+    "href": "docs/modules/custom_bam2fastq.html",
+    "title": "custom_bam2fastq",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install convert/sicer\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/convertsicer/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/bam2fastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/bam2fastq/"
   },
   {
-    "objectID": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "convert_sicer",
+    "objectID": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_bam2fastq",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nsicer_peaks\nfile\nSICER peak file"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nBAI (bam index) file\n*.{bai}"
   },
   {
-    "objectID": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "convert_sicer",
+    "objectID": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_bam2fastq",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nbed\nfile\nBED file\n*.bed\n\n\nNA\npeak\nfile\nbroadPeak file\n*.broadPeak\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nreads\nfile\n1 fastq file if single end, or 2 fastq files if paired-end.\n*.fastq.gz\n\n\nNA\nunpaired\nfile\nunpaired reads\n*.fastq.gz"
   },
   {
-    "objectID": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "convert_sicer",
+    "objectID": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_bam2fastq",
     "section": " Tools",
-    "text": "Tools\n\nPython\n Home       Python License 2.0\nThe Python Programming Language"
+    "text": "Tools\n\nsamtools\n   Docs     MIT\nTools for dealing with SAM, BAM and CRAM files\n\n\npicard\n Home    Docs    Code   MIT\nA set of command line tools (in Java) for manipulating high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."
   },
   {
-    "objectID": "docs/modules/cat_cat.html",
-    "href": "docs/modules/cat_cat.html",
-    "title": "cat_cat",
+    "objectID": "docs/modules/cat_fastq.html",
+    "href": "docs/modules/cat_fastq.html",
+    "title": "cat_fastq",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install cat/cat\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/cat/cat/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install cat/fastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/cat/fastq/"
   },
   {
-    "objectID": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "cat_cat",
+    "objectID": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "cat_fastq",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nfiles_in\nfile\nList of compressed / uncompressed files\n*"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nreads\nfile\nList of input FastQ files to be concatenated."
   },
   {
-    "objectID": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "cat_cat",
+    "objectID": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "cat_fastq",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nfile_out\nfile\nConcatenated file. Will be gzipped if file_out ends with “.gz”\n${file_out}"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nreads\nfile\nMerged fastq file\n*.{merged.fastq.gz}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "cat_cat",
+    "objectID": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "cat_fastq",
     "section": " Tools",
-    "text": "Tools\n\ncat\n   Docs     GPL-3.0-or-later\nJust concatenation"
+    "text": "Tools\n\ncat\n   Docs     GPL-3.0-or-later\nThe cat utility reads files sequentially, writing them to the standard output."
   },
   {
-    "objectID": "docs/modules/bwa_index.html",
-    "href": "docs/modules/bwa_index.html",
-    "title": "bwa_index",
+    "objectID": "docs/modules/bwa_mem.html",
+    "href": "docs/modules/bwa_mem.html",
+    "title": "bwa_mem",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bwa/index\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bwa/index/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bwa/mem\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bwa/mem/"
   },
   {
-    "objectID": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "bwa_index",
+    "objectID": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "bwa_mem",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nfasta\nfile\nInput genome fasta file"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nreads\nfile\nList of input FastQ files of size 1 and 2 for single-end and paired-end data,\n\n\n\nrespectively.\nNA\n\n\n\n\n\nNA\nindex\nfile\nBWA genome index files\nDirectory containing BWA index *.{amb,ann,bwt,pac,sa}"
   },
   {
-    "objectID": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "bwa_index",
+    "objectID": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "bwa_mem",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nindex\nfile\nBWA genome index files\n*.{amb,ann,bwt,pac,sa}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nbam\nfile\nOutput BAM file containing read alignments\n*.{bam}\n\n\nNA\nbai\nfile\nOutput BAI index file\n*.{bai}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "bwa_index",
+    "objectID": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "bwa_mem",
     "section": " Tools",
     "text": "Tools\n\nbwa\n Home    Docs     GPL-3.0-or-later\nBWA is a software package for mapping DNA sequences against a large reference genome, such as the human genome."
   },
   {
-    "objectID": "docs/modules/bedtools_merge.html",
-    "href": "docs/modules/bedtools_merge.html",
-    "title": "bedtools_merge",
+    "objectID": "docs/modules/bedtools_sort.html",
+    "href": "docs/modules/bedtools_sort.html",
+    "title": "bedtools_sort",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedtools/merge\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedtools/merge/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedtools/sort\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedtools/sort/"
   },
   {
-    "objectID": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "bedtools_merge",
+    "objectID": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "bedtools_sort",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nInput BED file\n*.{bed}\n\n\nNA\nargs\nstring\noptional arguments for bedtools merge\nNA"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nintervals\nfile\nBED/BEDGRAPH\n*.{bed|bedGraph}\n\n\nNA\ngenome_file\nfile\nOptional reference genome 2 column file that defines the expected chromosome order.\n*.{fai,txt,chromsizes}"
   },
   {
-    "objectID": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "bedtools_merge",
+    "objectID": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "bedtools_sort",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nOverlapped bed file with combined features\n*.{bed}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nsorted\nfile\nSorted output file\n*.${extension}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "bedtools_merge",
+    "objectID": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "bedtools_sort",
     "section": " Tools",
     "text": "Tools\n\nbedtools\n   Docs     MIT\nA set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types."
   },
   {
-    "objectID": "docs/modules/bedops_bedmap.html",
-    "href": "docs/modules/bedops_bedmap.html",
-    "title": "bedops_bedmap",
+    "objectID": "docs/modules/bedtools_map.html",
+    "href": "docs/modules/bedtools_map.html",
+    "title": "bedtools_map",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedops/bedmap\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedops/bedmap/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedtools/map\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedtools/map/"
   },
   {
-    "objectID": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "bedops_bedmap",
+    "objectID": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "bedtools_map",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nrefbed\nfile\nBED file\n*.bed\n\n\nNA\nmapbed\nfile\nBED file\n*.bed"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nintervals1\nfile\nBAM/BED/GFF/VCF\n*.{bed|gff|vcf}\n\n\nNA\nintervals2\nfile\nBAM/BED/GFF/VCF\n*.{bed|gff|vcf}\n\n\nNA\nmeta2\nmap\nGroovy Map containing reference chromosome sizes\n\n\n\ne.g. [ id:‘test’ ]\nNA\n\n\n\n\n\nNA\nchrom_sizes\nfile\nChromosome sizes file\n*{.sizes,.txt}"
   },
   {
-    "objectID": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "bedops_bedmap",
+    "objectID": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "bedtools_map",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nmapped_bed\nfile\nBED file\n*.bed\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nmap\nfile\nFile containing the description of overlaps found between the features in A and the features in B, with statistics\n*.${extension}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "bedops_bedmap",
+    "objectID": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "bedtools_map",
     "section": " Tools",
-    "text": "Tools\n\nbedops\n   Docs    Code   GPLv2\nfast, highly scalable and easily-parallelizable genome analysis toolkit"
+    "text": "Tools\n\nbedtools\n   Docs     MIT\nA set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types."
   },
   {
-    "objectID": "docs/modules.html",
-    "href": "docs/modules.html",
-    "title": "modules",
+    "objectID": "docs/modules/arriba_visualisation.html",
+    "href": "docs/modules/arriba_visualisation.html",
+    "title": "arriba_visualisation",
     "section": "",
-    "text": "arriba_visualisation\n\n\nRender gene-fusion calls as a PDF with Arriba. Adapted from nf-core/modules.\n\n\n\nvisualisation\n\narriba\n\nfusion\n\nRNA-seq\n\n\n\n\n\n\n\n\n\n\nbedops_bedmap\n\n\nThe bedmap program is used to retrieve and process signal or other features over regions of interest in BED files\n\n\n\nbedops\n\nbedmap\n\nbed\n\nintervals\n\n\n\n\n\n\n\n\n\n\nbedtools_map\n\n\nAllows one to screen for overlaps between two sets of genomic features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nvcf\n\ngff\n\nmap\n\nbedtools\n\n\n\n\n\n\n\n\n\n\nbedtools_merge\n\n\ncombines overlapping or “book-ended” features in an interval file into a single feature which spans all of the combined features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nmerge\n\nbedtools\n\noverlapped bed\n\n\n\n\n\n\n\n\n\n\nbedtools_sort\n\n\nSorts a feature file by chromosome and other criteria. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nsort\n\nbedtools\n\nchromosome\n\n\n\n\n\n\n\n\n\n\nbwa_index\n\n\nCreate BWA index for reference genome. Adapted from the nf-core bwa index module.\n\n\n\nindex\n\nfasta\n\ngenome\n\nreference\n\n\n\n\n\n\n\n\n\n\nbwa_mem\n\n\nPerforms fastq alignment to a fasta reference using BWA. Adapted from the nf-core bwa-mem module.\n\n\n\nmem\n\nbwa\n\nalignment\n\nmap\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\ncat_cat\n\n\nA module for concatenation of gzipped or uncompressed files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\nconcatenate\n\ngzip\n\ncat\n\n\n\n\n\n\n\n\n\n\ncat_fastq\n\n\nConcatenates fastq files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\ncat\n\nfastq\n\nconcatenate\n\n\n\n\n\n\n\n\n\n\nconvert_sicer\n\n\nConvert SICER output to BED and broadPeak format\n\n\n\nsicer\n\npeaks\n\nchipseq\n\nbed\n\nbroadPeak\n\n\n\n\n\n\n\n\n\n\ncustom_bam2fastq\n\n\nThe module converts a BAM file to FASTQ format. It uses samtools bam2fq if reads are single end, or picard SamToFastq if reads are paired.\n\n\n\nbam2fq\n\nsamtools\n\nfastq\n\npicard\n\n\n\n\n\n\n\n\n\n\ncustom_bed2saf\n\n\nThe module converts a BED file to SAF (simplified annotation format)\n\n\n\nbed\n\nsaf\n\nannotation\n\n\n\n\n\n\n\n\n\n\ncustom_combinepeakcounts\n\n\ncombine counts into consensus peaks\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_consensuspeaks\n\n\nFind consensus peaks from two or more peak files. The consensus_peaks subworkflow is a re-implementation of this module; new pipelines should use the subworkflow instead.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_countfastq\n\n\nCount reads in a fastq file\n\n\n\nfastq\n\nbiopython\n\npython\n\n\n\n\n\n\n\n\n\n\ncustom_formatmergedbed\n\n\nReformat consensus peaks from bedtools merge. Used in the consensus_peaks subworkflow.\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nbedtools\n\n\n\n\n\n\n\n\n\n\ncustom_normalizepeaks\n\n\nnormalize p-values and q-values of consensus peaks with the method from Corces et al. (https://doi.org/10.1126/science.aav1898)\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nnormalization\n\n\n\n\n\n\n\n\n\n\ncutadapt\n\n\nPerform adapter/quality trimming on sequencing reads. Adapted from the nf-core cutadapt module.\n\n\n\ntrimming\n\nadapter trimming\n\nadapters\n\nquality trimming\n\n\n\n\n\n\n\n\n\n\nfusion_arriba\n\n\nAlign paired-end RNA-seq reads to a reference genome using STAR and detect gene fusions using Arriba in a single streaming pipeline. Use ext.args to override the default STAR flags and ext.args2 to pass additional arguments to Arriba.\n\n\n\nalignment\n\nfusion detection\n\nRNA-seq\n\ngene fusion\n\nSTAR\n\narriba\n\n\n\n\n\n\n\n\n\n\nkhmer_uniquekmers\n\n\nIn-memory nucleotide sequence k-mer counting, filtering, graph traversal and more. Adapted from nf-core/modules khmer/uniquekhmers.\n\n\n\nkhmer\n\nk-mer\n\neffective genome size\n\n\n\n\n\n\n\n\n\n\npicard_samtofastq\n\n\nConverts a BAM or SAM file to fastq. Adapted from the nf-core gatk4 samtofastq module.\n\n\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\nsamtools_filteraligned\n\n\nFilter out aligned reads from a BAM file.\n\n\n\nbam\n\nfilter\n\nsamtools\n\n\n\n\n\n\n\n\n\n\nsamtools_flagstat\n\n\nCounts the number of alignments in a BAM/CRAM/SAM file for each FLAG type\n\n\n\nstats\n\nmapping\n\ncounts\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsamtools_sort\n\n\nSort a SAM/BAM/CRAM file. Adapted from the nf-core samtools sort module.\n\n\n\nsort\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsort_bed\n\n\nsort a bed file by chromosome then by start position\n\n\n\nsort\n\nbed\n\ngenomics\n\n\n\n\n\n\nNo matching items"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install arriba/visualisation\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/arriba/visualisation/"
   },
   {
-    "objectID": "docs/contributors.html",
-    "href": "docs/contributors.html",
-    "title": "Contributors",
-    "section": "",
-    "text": "Kelly Sovacool, PhD\n\n\n\n\n\n\n\nAlec Silver\n\n\n\n\n\nView the contributors graph on GitHub for more details.",
-    "crumbs": [
-      "project info",
-      "Contributors"
-    ]
+    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "arriba_visualisation",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nSample metadata, e.g. [id:'test', single_end:false].\nNA\n\n\nNA\nbam\nfile\nOptional coordinate-sorted BAM. Pass an empty list to omit.\n*.bam\n\n\nNA\nbai\nfile\nIndex for the BAM. Pass an empty list if no BAM is supplied.\n*.bai\n\n\nNA\nfusions\nfile\nArriba fusion calls.\n*.tsv\n\n\nNA\nmeta2\nmap\nReference annotation metadata.\nNA\n\n\nNA\ngtf\nfile\nGenome annotation.\n*.gtf\n\n\nNA\nmeta3\nmap\nProtein-domain reference metadata.\nNA\n\n\nNA\nprotein_domains\nfile\nOptional protein-domain annotations. Pass an empty list to omit.\n*.gff3\n\n\nNA\nmeta4\nmap\nCytoband reference metadata.\nNA\n\n\nNA\ncytobands\nfile\nOptional Giemsa staining band coordinates. Pass an empty list to omit.\n*.tsv"
   },
   {
-    "objectID": "docs/cite.html",
-    "href": "docs/cite.html",
-    "title": "nf-modules",
-    "section": "",
-    "text": "Please cite this software if you use it in a publication:\n\nSovacool K. and Koparde V. (2026). nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines (version v0.2.0). DOI: 10.5281/zenodo.10223357 URL: https://CCBR.github.io/nf-modules/\n\n\nBibtex entry\n@misc{YourReferenceHere,\nauthor = {Sovacool, Kelly and Koparde, Vishal},\ndoi = {10.5281/zenodo.10223357},\nmonth = {9},\ntitle = {nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines},\nurl = {https://CCBR.github.io/nf-modules/},\nyear = {2026}\n}",
-    "crumbs": [
-      "project info",
-      "Citation"
-    ]
+    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "arriba_visualisation",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\npdf\nmeta\nmap\nSample metadata.\nNA\n\n\npdf\n*.pdf\nfile\nGene-fusion plots.\n*.pdf\n\n\nversions_arriba\n${task.process}\nstring\nProcess name.\nNA\n\n\nversions_arriba\narriba\nstring\nTool name.\nNA\n\n\nversions_arriba\narriba -h | grep “Version:” 2&gt;&1 | sed “s/Version://”\neval\nArriba version command.\nNA"
+  },
+  {
+    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "arriba_visualisation",
+    "section": " Tools",
+    "text": "Tools\n\narriba\n Home    Docs    Code   MIT\nGene fusion detection and visualization for RNA-seq data."
   },
   {
     "objectID": "docs/index.html",
@@ -498,410 +595,502 @@
     ]
   },
   {
-    "objectID": "docs/modules/arriba_visualisation.html",
-    "href": "docs/modules/arriba_visualisation.html",
-    "title": "arriba_visualisation",
+    "objectID": "docs/cite.html",
+    "href": "docs/cite.html",
+    "title": "nf-modules",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install arriba/visualisation\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/arriba/visualisation/"
+    "text": "Please cite this software if you use it in a publication:\n\nSovacool K. and Koparde V. (2026). nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines (version v0.2.0). DOI: 10.5281/zenodo.10223357 URL: https://CCBR.github.io/nf-modules/\n\n\nBibtex entry\n@misc{YourReferenceHere,\nauthor = {Sovacool, Kelly and Koparde, Vishal},\ndoi = {10.5281/zenodo.10223357},\nmonth = {9},\ntitle = {nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines},\nurl = {https://CCBR.github.io/nf-modules/},\nyear = {2026}\n}",
+    "crumbs": [
+      "project info",
+      "Citation"
+    ]
   },
   {
-    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "arriba_visualisation",
+    "objectID": "docs/contributors.html",
+    "href": "docs/contributors.html",
+    "title": "Contributors",
+    "section": "",
+    "text": "Kelly Sovacool, PhD\n\n\n\n\n\n\n\nAlec Silver\n\n\n\n\n\nView the contributors graph on GitHub for more details.",
+    "crumbs": [
+      "project info",
+      "Contributors"
+    ]
+  },
+  {
+    "objectID": "docs/modules.html",
+    "href": "docs/modules.html",
+    "title": "modules",
+    "section": "",
+    "text": "arriba_visualisation\n\n\nRender gene-fusion calls as a PDF with Arriba. Adapted from nf-core/modules.\n\n\n\nvisualisation\n\narriba\n\nfusion\n\nRNA-seq\n\n\n\n\n\n\n\n\n\n\nbedops_bedmap\n\n\nThe bedmap program is used to retrieve and process signal or other features over regions of interest in BED files\n\n\n\nbedops\n\nbedmap\n\nbed\n\nintervals\n\n\n\n\n\n\n\n\n\n\nbedtools_map\n\n\nAllows one to screen for overlaps between two sets of genomic features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nvcf\n\ngff\n\nmap\n\nbedtools\n\n\n\n\n\n\n\n\n\n\nbedtools_merge\n\n\ncombines overlapping or “book-ended” features in an interval file into a single feature which spans all of the combined features. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nmerge\n\nbedtools\n\noverlapped bed\n\n\n\n\n\n\n\n\n\n\nbedtools_sort\n\n\nSorts a feature file by chromosome and other criteria. Adapted from https://github.com/nf-core/modules/tree/fff2c3fc7cdcb81a2a37c3263b8ace9b353af407/modules/nf-core/bedtools\n\n\n\nbed\n\nsort\n\nbedtools\n\nchromosome\n\n\n\n\n\n\n\n\n\n\nbwa_index\n\n\nCreate BWA index for reference genome. Adapted from the nf-core bwa index module.\n\n\n\nindex\n\nfasta\n\ngenome\n\nreference\n\n\n\n\n\n\n\n\n\n\nbwa_mem\n\n\nPerforms fastq alignment to a fasta reference using BWA. Adapted from the nf-core bwa-mem module.\n\n\n\nmem\n\nbwa\n\nalignment\n\nmap\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\ncat_cat\n\n\nA module for concatenation of gzipped or uncompressed files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\nconcatenate\n\ngzip\n\ncat\n\n\n\n\n\n\n\n\n\n\ncat_fastq\n\n\nConcatenates fastq files. Adapted from the nf-core cat module https://github.com/nf-core/modules/tree/9326d73af3fbe2ee90d9ce0a737461a727c5118e/modules/nf-core/cat\n\n\n\ncat\n\nfastq\n\nconcatenate\n\n\n\n\n\n\n\n\n\n\nconvert_sicer\n\n\nConvert SICER output to BED and broadPeak format\n\n\n\nsicer\n\npeaks\n\nchipseq\n\nbed\n\nbroadPeak\n\n\n\n\n\n\n\n\n\n\ncustom_bam2fastq\n\n\nThe module converts a BAM file to FASTQ format. It uses samtools bam2fq if reads are single end, or picard SamToFastq if reads are paired.\n\n\n\nbam2fq\n\nsamtools\n\nfastq\n\npicard\n\n\n\n\n\n\n\n\n\n\ncustom_bed2saf\n\n\nThe module converts a BED file to SAF (simplified annotation format)\n\n\n\nbed\n\nsaf\n\nannotation\n\n\n\n\n\n\n\n\n\n\ncustom_combinepeakcounts\n\n\ncombine counts into consensus peaks\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_consensuspeaks\n\n\nFind consensus peaks from two or more peak files. The consensus_peaks subworkflow is a re-implementation of this module; new pipelines should use the subworkflow instead.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\ncustom_countfastq\n\n\nCount reads in a fastq file\n\n\n\nfastq\n\nbiopython\n\npython\n\n\n\n\n\n\n\n\n\n\ncustom_formatmergedbed\n\n\nReformat consensus peaks from bedtools merge. Used in the consensus_peaks subworkflow.\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nbedtools\n\n\n\n\n\n\n\n\n\n\ncustom_normalizepeaks\n\n\nnormalize p-values and q-values of consensus peaks with the method from Corces et al. (https://doi.org/10.1126/science.aav1898)\n\n\n\nchipseq\n\npeaks\n\nconsensus\n\nnormalization\n\n\n\n\n\n\n\n\n\n\ncutadapt\n\n\nPerform adapter/quality trimming on sequencing reads. Adapted from the nf-core cutadapt module.\n\n\n\ntrimming\n\nadapter trimming\n\nadapters\n\nquality trimming\n\n\n\n\n\n\n\n\n\n\nfusion_arriba\n\n\nAlign paired-end RNA-seq reads to a reference genome using STAR and detect gene fusions using Arriba in a single streaming pipeline. Use ext.args to override the default STAR flags and ext.args2 to pass additional arguments to Arriba.\n\n\n\nalignment\n\nfusion detection\n\nRNA-seq\n\ngene fusion\n\nSTAR\n\narriba\n\n\n\n\n\n\n\n\n\n\nkhmer_uniquekmers\n\n\nIn-memory nucleotide sequence k-mer counting, filtering, graph traversal and more. Adapted from nf-core/modules khmer/uniquekhmers.\n\n\n\nkhmer\n\nk-mer\n\neffective genome size\n\n\n\n\n\n\n\n\n\n\npicard_samtofastq\n\n\nConverts a BAM or SAM file to fastq. Adapted from the nf-core gatk4 samtofastq module.\n\n\n\nfastq\n\nbam\n\nsam\n\n\n\n\n\n\n\n\n\n\nrecap_diffreps\n\n\nCall enriched ChIP-seq sites with diffReps and recalibrate their p-values with RECAP. Runs RECAP_diffReps.sh; set its options with ext.args (default -b 1 -e 33 -s 20241211, where -e is the number of diffReps header lines).\n\n\n\nRECAP\n\ndiffReps\n\nbootstrap\n\nChIP-seq\n\n\n\n\n\n\n\n\n\n\nrecap_macs\n\n\nRE-CAlibration of P-values from ChIP-seq peak calling with macs2\n\n\n\nRECAP\n\nmacs2\n\nbootstrap\n\nChIP-seq\n\n\n\n\n\n\n\n\n\n\nrecap_recalibrate\n\n\nRecalibrate peak p-values from any peak caller with RECAP, using peak tables called on the original and RECAP re-mixed reads. Set --header, --pvalCol, --delim, and --software with ext.args.\n\n\n\nRECAP\n\np-value\n\nrecalibration\n\npeaks\n\nChIP-seq\n\n\n\n\n\n\n\n\n\n\nrecap_remix\n\n\nRe-mix ChIP-seq treatment and control reads with RECAP for bootstrapped p-value recalibration with any peak caller. Configure the re-mix method, bootstrap count, and seed with ext.args (default -m unequal -b 1 -s 20241211).\n\n\n\nRECAP\n\nbootstrap\n\nre-mix\n\nChIP-seq\n\n\n\n\n\n\n\n\n\n\nrecap_sicer\n\n\nCall ChIP-seq islands with SICER2 and recalibrate their p-values with RECAP. Runs RECAP_SICER.sh; set its options with ext.args (default -b 1 -e 0 -w 200 -g 600 -s 20241211).\n\n\n\nRECAP\n\nSICER2\n\nbootstrap\n\nChIP-seq\n\n\n\n\n\n\n\n\n\n\nrecap_tobed\n\n\nConvert RECAP peak tables from MACS2, SICER2, diffReps, or other peak callers to BED5 with zero-based coordinates and -log10(RECAP p-value) scores.\n\n\n\nRECAP\n\nbed\n\nChIP-seq\n\n\n\n\n\n\n\n\n\n\nsamtools_filteraligned\n\n\nFilter out aligned reads from a BAM file.\n\n\n\nbam\n\nfilter\n\nsamtools\n\n\n\n\n\n\n\n\n\n\nsamtools_flagstat\n\n\nCounts the number of alignments in a BAM/CRAM/SAM file for each FLAG type\n\n\n\nstats\n\nmapping\n\ncounts\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsamtools_sort\n\n\nSort a SAM/BAM/CRAM file. Adapted from the nf-core samtools sort module.\n\n\n\nsort\n\nbam\n\nsam\n\ncram\n\n\n\n\n\n\n\n\n\n\nsort_bed\n\n\nsort a bed file by chromosome then by start position\n\n\n\nsort\n\nbed\n\ngenomics\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "docs/modules/bedops_bedmap.html",
+    "href": "docs/modules/bedops_bedmap.html",
+    "title": "bedops_bedmap",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedops/bedmap\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedops/bedmap/"
+  },
+  {
+    "objectID": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "bedops_bedmap",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nSample metadata, e.g. [id:'test', single_end:false].\nNA\n\n\nNA\nbam\nfile\nOptional coordinate-sorted BAM. Pass an empty list to omit.\n*.bam\n\n\nNA\nbai\nfile\nIndex for the BAM. Pass an empty list if no BAM is supplied.\n*.bai\n\n\nNA\nfusions\nfile\nArriba fusion calls.\n*.tsv\n\n\nNA\nmeta2\nmap\nReference annotation metadata.\nNA\n\n\nNA\ngtf\nfile\nGenome annotation.\n*.gtf\n\n\nNA\nmeta3\nmap\nProtein-domain reference metadata.\nNA\n\n\nNA\nprotein_domains\nfile\nOptional protein-domain annotations. Pass an empty list to omit.\n*.gff3\n\n\nNA\nmeta4\nmap\nCytoband reference metadata.\nNA\n\n\nNA\ncytobands\nfile\nOptional Giemsa staining band coordinates. Pass an empty list to omit.\n*.tsv"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nrefbed\nfile\nBED file\n*.bed\n\n\nNA\nmapbed\nfile\nBED file\n*.bed"
   },
   {
-    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "arriba_visualisation",
+    "objectID": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "bedops_bedmap",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\npdf\nmeta\nmap\nSample metadata.\nNA\n\n\npdf\n*.pdf\nfile\nGene-fusion plots.\n*.pdf\n\n\nversions_arriba\n${task.process}\nstring\nProcess name.\nNA\n\n\nversions_arriba\narriba\nstring\nTool name.\nNA\n\n\nversions_arriba\narriba -h | grep “Version:” 2&gt;&1 | sed “s/Version://”\neval\nArriba version command.\nNA"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nmapped_bed\nfile\nBED file\n*.bed\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/arriba_visualisation.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "arriba_visualisation",
+    "objectID": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/bedops_bedmap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "bedops_bedmap",
     "section": " Tools",
-    "text": "Tools\n\narriba\n Home    Docs    Code   MIT\nGene fusion detection and visualization for RNA-seq data."
+    "text": "Tools\n\nbedops\n   Docs    Code   GPLv2\nfast, highly scalable and easily-parallelizable genome analysis toolkit"
   },
   {
-    "objectID": "docs/modules/bedtools_map.html",
-    "href": "docs/modules/bedtools_map.html",
-    "title": "bedtools_map",
+    "objectID": "docs/modules/bedtools_merge.html",
+    "href": "docs/modules/bedtools_merge.html",
+    "title": "bedtools_merge",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedtools/map\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedtools/map/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedtools/merge\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedtools/merge/"
   },
   {
-    "objectID": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "bedtools_map",
+    "objectID": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "bedtools_merge",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nintervals1\nfile\nBAM/BED/GFF/VCF\n*.{bed|gff|vcf}\n\n\nNA\nintervals2\nfile\nBAM/BED/GFF/VCF\n*.{bed|gff|vcf}\n\n\nNA\nmeta2\nmap\nGroovy Map containing reference chromosome sizes\n\n\n\ne.g. [ id:‘test’ ]\nNA\n\n\n\n\n\nNA\nchrom_sizes\nfile\nChromosome sizes file\n*{.sizes,.txt}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nInput BED file\n*.{bed}\n\n\nNA\nargs\nstring\noptional arguments for bedtools merge\nNA"
   },
   {
-    "objectID": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "bedtools_map",
+    "objectID": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "bedtools_merge",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nmap\nfile\nFile containing the description of overlaps found between the features in A and the features in B, with statistics\n*.${extension}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nOverlapped bed file with combined features\n*.{bed}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/bedtools_map.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "bedtools_map",
+    "objectID": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/bedtools_merge.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "bedtools_merge",
     "section": " Tools",
     "text": "Tools\n\nbedtools\n   Docs     MIT\nA set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types."
   },
   {
-    "objectID": "docs/modules/bedtools_sort.html",
-    "href": "docs/modules/bedtools_sort.html",
-    "title": "bedtools_sort",
+    "objectID": "docs/modules/bwa_index.html",
+    "href": "docs/modules/bwa_index.html",
+    "title": "bwa_index",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bedtools/sort\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bedtools/sort/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bwa/index\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bwa/index/"
   },
   {
-    "objectID": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "bedtools_sort",
+    "objectID": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "bwa_index",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nintervals\nfile\nBED/BEDGRAPH\n*.{bed|bedGraph}\n\n\nNA\ngenome_file\nfile\nOptional reference genome 2 column file that defines the expected chromosome order.\n*.{fai,txt,chromsizes}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nfasta\nfile\nInput genome fasta file"
   },
   {
-    "objectID": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "bedtools_sort",
+    "objectID": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "bwa_index",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nsorted\nfile\nSorted output file\n*.${extension}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nindex\nfile\nBWA genome index files\n*.{amb,ann,bwt,pac,sa}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/bedtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "bedtools_sort",
-    "section": " Tools",
-    "text": "Tools\n\nbedtools\n   Docs     MIT\nA set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types."
-  },
-  {
-    "objectID": "docs/modules/bwa_mem.html",
-    "href": "docs/modules/bwa_mem.html",
-    "title": "bwa_mem",
-    "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install bwa/mem\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/bwa/mem/"
-  },
-  {
-    "objectID": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "bwa_mem",
-    "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nreads\nfile\nList of input FastQ files of size 1 and 2 for single-end and paired-end data,\n\n\n\nrespectively.\nNA\n\n\n\n\n\nNA\nindex\nfile\nBWA genome index files\nDirectory containing BWA index *.{amb,ann,bwt,pac,sa}"
-  },
-  {
-    "objectID": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "bwa_mem",
-    "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nbam\nfile\nOutput BAM file containing read alignments\n*.{bam}\n\n\nNA\nbai\nfile\nOutput BAI index file\n*.{bai}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
-  },
-  {
-    "objectID": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/bwa_mem.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "bwa_mem",
+    "objectID": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/bwa_index.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "bwa_index",
     "section": " Tools",
     "text": "Tools\n\nbwa\n Home    Docs     GPL-3.0-or-later\nBWA is a software package for mapping DNA sequences against a large reference genome, such as the human genome."
   },
   {
-    "objectID": "docs/modules/cat_fastq.html",
-    "href": "docs/modules/cat_fastq.html",
-    "title": "cat_fastq",
+    "objectID": "docs/modules/cat_cat.html",
+    "href": "docs/modules/cat_cat.html",
+    "title": "cat_cat",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install cat/fastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/cat/fastq/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install cat/cat\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/cat/cat/"
   },
   {
-    "objectID": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "cat_fastq",
+    "objectID": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "cat_cat",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nreads\nfile\nList of input FastQ files to be concatenated."
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nfiles_in\nfile\nList of compressed / uncompressed files\n*"
   },
   {
-    "objectID": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "cat_fastq",
+    "objectID": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "cat_cat",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nreads\nfile\nMerged fastq file\n*.{merged.fastq.gz}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nfile_out\nfile\nConcatenated file. Will be gzipped if file_out ends with “.gz”\n${file_out}"
   },
   {
-    "objectID": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/cat_fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "cat_fastq",
+    "objectID": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/cat_cat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "cat_cat",
     "section": " Tools",
-    "text": "Tools\n\ncat\n   Docs     GPL-3.0-or-later\nThe cat utility reads files sequentially, writing them to the standard output."
+    "text": "Tools\n\ncat\n   Docs     GPL-3.0-or-later\nJust concatenation"
   },
   {
-    "objectID": "docs/modules/custom_bam2fastq.html",
-    "href": "docs/modules/custom_bam2fastq.html",
-    "title": "custom_bam2fastq",
+    "objectID": "docs/modules/convert_sicer.html",
+    "href": "docs/modules/convert_sicer.html",
+    "title": "convert_sicer",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/bam2fastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/bam2fastq/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install convert/sicer\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/convertsicer/"
   },
   {
-    "objectID": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_bam2fastq",
+    "objectID": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "convert_sicer",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nBAI (bam index) file\n*.{bai}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nsicer_peaks\nfile\nSICER peak file"
   },
   {
-    "objectID": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_bam2fastq",
+    "objectID": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "convert_sicer",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nreads\nfile\n1 fastq file if single end, or 2 fastq files if paired-end.\n*.fastq.gz\n\n\nNA\nunpaired\nfile\nunpaired reads\n*.fastq.gz"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nbed\nfile\nBED file\n*.bed\n\n\nNA\npeak\nfile\nbroadPeak file\n*.broadPeak\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_bam2fastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_bam2fastq",
+    "objectID": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/convert_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "convert_sicer",
     "section": " Tools",
-    "text": "Tools\n\nsamtools\n   Docs     MIT\nTools for dealing with SAM, BAM and CRAM files\n\n\npicard\n Home    Docs    Code   MIT\nA set of command line tools (in Java) for manipulating high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."
+    "text": "Tools\n\nPython\n Home       Python License 2.0\nThe Python Programming Language"
   },
   {
-    "objectID": "docs/modules/custom_combinepeakcounts.html",
-    "href": "docs/modules/custom_combinepeakcounts.html",
-    "title": "custom_combinepeakcounts",
+    "objectID": "docs/modules/custom_bed2saf.html",
+    "href": "docs/modules/custom_bed2saf.html",
+    "title": "custom_bed2saf",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/combinepeakcounts\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/combinepeakcounts/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/bed2saf\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/bed2saf/"
   },
   {
-    "objectID": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_combinepeakcounts",
+    "objectID": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_bed2saf",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\ncounts\nfile\npeak file from bedops/bedmap\n*.bed"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nBED file\n*.bed"
   },
   {
-    "objectID": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_combinepeakcounts",
+    "objectID": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_bed2saf",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nconsensus peak file\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nsaf\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nsaf\n*.saf\nfile\nSAF file\n*.saf\n\n\nversions_python\n${task.process}\nstring\nThe name of the process\nNA\n\n\nversions_python\npython\nstring\nThe name of the tool\nNA\n\n\nversions_python\npython –version 2&gt;&1 | sed “s/^Python //”\neval\nThe expression to obtain the version of the tool\nNA"
   },
   {
-    "objectID": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_combinepeakcounts.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_combinepeakcounts",
+    "objectID": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_bed2saf.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_bed2saf",
+    "section": " Tools",
+    "text": "Tools\n\nPython\n Home       Python License 2.0\nThe Python Programming Language"
+  },
+  {
+    "objectID": "docs/modules/custom_consensuspeaks.html",
+    "href": "docs/modules/custom_consensuspeaks.html",
+    "title": "custom_consensuspeaks",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/consensuspeaks\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/consensuspeaks/"
+  },
+  {
+    "objectID": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_consensuspeaks",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nPeak files\n*.{broadPeak,narrowPeak,bed}"
+  },
+  {
+    "objectID": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_consensuspeaks",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nA single consensus peak file\n*.{broadPeak,narrowPeak,bed}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_consensuspeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_consensuspeaks",
+    "section": " Tools",
+    "text": "Tools\n\nPython\n Home       Python License 2.0\nThe Python Programming Language\n\n\nbedtools\n   Docs     MIT\nA set of tools for genomic analysis tasks, specifically enabling genome arithmetic (merge, count, complement) on various file types.\n\n\nbedops\n   Docs    Code   GPLv2\nfast, highly scalable and easily-parallelizable genome analysis toolkit\n\n\nbedSort\n   Docs    \nUCSC Genome Browser tool for sorting .bed files by chrom,chromStart."
+  },
+  {
+    "objectID": "docs/modules/custom_formatmergedbed.html",
+    "href": "docs/modules/custom_formatmergedbed.html",
+    "title": "custom_formatmergedbed",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/formatmergedbed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/formatmergedbed/"
+  },
+  {
+    "objectID": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "custom_formatmergedbed",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nmerged_bed\nfile\nMerged output file from calling\n\n\n\n\nbedtools merge -c 1,5,6,7,8,9 -o count,collapse,collapse,collapse,collapse,collapse on a concatenated & sorted peak file |*.bed |"
+  },
+  {
+    "objectID": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "custom_formatmergedbed",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nA narrow peak bed file with the best p-value for each consensus peak\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/custom_formatmergedbed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "custom_formatmergedbed",
     "section": " Tools",
     "text": "Tools\n\nR\n Home       GPL-3\nR is a free software environment for statistical computing and graphics"
   },
   {
-    "objectID": "docs/modules/custom_countfastq.html",
-    "href": "docs/modules/custom_countfastq.html",
-    "title": "custom_countfastq",
+    "objectID": "docs/modules/cutadapt.html",
+    "href": "docs/modules/cutadapt.html",
+    "title": "cutadapt",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/countfastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/countfastq/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install cutadapt\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/cutadapt/"
   },
   {
-    "objectID": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_countfastq",
+    "objectID": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "cutadapt",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nfastq\nfile\nfastq file\n*.{fastq.gz}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nreads\nfile\nList of input FastQ files of size 1 and 2 for single-end and paired-end data,\n\n\nrespectively."
   },
   {
-    "objectID": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_countfastq",
+    "objectID": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "cutadapt",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\ncount\nfile\nPlain text file containing the number of reads in the fastq files\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nreads\nfile\nThe trimmed/modified fastq reads\n*fastq.gz\n\n\nNA\nlog\nfile\ncuatadapt log file\n*cutadapt.log\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_countfastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_countfastq",
+    "objectID": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/cutadapt.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "cutadapt",
     "section": " Tools",
-    "text": "Tools\n\nBiopython\n Home      Code   BSD 3-Clause\nPython tools for computational molecular biology"
+    "text": "Tools\n\ncuatadapt\n   Docs     MIT\nCutadapt finds and removes adapter sequences, primers, poly-A tails and other types of unwanted sequence from your high-throughput sequencing reads."
   },
   {
-    "objectID": "docs/modules/custom_normalizepeaks.html",
-    "href": "docs/modules/custom_normalizepeaks.html",
-    "title": "custom_normalizepeaks",
+    "objectID": "docs/modules/khmer_uniquekmers.html",
+    "href": "docs/modules/khmer_uniquekmers.html",
+    "title": "khmer_uniquekmers",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install custom/normalizepeaks\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/custom/normalizepeaks/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install khmer/uniquekmers\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/khmer/uniquekmers/"
   },
   {
-    "objectID": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "custom_normalizepeaks",
+    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "khmer_uniquekmers",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\ncount\nfile\nconsensus peak file from custom/combinepeakcounts\n*.bed\n\n\nNA\npeaks\nfile\nmerged and sorted peak file\n*.bed"
+    "text": "Input\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfasta\nfile\nfasta file\n*.{fa,fasta}\n\n\nNA\nkmer_size\ninteger\nk-mer size to use\n[0-9]+"
   },
   {
-    "objectID": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "custom_normalizepeaks",
+    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "khmer_uniquekmers",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nconsensus peak file with normalized p-values and q-values\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nreport\nfile\nText file containing unique-kmers.py execution report\nreport.txt\n\n\nNA\nkmers\nfile\nText file containing number of kmers\nkmers.txt\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
   },
   {
-    "objectID": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/custom_normalizepeaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "custom_normalizepeaks",
+    "objectID": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/khmer_uniquekmers.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "khmer_uniquekmers",
     "section": " Tools",
-    "text": "Tools\n\nR\n Home       GPL-3\nR is a free software environment for statistical computing and graphics"
+    "text": "Tools\n\nkhmer\n Home    Docs    Code   BSD License\nkhmer k-mer counting library"
   },
   {
-    "objectID": "docs/modules/fusion_arriba.html",
-    "href": "docs/modules/fusion_arriba.html",
-    "title": "fusion_arriba",
+    "objectID": "docs/modules/recap_diffreps.html",
+    "href": "docs/modules/recap_diffreps.html",
+    "title": "recap_diffreps",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install fusion/arriba\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/fusion/arriba/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap/diffreps\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/recap/diffreps/"
   },
   {
-    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "fusion_arriba",
+    "objectID": "docs/modules/recap_diffreps.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/recap_diffreps.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap_diffreps",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\nontologies\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nNA\nreads\nfile\nList of input paired-end FastQ files (size 2).\n\n\n\n\nSingle-end data is not supported.\n*.{fastq,fastq.gz,fq,fq.gz}\nhttp://edamontology.org/format_1930\n\n\n\n\n\nNA\nmeta2\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\nfasta\nfile\nReference genome FASTA file\n*.{fa,fasta,fna}\nhttp://edamontology.org/format_1929\n\n\nNA\nmeta3\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\ngtf\nfile\nGenome annotation GTF file\n*.gtf\nhttp://edamontology.org/format_2306\n\n\nNA\nmeta4\nmap\nGroovy Map containing reference information\n\n\n\n\ne.g. [ id:‘genome’ ]\nNA\nNULL\n\n\n\n\n\nNA\nindex\ndirectory\nSTAR genome index directory\nstar\nNULL\n\n\nNA\nblacklist\nfile\nArriba blacklist file listing recurrent artifactual fusions to be\n\n\n\n\nfiltered out.\n*.tsv.gz\nNULL\n\n\n\n\n\nNA\nknown_fusions\nfile\nOptional Arriba known-fusions file passed with -k. Pass [] to omit.\n*.tsv.gz\nNULL"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nNA\nchip\nfile\nBED file of ChIP-seq treatment reads\n*.bed\n\n\nNA\ncontrol\nfile\nBED file of control reads\n*.bed\n\n\nNA\nchrom_sizes\nfile\nTab-delimited chromosome sizes file passed to diffReps --chrlen\n*.{sizes,txt,tsv}"
   },
   {
-    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "fusion_arriba",
+    "objectID": "docs/modules/recap_diffreps.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/recap_diffreps.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap_diffreps",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\nontologies\n\n\n\n\nfusions\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nfusions\n*.fusions.tsv\nfile\nTSV file containing detected gene fusions\n*.fusions.tsv\nhttp://edamontology.org/format_3475\n\n\nfusions_fail\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nfusions_fail\n*.fusions.discarded.tsv\nfile\nTSV file containing discarded/low-confidence fusion candidates\n*.fusions.discarded.tsv\nhttp://edamontology.org/format_3475\n\n\nbam\nmeta\nmap\nSample metadata\nNA\nNULL\n\n\nbam\n*.Aligned.out.bam\nfile\nUnsorted STAR BAM streamed to Arriba\n*.Aligned.out.bam\nhttp://edamontology.org/format_2572\n\n\nsorted_bam\nmeta\nmap\nSample metadata\nNA\nNULL\n\n\nsorted_bam\n*.sorted.bam\nfile\nCoordinate-sorted chimeric BAM\n*.sorted.bam\nNULL\n\n\nsorted_bam\n*.sorted.bam.bai\nfile\nIndex of the coordinate-sorted BAM\n*.sorted.bam.bai\nNULL\n\n\nlog_final\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_final\n*Log.final.out\nfile\nSTAR final summary log file\n*Log.final.out\nNULL\n\n\nlog_out\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_out\n*Log.out\nfile\nSTAR main log file\n*Log.out\nNULL\n\n\nlog_progress\nmeta\nmap\nGroovy Map containing sample information\n\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\nNULL\n\n\n\n\n\nlog_progress\n*Log.progress.out\nfile\nSTAR progress log file\n*Log.progress.out\nNULL\n\n\nversions_star\n\\({task.process}                                                    |string |The name of the process                                                      |NA                      |NULL                                |\n|versions_star   |star                                                               |string |The name of the tool                                                         |NA                      |NULL                                |\n|versions_star   |STAR --version &#124; sed \"s/STAR_//\"                              |eval   |The expression to obtain the version of STAR                                 |NA                      |NULL                                |\n|versions_arriba |\\){task.process}\nstring\nThe name of the process\nNA\nNULL\n\n\nversions_arriba\narriba\nstring\nThe name of the tool\nNA\nNULL\n\n\nversions_arriba\narriba -h | grep ‘Version:’ 2&gt;&1 | sed ‘s/Version://’\neval\nThe expression to obtain the version of Arriba\nNA\nNULL"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nrecap\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nrecap\n\\({task.ext.prefix ?: meta.id}/diffReps_RECAP/*.txt                      |file   |diffReps report of up-regulated sites with RECAP and BH(RECAP) columns appended |*.txt   |\n|versions_diffreps |\\){task.process}\nstring\nName of the process\nNA\n\n\nversions_diffreps\ndiffreps\nstring\nName of the tool\nNA\n\n\nversions_diffreps\ngrep -m1 “^our .VERSION” “\\((command -v diffReps.pl)\" &#124; tr -dc 0-9. |eval   |Expression that returns the diffReps version                                    |NA      |\n|versions_recap    |\\){task.process}\nstring\nName of the process\nNA\n\n\nversions_recap\nrecap\nstring\nName of the tool\nNA\n\n\nversions_recap\ngrep -m1 “^our .version” “$(command -v RECAP.pl)” | tr -dc 0-9.\neval\nExpression that returns the RECAP.pl version\nNA"
   },
   {
-    "objectID": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/fusion_arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "fusion_arriba",
+    "objectID": "docs/modules/recap_diffreps.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/recap_diffreps.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "recap_diffreps",
     "section": " Tools",
-    "text": "Tools\n\nstar\n Home    Docs     MIT\nSTAR is a software package for mapping RNA-seq reads against a large reference genome, such as the human genome.\n\n\narriba\n Home    Docs     MIT\nArriba is a command-line tool for the detection of gene fusions from RNA-seq data. It uses the chimeric alignments produced by STAR as input."
+    "text": "Tools\n\nRECAP\n Home    Docs    Code   MIT\nRE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks.\n\n\ndiffReps\n Home    Docs    Code   GPL-3.0-or-later\nDetect differential sites from ChIP-seq with biological replicates."
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html",
-    "href": "docs/modules/picard_samtofastq.html",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/recap_recalibrate.html",
+    "href": "docs/modules/recap_recalibrate.html",
+    "title": "recap_recalibrate",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install picard/samtofastq\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/picard/samtofastq/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap/recalibrate\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/recap/recalibrate/"
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/recap_recalibrate.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/recap_recalibrate.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap_recalibrate",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nSAM or BAM file"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nNA\noriginal\nfile\nPeak table called from the original treatment and control reads\n*\n\n\nNA\nremix\nfile\nPeak tables called from RECAP re-mixed reads, one per bootstrap.\n\n\n\nEach table must have the same number of header lines as the original table.\n*"
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/recap_recalibrate.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/recap_recalibrate.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap_recalibrate",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\nfastq\nfile\nfastq files\n*.{fastq}"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nrecap\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nrecap\n\\({task.ext.prefix ?: original.baseName + '.RECAP'}.\\){original.extension ?: ‘txt’}\nfile\nOriginal peak table with RECAP and BH(RECAP) columns appended\n*\n\n\nversions_recap\n\\({task.process}                                                                   |string |Name of the process                                           |NA      |\n|versions_recap |recap                                                                             |string |Name of the tool                                              |NA      |\n|versions_recap |grep -m1 \"^our .version\" \"\\)(command -v RECAP.pl)” | tr -dc 0-9.\neval\nExpression that returns the RECAP.pl version\nNA"
   },
   {
-    "objectID": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/picard_samtofastq.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "picard_samtofastq",
+    "objectID": "docs/modules/recap_recalibrate.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/recap_recalibrate.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "recap_recalibrate",
     "section": " Tools",
-    "text": "Tools\n\npicard\n Home    Docs    Code   MIT\nA set of command line tools (in Java) for manipulating high-throughput sequencing (HTS) data and formats such as SAM/BAM/CRAM and VCF."
+    "text": "Tools\n\nRECAP\n Home    Docs    Code   MIT\nRE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html",
-    "href": "docs/modules/samtools_flagstat.html",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/recap_sicer.html",
+    "href": "docs/modules/recap_sicer.html",
+    "title": "recap_sicer",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/flagstat\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/flagstat/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap/sicer\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/recap/sicer/"
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/recap_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/recap_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap_sicer",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nIndex for BAM/CRAM/SAM file\n*.{bai,crai,sai}"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nNA\nchip\nfile\nBED file of ChIP-seq treatment reads\n*.bed\n\n\nNA\ncontrol\nfile\nBED file of control reads\n*.bed\n\n\nNA\nspecies\nstring\nSICER2 built-in species/genome name, such as hg38 or mm10\nNA"
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/recap_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/recap_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap_sicer",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nflagstat\nfile\nFile containing samtools flagstat output\n*.{flagstat}\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nrecap\nmeta\nmap\nGroovy map containing sample information\nNA\n\n\nrecap\n\\({task.ext.prefix ?: meta.id}/SICER_RECAP/*-islands-summary                   |file   |Headerless SICER2 islands summary with RECAP and BH(RECAP) columns appended |*-islands-summary |\n|versions_sicer2 |\\){task.process}\nstring\nName of the process\nNA\n\n\nversions_sicer2\nsicer2\nstring\nName of the tool\nNA\n\n\nversions_sicer2\npython3 -c “from importlib.metadata import version; print(version(‘SICER2’))”\neval\nExpression that returns the SICER2 version\nNA\n\n\nversions_recap\n\\({task.process}                                                               |string |Name of the process                                                         |NA                |\n|versions_recap  |recap                                                                         |string |Name of the tool                                                            |NA                |\n|versions_recap  |grep -m1 \"^our .version\" \"\\)(command -v RECAP.pl)” | tr -dc 0-9.\neval\nExpression that returns the RECAP.pl version\nNA"
   },
   {
-    "objectID": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/samtools_flagstat.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "samtools_flagstat",
+    "objectID": "docs/modules/recap_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/recap_sicer.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "recap_sicer",
+    "section": " Tools",
+    "text": "Tools\n\nRECAP\n Home    Docs    Code   MIT\nRE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks.\n\n\nSICER2\n Home    Docs    Code   MIT\nSpatial clustering approach for the identification of ChIP-enriched regions."
+  },
+  {
+    "objectID": "docs/modules/samtools_filteraligned.html",
+    "href": "docs/modules/samtools_filteraligned.html",
+    "title": "samtools_filteraligned",
+    "section": "",
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/filteraligned\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/filteraligned/"
+  },
+  {
+    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "samtools_filteraligned",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\ne.g. [ id:‘test’, single_end:false ]\n\n\n\n\n\nNA\nbam\nfile\nInput BAM file"
+  },
+  {
+    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "samtools_filteraligned",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing reference information.\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nOutput BAM file with only reads that were not aligned\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+  },
+  {
+    "objectID": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/samtools_filteraligned.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "samtools_filteraligned",
     "section": " Tools",
     "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
   },
   {
-    "objectID": "docs/modules/sort_bed.html",
-    "href": "docs/modules/sort_bed.html",
-    "title": "sort_bed",
+    "objectID": "docs/modules/samtools_sort.html",
+    "href": "docs/modules/samtools_sort.html",
+    "title": "samtools_sort",
     "section": "",
-    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install sort/bed\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/sort/bed/"
+    "text": "nf-core modules \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install samtools/sort\nhttps://github.com/CCBR/nf-modules/…/modules/CCBR/samtools/sort/"
   },
   {
-    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "sort_bed",
+    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "samtools_sort",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\nBED file, or any tab-delimited text file with at least two columns\n*.bed"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nBAM/CRAM/SAM file\n*.{bam,cram,sam}"
   },
   {
-    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "sort_bed",
+    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "samtools_sort",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\nbed\nfile\ninput file sorted by first and second columns\n*.bed\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:‘test’, single_end:false ]\nNA\n\n\n\n\n\nNA\nbam\nfile\nSorted BAM/CRAM/SAM file\n*.{bam,cram,sam}\n\n\nNA\nbai\nfile\nSorted BAM Index file\n*.bai\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml\n\n\nNA\ncsi\nfile\nBAM index file (optional)\n*.csi"
   },
   {
-    "objectID": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "href": "docs/modules/sort_bed.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
-    "title": "sort_bed",
+    "objectID": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "href": "docs/modules/samtools_sort.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2066612073637265776472697665722d7772656e6368203e7d7d-tools",
+    "title": "samtools_sort",
     "section": " Tools",
-    "text": "Tools\n\nGNU_coreutils\n Home       GPL-3.0\nThe GNU Core Utilities are the basic file, shell and text manipulation utilities of the GNU operating system. These are the core utilities which are expected to exist on every operating system."
+    "text": "Tools\n\nsamtools\n Home    Docs     MIT\nSAMtools is a set of utilities for interacting with and post-processing short DNA sequence read alignments in the SAM, BAM and CRAM formats, written by Heng Li. These files are generated as output by short read aligners like BWA."
   },
   {
-    "objectID": "docs/subworkflows/arriba.html",
-    "href": "docs/subworkflows/arriba.html",
-    "title": "arriba",
+    "objectID": "docs/subworkflows.html",
+    "href": "docs/subworkflows.html",
+    "title": "subworkflows",
     "section": "",
-    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install arriba\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/arriba/"
+    "text": "arriba\n\n\nArriba gene-fusion calling subworkflow. Mirrors the paired-end arriba Snakemake rule from RENEE: (1) STAR alignment with chimeric-detection parameters and two-pass basic mode, (2) Arriba fusion calling on the unsorted BAM, (3) samtools sort + index of the chimeric BAM, and (4) draw_fusions.R visualisation. The subworkflow is gated on the blacklist channel — if no blacklist is supplied all steps are skipped. Single-end reads are excluded. Reference inputs supply one genome shared by all samples. Cytobands and protein domains are optional.\n\n\n\nfusion\n\ngene-fusion\n\narriba\n\nstar\n\nrna-seq\n\n\n\n\n\n\n\n\n\n\nconsensus_peaks\n\n\nFind consensus peaks from peak files, and optionally perform normalization. This is an alternative to the custom/consensuspeaks module.\n\n\n\npeaks\n\nchipseq\n\nnormalization\n\nconsensus\n\n\n\n\n\n\n\n\n\n\nfilter_blacklist\n\n\nFilter out reads that align to an index\n\n\n\nbwa\n\nsamtools\n\nfastq\n\nbam\n\nfilter\n\nblacklist\n\n\n\n\n\n\n\n\n\n\nrecap\n\n\nRecalibrate peak p-values from MACS2, SICER2, and/or diffReps with RECAP from treatment and control tagAlign reads, and emit BED5 peaks for benchmarking.\n\n\n\nRECAP\n\nChIP-seq\n\ntagAlign\n\nMACS2\n\nSICER2\n\ndiffReps\n\n\n\n\n\n\nNo matching items"
   },
   {
-    "objectID": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "arriba",
-    "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nch_reads\nfile\nTrimmed paired-end FASTQ reads (single-end samples are filtered out).\n\n\n\nStructure: [ val(meta), path(reads) ]\n*.fastq.gz\n\n\n\n\n\nNA\nch_star_index\ndirectory\nSTAR genome index directory.\n\n\n\nStructure: [ val(meta2), path(index) ]\nNA\n\n\n\n\n\nNA\nch_genes_gtf\nfile\nGenome annotation GTF file.\n\n\n\nStructure: [ val(meta3), path(gtf) ]\n*.gtf\n\n\n\n\n\nNA\nch_fasta\nfile\nGenome FASTA file.\n\n\n\nStructure: [ val(meta4), path(fasta) ]\n*.{fa,fasta,fa.gz,fasta.gz}\n\n\n\n\n\nNA\nch_blacklist\nfile\nArriba fusion blacklist. If empty the entire subworkflow is skipped.\n\n\n\nStructure: path(blacklist)\n*.tsv.gz\n\n\n\n\n\nNA\nch_known_fusions\nfile\nOptional Arriba known-fusions file. Pass an empty channel to omit.\n\n\n\nStructure: path(known_fusions)\n*.tsv.gz\n\n\n\n\n\nNA\nch_cytobands\nfile\nOptional cytobands file for draw_fusions.R. Pass an empty channel to omit.\n\n\n\nStructure: path(cytobands)\n*.tsv\n\n\n\n\n\nNA\nch_protein_domains\nfile\nOptional protein-domains file for draw_fusions.R. Pass an empty channel to omit.\n\n\n\nStructure: path(protein_domains)\n*.gff3"
-  },
-  {
-    "objectID": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/subworkflows/arriba.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "arriba",
-    "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nfusions\nfile\nArriba fusion calls that pass all filters (highest to lowest confidence).\n\n\n\nStructure: [ val(meta), path(*.fusions.tsv) ]\n*.fusions.tsv\n\n\n\n\n\nNA\nfusions_fail\nfile\nArriba fusion calls classified as artefacts or observed in healthy tissue.\n\n\n\nStructure: [ val(meta), path(*.fusions.discarded.tsv) ]\n*.fusions.discarded.tsv\n\n\n\n\n\nNA\nbam\nfile\nChimeric BAM sorted by coordinate (with BAI index) for Arriba visualisation.\n\n\n\nStructure: [ val(meta), path(sorted.bam), path(sorted.bam.bai) ]\n*.bam\n\n\n\n\n\nNA\npdf\nfile\nGene-fusion visualisation figure produced by draw_fusions.R.\n\n\n\nStructure: [ val(meta), path(*.pdf) ]\n*.pdf\n\n\n\n\n\nNA\nstar_log\nfile\nSTAR alignment summary log (Log.final.out).\n\n\n\nStructure: [ val(meta), path(*Log.final.out) ]\n*Log.final.out"
-  },
-  {
-    "objectID": "docs/subworkflows/filter_blacklist.html",
-    "href": "docs/subworkflows/filter_blacklist.html",
-    "title": "filter_blacklist",
+    "objectID": "docs/subworkflows/consensus_peaks.html",
+    "href": "docs/subworkflows/consensus_peaks.html",
+    "title": "consensus_peaks",
     "section": "",
-    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install filter/blacklist\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/filter_blacklist/"
+    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install consensus/peaks\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/consensus_peaks/"
   },
   {
-    "objectID": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "href": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
-    "title": "filter_blacklist",
+    "objectID": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "consensus_peaks",
     "section": " Input",
-    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\n\n\n\n\nNA\nch_fastq_input\nmap\nA channel containing fastq files\n\n\nNA\nch_blacklist_index\nfile\nA BWA index created by running BWA/INDEX on a fasta file of blacklisted regions/"
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nch_peaks\nfile\nThe input channel containing the peak files.\n\n\n\n\nStructure: [ val(meta), path(peak) ]. Meta must contain a group variable by which the peaks will be grouped for consensus calling. |*.{bed/narrowPeak/broadPeak} | |NA |normalize |boolean |Whether to normalize p-values and q-values for consensus peaks. |NA |"
   },
   {
-    "objectID": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "href": "docs/subworkflows/filter_blacklist.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
-    "title": "filter_blacklist",
+    "objectID": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/subworkflows/consensus_peaks.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "consensus_peaks",
     "section": " Output",
-    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nreads\nmap\nReads from the fastq files that do not align to the blacklist\nNA\n\n\nNA\nversions\nfile\nFile containing software versions\nversions.yml"
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nmeta\nmap\nGroovy Map containing sample information\n\n\n\ne.g. [ id:'test', single_end:false ]\nNA\n\n\n\n\n\nNA\npeaks\nfile\nA single consensus peak file for each meta.group\n*.{broadPeak,narrowPeak,bed}\n\n\nNA\nversions\nfile\nFile containing software versions\n\n\n\nStructure: [ path(versions.yml) ]\nversions.yml"
+  },
+  {
+    "objectID": "docs/subworkflows/recap.html",
+    "href": "docs/subworkflows/recap.html",
+    "title": "recap",
+    "section": "",
+    "text": "nf-core subworkflows \\\n  --git-remote https://github.com/CCBR/nf-modules \\\n  install recap\nhttps://github.com/CCBR/nf-modules/…/subworkflows/CCBR/recap/"
+  },
+  {
+    "objectID": "docs/subworkflows/recap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "href": "docs/subworkflows/recap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d746f2d627261636b6574203e7d7d-input",
+    "title": "recap",
+    "section": " Input",
+    "text": "Input\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nch_tagalign\nfile\nChannel containing paired treatment and control reads in stranded BED (tagAlign) format.\n\n\n\nStructure: [ val(meta), path(treatment), path(control) ]\n*.bed\n\n\n\n\n\nNA\npeak_callers\nlist\nPeak callers to run with RECAP, as a list or comma-separated string.\n\n\n\nChoose one or more of: macs, sicer, diffreps.\nNA\n\n\n\n\n\nNA\nsicer_species\nstring\nSICER2 built-in species/genome name, such as hg38 or mm10. Required when running sicer.\nNA\n\n\nNA\nchrom_sizes\nfile\nTab-delimited chromosome sizes file for diffReps. Required when running diffreps.\n*.{sizes,txt,tsv}"
+  },
+  {
+    "objectID": "docs/subworkflows/recap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "href": "docs/subworkflows/recap.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206172726f772d72696768742d66726f6d2d627261636b6574203e7d7d-output",
+    "title": "recap",
+    "section": " Output",
+    "text": "Output\n\n\n\n\n\n\n\n\n\n\n\n\ngroup\nname\ntype\ndescription\npattern\n\n\n\n\nNA\nrecap\nfile\nPeak tables from each selected peak caller with raw and adjusted RECAP p-values.\n\n\n\n\nmeta.peak_caller records the peak caller (macs, sicer, or diffreps). Structure: [ val(meta), path(report) ] |* | |NA |peaks |file |BED5 peaks with zero-based coordinates and a -log10(RECAP p-value) score for MSPC. Zero p-values are floored to the smallest positive normal float before conversion. meta.peak_caller records the peak caller (macs, sicer, or diffreps). Structure: [ val(meta), path(peaks) ] |*.bed | |NA |versions |tuple |Versions of the selected peak callers, RECAP, and the BED converter, also available on the versions topic. Structure: [ val(process), val(tool), val(version) ] |NA |"
   },
   {
     "objectID": "LICENSE.html",
