@@ -2,150 +2,150 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ccbr.github.io/nf-modules/SECURITY.html</loc>
-    <lastmod>2026-12-23T18:16:56.778Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.326Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/CHANGELOG.html</loc>
-    <lastmod>2026-12-23T18:16:56.778Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.326Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/subworkflows/consensus_peaks.html</loc>
-    <lastmod>2026-12-23T18:19:14.073Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.082Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/subworkflows.html</loc>
-    <lastmod>2026-12-23T18:16:56.810Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.364Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/samtools_sort.html</loc>
-    <lastmod>2026-12-23T18:19:14.041Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.041Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/samtools_filteraligned.html</loc>
-    <lastmod>2026-12-23T18:19:14.028Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.023Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/khmer_uniquekmers.html</loc>
-    <lastmod>2026-12-23T18:19:13.886Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.829Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/cutadapt.html</loc>
-    <lastmod>2026-12-23T18:19:13.978Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.951Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_formatmergedbed.html</loc>
-    <lastmod>2026-12-23T18:19:13.931Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.892Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_consensuspeaks.html</loc>
-    <lastmod>2026-12-23T18:19:13.917Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.872Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_bed2saf.html</loc>
-    <lastmod>2026-12-23T18:19:13.926Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.883Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/convert_sicer.html</loc>
-    <lastmod>2026-12-23T18:19:13.942Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.908Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/cat_cat.html</loc>
-    <lastmod>2026-12-23T18:19:13.903Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.854Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/bwa_index.html</loc>
-    <lastmod>2026-12-23T18:19:13.898Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.847Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/bedtools_merge.html</loc>
-    <lastmod>2026-12-23T18:19:14.060Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.063Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/bedops_bedmap.html</loc>
-    <lastmod>2026-12-23T18:19:14.023Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.015Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules.html</loc>
-    <lastmod>2026-12-23T18:16:56.810Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.364Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/contributors.html</loc>
-    <lastmod>2026-12-23T18:16:56.810Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.364Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/cite.html</loc>
-    <lastmod>2026-12-23T18:16:56.810Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.364Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/index.html</loc>
-    <lastmod>2026-12-23T18:16:56.810Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.364Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/arriba_visualisation.html</loc>
-    <lastmod>2026-12-23T18:19:14.016Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.006Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/bedtools_map.html</loc>
-    <lastmod>2026-12-23T18:19:14.067Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.074Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/bedtools_sort.html</loc>
-    <lastmod>2026-12-23T18:19:14.047Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.050Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/bwa_mem.html</loc>
-    <lastmod>2026-12-23T18:19:13.893Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.839Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/cat_fastq.html</loc>
-    <lastmod>2026-12-23T18:19:13.909Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.861Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_bam2fastq.html</loc>
-    <lastmod>2026-12-23T18:19:13.953Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.918Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_combinepeakcounts.html</loc>
-    <lastmod>2026-12-23T18:19:13.966Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.934Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_countfastq.html</loc>
-    <lastmod>2026-12-23T18:19:13.937Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.900Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/custom_normalizepeaks.html</loc>
-    <lastmod>2026-12-23T18:19:13.961Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.927Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/fusion_arriba.html</loc>
-    <lastmod>2026-12-23T18:19:14.004Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.988Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/picard_samtofastq.html</loc>
-    <lastmod>2026-12-23T18:19:13.972Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.942Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/samtools_flagstat.html</loc>
-    <lastmod>2026-12-23T18:19:14.035Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.032Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/modules/sort_bed.html</loc>
-    <lastmod>2026-12-23T18:19:13.879Z</lastmod>
+    <lastmod>2026-12-23T18:45:53.819Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/subworkflows/arriba.html</loc>
-    <lastmod>2026-12-23T18:19:14.082Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.096Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/docs/subworkflows/filter_blacklist.html</loc>
-    <lastmod>2026-12-23T18:19:14.088Z</lastmod>
+    <lastmod>2026-12-23T18:45:54.102Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/LICENSE.html</loc>
-    <lastmod>2026-12-23T18:16:56.778Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.326Z</lastmod>
   </url>
   <url>
     <loc>https://ccbr.github.io/nf-modules/.github/CONTRIBUTING.html</loc>
-    <lastmod>2026-12-23T18:16:56.776Z</lastmod>
+    <lastmod>2026-12-23T18:44:09.324Z</lastmod>
   </url>
 </urlset>
