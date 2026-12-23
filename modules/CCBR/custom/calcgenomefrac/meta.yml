@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "custom_calcgenomefrac"
+description: |
+  Calculate the effective genome fraction (effective genome size divided by the total length of primary chromosomes) for SICER2's `-egf` option.
+  Contigs with an underscore in their name are excluded from the total. Adapted from CCBR/CHAMPAGNE.
+keywords:
+  - genome
+  - effective genome size
+  - chromosome sizes
+  - peaks
+tools:
+  - Python:
+      description: |
+        The Python Programming Language
+      homepage: https://www.python.org/
+      documentation: https://docs.python.org/3/
+      licence: ["Python License 2.0"]
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing genome information
+          e.g. [ id:'hg38' ]
+    - chrom_sizes:
+        type: file
+        description: Tab-delimited file of chromosome names and lengths
+        pattern: "*.{sizes,txt,tsv}"
+        ontologies: []
+  - effective_genome_size:
+      type: integer
+      description: Effective (mappable) genome size in base pairs
+output:
+  genome_frac:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing genome information
+            e.g. [ id:'hg38' ]
+      - cat genome_frac.txt:
+          type: eval
+          description: Effective genome fraction, a number greater than 0 and at most 1
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python --version 2>&1 | sed "s/^Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - python:
+          type: string
+          description: The name of the tool
+      - 'python --version 2>&1 | sed "s/^Python //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

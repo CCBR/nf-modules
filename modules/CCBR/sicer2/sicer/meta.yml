@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "sicer2_sicer"
+description: |
+  Call broad ChIP-seq islands with SICER2 against a control, using a per-sample fragment length and the effective genome fraction.
+  Set other options with `ext.args` (default `-rt 100 -w 300 -g 600 -fdr 1E-2`).
+  Adapted from the CCBR/CHAMPAGNE SICER process.
+keywords:
+  - SICER2
+  - peak calling
+  - ChIP-seq
+  - broad peaks
+  - islands
+tools:
+  - "SICER2":
+      description: "Spatial clustering approach for the identification of ChIP-enriched regions."
+      homepage: "https://zanglab.github.io/SICER2/"
+      documentation: "https://zanglab.github.io/SICER2/"
+      tool_dev_url: "https://github.com/zanglab/SICER2"
+      doi: "10.1093/bioinformatics/btp340"
+      licence: ["MIT"]
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test' ]
+    - chip:
+        type: file
+        description: ChIP (treatment) reads in BED format
+        pattern: "*.bed"
+        ontologies: []
+    - control:
+        type: file
+        description: Control (input) reads in BED format
+        pattern: "*.bed"
+        ontologies: []
+    - fraglen:
+        type: integer
+        description: Fragment length passed to `-f`
+  - genome_frac:
+      type: float
+      description: Effective genome fraction passed to `-egf`, such as the output of custom/calcgenomefrac
+  - species:
+      type: string
+      description: SICER2 built-in species/genome name, such as hg38 or mm10
+output:
+  peak:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*-islands-summary":
+          type: file
+          description: |
+            Headerless islands summary with columns chrom, start, end, ChIP count, control count, p-value, fold change, and FDR
+          pattern: "*-islands-summary"
+          ontologies: []
+  island_bed:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*-island.bed":
+          type: file
+          description: Islands that pass the FDR cutoff, in BED format
+          pattern: "*-island.bed"
+          ontologies: []
+  scoreisland:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*.scoreisland":
+          type: file
+          description: Candidate islands with scores
+          pattern: "*.scoreisland"
+          ontologies: []
+  wig:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*-normalized.wig":
+          type: file
+          description: Normalized ChIP read density in WIG format
+          pattern: "*-normalized.wig"
+          ontologies: []
+  versions_sicer2:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - sicer2:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "from importlib.metadata import version; print(version(''SICER2''))"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - sicer2:
+          type: string
+          description: The name of the tool
+      - 'python3 -c "from importlib.metadata import version; print(version(''SICER2''))"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

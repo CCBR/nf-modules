@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "custom_plotfrip"
+description: |
+  Combine per-sample FRiP tables from custom/frip and plot FRiP scores by sample and peak caller.
+  Adapted from CCBR/CHAMPAGNE.
+keywords:
+  - frip
+  - peaks
+  - plot
+  - quality control
+tools:
+  - R:
+      description: |
+        R is a free software environment for statistical computing and graphics.
+      homepage: https://www.r-project.org/
+      documentation: https://cran.r-project.org/manuals.html
+      licence: ["GPL-2.0-or-later"]
+      identifier: ""
+input:
+  - frips:
+      type: file
+      description: FRiP tables from custom/frip, each with a header
+      pattern: "*.FRiP.txt"
+      ontologies: []
+output:
+  frip:
+    - FRiP.txt:
+        type: file
+        description: Combined FRiP table
+        pattern: "FRiP.txt"
+        ontologies: []
+  plots:
+    - "*.png":
+        type: file
+        description: FRiP plots by sample and by number of bases in peaks
+        pattern: "*.png"
+        ontologies: []
+  versions_r:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - r-base:
+          type: string
+          description: The name of the tool
+      - 'R --version 2>&1 | head -n 1 | sed "s/^R version //; s/ .*//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - r-base:
+          type: string
+          description: The name of the tool
+      - 'R --version 2>&1 | head -n 1 | sed "s/^R version //; s/ .*//"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

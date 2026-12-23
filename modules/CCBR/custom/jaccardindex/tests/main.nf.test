@@ -1,0 +1,63 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_JACCARDINDEX"
+    script "../main.nf"
+    process "CUSTOM_JACCARDINDEX"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "custom"
+    tag "custom/jaccardindex"
+
+    // Both peak files share a base name, as narrow and broad MACS2 peaks for one sample do.
+    def peakInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'jaccard-inputs-')
+        def narrow = fixture.resolve('test_peaks.narrowPeak').toFile()
+        def broad = fixture.resolve('test_peaks.broadPeak').toFile()
+        narrow.text = 'MT192765.1\\t2000\\t3000\\nMT192765.1\\t100\\t200\\n'
+        broad.text = 'MT192765.1\\t2500\\t4000\\n'
+        input[0] = [
+            [ id:'test', group:'groupA' ], file(narrow, checkIfExists: true), 'macs_narrow',
+            [ id:'test' ], file(broad, checkIfExists: true), 'macs_broad'
+        ]
+        input[1] = file(params.test_data['sarscov2']['genome']['genome_sizes'], checkIfExists: true)
+    '''
+
+    test("narrow vs broad peaks with the same base name") {
+
+        when {
+            process { peakInputs }
+        }
+
+        then {
+            def (metaA, metaB, jaccard) = process.out.jaccard[0]
+            def row = path(jaccard).readLines()
+            assertAll(
+                { assert process.success },
+                { assert path(jaccard).fileName.toString() == 'jaccard_macs_narrow_test_vs_macs_broad_test.txt' },
+                // intersection 500, union 2100, jaccard 500/2100, 1 intersection
+                { assert row == ['test_peaks.narrowPeak\tgroupA\tmacs_narrow\ttest_peaks.broadPeak\ttest\tmacs_broad\t500\t2100\t0.238095\t1'] },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+    test("narrow vs broad peaks - stub") {
+
+        options "-stub-run"
+
+        when {
+            process { peakInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

@@ -1,0 +1,112 @@
+{
+    "sarscov2 bam and bed": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_macs_narrow.FRiP.txt:md5,437eb531b619a82fd259bc95f2205856"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CUSTOM_FRIP",
+                        "python",
+                        "3.8.10"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CUSTOM_FRIP",
+                        "pybedtools",
+                        "0.9.1"
+                    ]
+                ],
+                "frip": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_macs_narrow.FRiP.txt:md5,437eb531b619a82fd259bc95f2205856"
+                    ]
+                ],
+                "versions_pybedtools": [
+                    [
+                        "CUSTOM_FRIP",
+                        "pybedtools",
+                        "0.9.1"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CUSTOM_FRIP",
+                        "python",
+                        "3.8.10"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:15:53.051721",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "sarscov2 bam and bed - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_macs_narrow.FRiP.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "CUSTOM_FRIP",
+                        "python",
+                        "3.8.10"
+                    ]
+                ],
+                "2": [
+                    [
+                        "CUSTOM_FRIP",
+                        "pybedtools",
+                        "0.9.1"
+                    ]
+                ],
+                "frip": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_macs_narrow.FRiP.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_pybedtools": [
+                    [
+                        "CUSTOM_FRIP",
+                        "pybedtools",
+                        "0.9.1"
+                    ]
+                ],
+                "versions_python": [
+                    [
+                        "CUSTOM_FRIP",
+                        "python",
+                        "3.8.10"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:13:51.70897",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

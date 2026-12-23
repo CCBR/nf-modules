@@ -1,0 +1,69 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_PLOTPEAKWIDTHS"
+    script "../main.nf"
+    process "CUSTOM_PLOTPEAKWIDTHS"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "custom"
+    tag "custom/plotpeakwidths"
+
+    // peak files for two samples share base names, as they do across peak callers
+    def peakInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'peak-inputs-')
+        def peakSets = [
+            ['sample1', 'macs_narrow', 'MT192765.1\\t100\\t400\\nMT192765.1\\t1000\\t1600\\n'],
+            ['sample1', 'macs_broad', 'MT192765.1\\t100\\t2000\\n'],
+            ['sample2', 'macs_narrow', 'MT192765.1\\t5000\\t5250\\n'],
+            ['sample2', 'gem', 'MT192765.1\\t5000\\t5200\\n'],
+        ]
+        def peaks = peakSets.withIndex().collect { peakSet, i ->
+            def dir = fixture.resolve("set${i}")
+            java.nio.file.Files.createDirectories(dir)
+            def f = dir.resolve('peaks.bed').toFile()
+            f.text = peakSet[2]
+            file(f, checkIfExists: true)
+        }
+        input[0] = [ peakSets*.getAt(0), peakSets*.getAt(1), peaks ]
+    '''
+
+    test("peaks from two samples and three callers") {
+
+        when {
+            process { peakInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.plots[0].toString().endsWith('peak_widths_histogram.png') },
+                { assert snapshot(
+                    [
+                        peak_meta: process.out.peak_meta,
+                        versions_r: process.out.versions_r
+                    ]
+                ).match() }
+            )
+        }
+
+    }
+
+    test("peaks from two samples and three callers - stub") {
+
+        options "-stub-run"
+
+        when {
+            process { peakInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

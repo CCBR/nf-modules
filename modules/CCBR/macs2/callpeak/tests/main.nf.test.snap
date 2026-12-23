@@ -1,0 +1,147 @@
+{
+    "sarscov2 tagAlign - narrow - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.narrowPeak:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [],
+                "3": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_summits.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "4": [
+                    [
+                        "MACS2_CALLPEAK",
+                        "macs2",
+                        "2.2.9.1"
+                    ]
+                ],
+                "gapped": [],
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.narrowPeak:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "summits": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_summits.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_macs2": [
+                    [
+                        "MACS2_CALLPEAK",
+                        "macs2",
+                        "2.2.9.1"
+                    ]
+                ],
+                "xls": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.xls:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:10:01.24281",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "sarscov2 tagAlign - narrow": {
+        "content": [
+            {
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.narrowPeak:md5,e95fe0aa5c38a266b311bc150a46148f"
+                    ]
+                ],
+                "summits": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_summits.bed:md5,996c346dccdab3dc5c00e2d3503b5d19"
+                    ]
+                ],
+                "gapped": [],
+                "versions_macs2": [
+                    [
+                        "MACS2_CALLPEAK",
+                        "macs2",
+                        "2.2.9.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:09:41.338936",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "sarscov2 tagAlign - broad": {
+        "content": [
+            {
+                "peak": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.broadPeak:md5,bd535d4489bb55235f866bb59ea39d3b"
+                    ]
+                ],
+                "summits": [],
+                "gapped": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_peaks.gappedPeak:md5,60e54ecced592a0214bda180c54d5857"
+                    ]
+                ],
+                "versions_macs2": [
+                    [
+                        "MACS2_CALLPEAK",
+                        "macs2",
+                        "2.2.9.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:09:52.985218",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,90 @@
+nextflow_process {
+
+    name "Test Process MACS2_CALLPEAK"
+    script "../main.nf"
+    process "MACS2_CALLPEAK"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "macs2"
+    tag "macs2/callpeak"
+
+    def bedInputs = '''
+        input[0] = [
+            [ id:'test' ],
+            file("${baseDir}/data/genomics/sarscov2/chipseq/chip.tagAlign.bed", checkIfExists: true),
+            file("${baseDir}/data/genomics/sarscov2/chipseq/control.tagAlign.bed", checkIfExists: true),
+            'BED',
+            200
+        ]
+        input[1] = 25000
+    '''
+
+    test("sarscov2 tagAlign - narrow") {
+
+        when {
+            process {
+                bedInputs + "input[2] = 'narrow'"
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.xls[0][1]).fileName.toString() == 'test_peaks.xls' },
+                { assert path(process.out.peak[0][1]).readLines().size() == 3 },
+                { assert snapshot([
+                    peak: process.out.peak,
+                    summits: process.out.summits,
+                    gapped: process.out.gapped,
+                    versions_macs2: process.out.versions_macs2
+                ]).match() }
+            )
+        }
+
+    }
+
+    test("sarscov2 tagAlign - broad") {
+
+        when {
+            process {
+                bedInputs + "input[2] = 'broad'"
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.xls[0][1]).fileName.toString() == 'test_peaks.xls' },
+                { assert path(process.out.peak[0][1]).fileName.toString() == 'test_peaks.broadPeak' },
+                { assert snapshot([
+                    peak: process.out.peak,
+                    summits: process.out.summits,
+                    gapped: process.out.gapped,
+                    versions_macs2: process.out.versions_macs2
+                ]).match() }
+            )
+        }
+
+    }
+
+    test("sarscov2 tagAlign - narrow - stub") {
+
+        options "-stub-run"
+
+        when {
+            process {
+                bedInputs + "input[2] = 'narrow'"
+            }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

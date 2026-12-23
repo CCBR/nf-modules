@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "macs2_callpeak"
+description: |
+  Call narrow or broad ChIP-seq peaks with MACS2 using a per-sample read format and fragment length (`--nomodel --extsize`).
+  Set `peak_type` to `narrow` or `broad`; `broad` adds `--broad`. Other options come from `ext.args`
+  (default `-q 0.01 --keep-dup all`, plus `--broad-cutoff 0.01` for broad peaks).
+  Adapted from the nf-core macs2/callpeak module and the CCBR/CHAMPAGNE MACS_NARROW and MACS_BROAD processes.
+keywords:
+  - MACS2
+  - peak calling
+  - ChIP-seq
+  - narrowPeak
+  - broadPeak
+tools:
+  - "macs2":
+      description: "Model-based Analysis of ChIP-Seq"
+      homepage: "https://github.com/macs3-project/MACS"
+      documentation: "https://github.com/macs3-project/MACS/tree/macs_v2"
+      tool_dev_url: "https://github.com/macs3-project/MACS"
+      doi: "10.1186/gb-2008-9-9-r137"
+      licence: ["BSD"]
+      identifier: biotools:macs
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. [ id:'test' ]
+    - chip:
+        type: file
+        description: ChIP (treatment) reads as BAM or tagAlign BED
+        pattern: "*.{bam,bed,bed.gz,tagAlign,tagAlign.gz}"
+        ontologies: []
+    - control:
+        type: file
+        description: Optional control (input) reads in the same format as `chip`
+        pattern: "*.{bam,bed,bed.gz,tagAlign,tagAlign.gz}"
+        ontologies: []
+    - format:
+        type: string
+        description: MACS2 `--format` value for the reads, such as BED, BAM, or BAMPE
+    - fraglen:
+        type: integer
+        description: Fragment length passed to `--extsize`
+  - gsize:
+      type: string
+      description: Effective genome size passed to `--gsize`, as a number or a MACS2 shortcut (hs, mm, ce, dm)
+  - peak_type:
+      type: string
+      description: Either `narrow` or `broad`
+output:
+  peak:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*_peaks.{narrowPeak,broadPeak}":
+          type: file
+          description: narrowPeak or broadPeak file
+          pattern: "*_peaks.{narrowPeak,broadPeak}"
+          ontologies: []
+  xls:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*_peaks.xls":
+          type: file
+          description: Tab-delimited peak table with run information in the header
+          pattern: "*_peaks.xls"
+          ontologies: []
+  gapped:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*_peaks.gappedPeak":
+          type: file
+          description: gappedPeak file (broad peaks only)
+          pattern: "*_peaks.gappedPeak"
+          ontologies: []
+  summits:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. [ id:'test' ]
+      - "*_summits.bed":
+          type: file
+          description: Peak summits in BED format (narrow peaks only)
+          pattern: "*_summits.bed"
+          ontologies: []
+  versions_macs2:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - macs2:
+          type: string
+          description: The name of the tool
+      - 'macs2 --version | sed "s/^macs2 //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - macs2:
+          type: string
+          description: The name of the tool
+      - 'macs2 --version | sed "s/^macs2 //"':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

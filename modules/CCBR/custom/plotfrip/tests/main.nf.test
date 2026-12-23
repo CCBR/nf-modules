@@ -1,0 +1,66 @@
+nextflow_process {
+
+    name "Test Process CUSTOM_PLOTFRIP"
+    script "../main.nf"
+    process "CUSTOM_PLOTFRIP"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "custom"
+    tag "custom/plotfrip"
+
+    def fripInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'frip-inputs-')
+        def header = 'bedtool\\tbedsample\\tbamsample\\tbamcondition\\tn_reads\\tn_overlap_reads\\tFRiP\\tn_basesM\\n'
+        def rows = [
+            ['macs_narrow', 'sample1', 2000000, 400000, 0.2, 1.5],
+            ['macs_broad', 'sample1', 2000000, 600000, 0.3, 4.2],
+            ['macs_narrow', 'sample2', 3000000, 300000, 0.1, 1.1],
+            ['macs_broad', 'sample2', 3000000, 450000, 0.15, 3.8],
+        ]
+        input[0] = rows.collect { tool, sample, nreads, noverlap, frip, nbases ->
+            def f = fixture.resolve("${sample}_${tool}.FRiP.txt").toFile()
+            f.text = header + [tool, sample, sample, sample, nreads, noverlap, frip, nbases].join('\\t') + '\\n'
+            file(f, checkIfExists: true)
+        }
+    '''
+
+    test("frip tables") {
+
+        when {
+            process { fripInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert process.out.plots[0]*.fileName*.toString().sort() == ['FRiP_nbasesM.png', 'FRiP_samples.png'] },
+                { assert snapshot(
+                    [
+                        frip: process.out.frip,
+                        versions_r: process.out.versions_r
+                    ]
+                ).match() }
+            )
+        }
+
+    }
+
+    test("frip tables - stub") {
+
+        options "-stub-run"
+
+        when {
+            process { fripInputs }
+        }
+
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+
+    }
+
+}

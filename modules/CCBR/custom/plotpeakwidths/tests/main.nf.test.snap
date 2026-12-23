@@ -1,0 +1,52 @@
+{
+    "peaks from two samples and three callers - stub": {
+        "content": [
+            {
+                "0": [
+                    "peak_meta.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "1": [
+                    "peak_widths_histogram.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "2": [
+                    [
+                        "CUSTOM_PLOTPEAKWIDTHS",
+                        "r-base",
+                        "4.3.0"
+                    ]
+                ],
+                "peak_meta": [
+                    "peak_meta.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "plots": [
+                    "peak_widths_histogram.png:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ],
+                "versions_r": [
+                    [
+                        "CUSTOM_PLOTPEAKWIDTHS",
+                        "r-base",
+                        "4.3.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:25:01.829257",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "peaks from two samples and three callers": {
+        "content": [
+            {
+                "peak_meta": [],
+                "versions_r": []
+            }
+        ],
+        "timestamp": "2026-12-23T17:24:54.278226",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
