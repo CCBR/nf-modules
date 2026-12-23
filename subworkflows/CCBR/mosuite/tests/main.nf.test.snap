@@ -1,0 +1,700 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "create_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo.rds"
+                        ]
+                    ]
+                ],
+                "clean_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_clean.rds"
+                        ]
+                    ]
+                ],
+                "clean_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "histogram.png"
+                        ]
+                    ]
+                ],
+                "filter_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_filter.rds"
+                        ]
+                    ]
+                ],
+                "filter_figures": [
+
+                ],
+                "filter_tables": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "Filtered_Counts.csv",
+                            "Sample_Metadata.csv"
+                        ]
+                    ]
+                ],
+                "normalize_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_norm.rds"
+                        ]
+                    ]
+                ],
+                "normalize_figures": [
+
+                ],
+                "batch_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_batch.rds"
+                        ]
+                    ]
+                ],
+                "batch_figures": [
+
+                ],
+                "diff_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_diff.rds"
+                        ]
+                    ]
+                ],
+                "diff_figures": [
+
+                ],
+                "diff_table": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "DEG_Analysis.csv"
+                        ]
+                    ]
+                ],
+                "filter_diff_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_filter_diff.rds"
+                        ]
+                    ]
+                ],
+                "filter_diff_figures": [
+
+                ],
+                "heatmap_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_plot_expr_heatmap.rds"
+                        ]
+                    ]
+                ],
+                "heatmap_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "expr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "corr_heatmap_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "corr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "pca_2D.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_html": [
+
+                ],
+                "pca_3d_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "pca_3D.html"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_data": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_enhanced_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_enhanced.png"
+                        ]
+                    ]
+                ],
+                "volcano_summary_data": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_summary_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_summary_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_summary.png"
+                        ]
+                    ]
+                ],
+                "venn_data": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "venn_diagram_data.csv"
+                        ]
+                    ]
+                ],
+                "venn_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "venn_diagram.png"
+                        ]
+                    ]
+                ],
+                "moo_properties": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo-properties"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE:MOSUITE_BATCHCORRECTCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CLEANRAWCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CREATEDATASET",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_DIFFCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_EXPORTPROPERTIES",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERDIFF",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_NORMALIZECOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTCORRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTEXPRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA2D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA3D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVENNDIAGRAM",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOENHANCED",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOSUMMARY",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:21:05.061683",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "create_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo.rds"
+                        ]
+                    ]
+                ],
+                "clean_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_clean.rds"
+                        ]
+                    ]
+                ],
+                "clean_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "cpm_histogram.png",
+                            "read_depth.png"
+                        ]
+                    ]
+                ],
+                "filter_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_filter.rds"
+                        ]
+                    ]
+                ],
+                "filter_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "filter_tables": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "Filtered_Counts.csv",
+                            "Sample_Metadata.csv"
+                        ]
+                    ]
+                ],
+                "normalize_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_norm.rds"
+                        ]
+                    ]
+                ],
+                "normalize_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "batch_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_batch.rds"
+                        ]
+                    ]
+                ],
+                "batch_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "diff_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_diff.rds"
+                        ]
+                    ]
+                ],
+                "diff_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "mean-variance.png"
+                        ]
+                    ]
+                ],
+                "diff_table": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "DEG_Analysis.csv"
+                        ]
+                    ]
+                ],
+                "filter_diff_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_filter_diff.rds"
+                        ]
+                    ]
+                ],
+                "filter_diff_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "barchart.png"
+                        ]
+                    ]
+                ],
+                "heatmap_moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_plot_expr_heatmap.rds"
+                        ]
+                    ]
+                ],
+                "heatmap_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "expr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "corr_heatmap_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "corr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "pca_2D.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_html": [
+
+                ],
+                "pca_3d_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "pca_3D.html"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_data": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_enhanced_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_enhanced_B-A.png",
+                            "volcano_enhanced_B-C.png",
+                            "volcano_enhanced_C-A.png"
+                        ]
+                    ]
+                ],
+                "volcano_summary_data": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_summary_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_summary_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "volcano_summary.png"
+                        ]
+                    ]
+                ],
+                "venn_data": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "venn_diagram_data.csv"
+                        ]
+                    ]
+                ],
+                "venn_figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "venn_diagram.png"
+                        ]
+                    ]
+                ],
+                "moo_properties": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo-properties"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE:MOSUITE_BATCHCORRECTCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CLEANRAWCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CREATEDATASET",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_DIFFCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_EXPORTPROPERTIES",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERDIFF",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_NORMALIZECOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTCORRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTEXPRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA2D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA3D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVENNDIAGRAM",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOENHANCED",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOSUMMARY",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:20:54.114802",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

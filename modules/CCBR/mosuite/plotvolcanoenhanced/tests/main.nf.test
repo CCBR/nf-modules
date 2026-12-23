@@ -1,0 +1,95 @@
+nextflow_process {
+    name "Test Process MOSUITE_PLOTVOLCANOENHANCED"
+    script "../main.nf"
+    process "MOSUITE_PLOTVOLCANOENHANCED"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "mosuite"
+    tag "mosuite/plotvolcanoenhanced"
+    tag "mosuite/createdataset"
+    tag "mosuite/cleanrawcounts"
+    tag "mosuite/filtercounts"
+    tag "mosuite/diffcounts"
+    tag "mosuite/filterdiff"
+
+    setup {
+        run("MOSUITE_CREATEDATASET") {
+            script "../../createdataset/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                                    [id: 'training'],
+                                    file(params.test_data['mosuite']['samplesheet'], checkIfExists: true),
+                                    file(params.test_data['mosuite']['counts'], checkIfExists: true)
+                                ])
+                input[1] = [:]
+                """
+            }
+        }
+        run("MOSUITE_CLEANRAWCOUNTS") {
+            script "../../cleanrawcounts/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_CREATEDATASET.out.moo
+                input[1] = [:]
+                """
+            }
+        }
+        run("MOSUITE_FILTERCOUNTS") {
+            script "../../filtercounts/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_CLEANRAWCOUNTS.out.moo
+                input[1] = [group_colname: 'Group', label_colname: null]
+                """
+            }
+        }
+        run("MOSUITE_DIFFCOUNTS") {
+            script "../../diffcounts/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_FILTERCOUNTS.out.moo
+                input[1] = [covariates_colnames: 'Group,Batch', contrast_colname: 'Group', contrasts: 'B-A,C-A,B-C']
+                """
+            }
+        }
+        run("MOSUITE_FILTERDIFF") {
+            script "../../filterdiff/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_DIFFCOUNTS.out.moo
+                input[1] = [:]
+                """
+            }
+        }
+    }
+
+    ["training counts", "training counts - stub"].each { name ->
+        test(name) {
+            if (name.endsWith(" - stub")) {
+                options "-stub-run"
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = MOSUITE_FILTERDIFF.out.moo
+                    input[1] = [:]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.figures
+                assert process.out.data
+                assert snapshot(
+                    figures: process.out.figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    data: process.out.data.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    versions: process.out.versions_mosuite
+                ).match()
+            }
+        }
+    }
+}

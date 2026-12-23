@@ -1,0 +1,58 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo.rds"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_CREATEDATASET",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:45:37.245695",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo.rds"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_CREATEDATASET",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:45:33.617564",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,5 +1,9 @@
 ## nf-modules development version
 
+- Add MOSuite modules and a subworkflow for differential analysis of count and metadata tables. (#85, @kelly-sovacool)
+  - Add `mosuite/*` modules for count processing, differential analysis, plotting, and dataset table export with the MOSuite R package.
+  - Add `mosuite/plotcorrheatmap` for clustered sample correlation heatmaps with configurable annotations and image dimensions.
+  - Add the `mosuite` subworkflow to run the analysis without a MOSuite-Nextflow checkout.
 - Add RECAP support for recalibrating peak p-values and producing BED5 peaks. (#49, @kelly-sovacool)
   - Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads.
   - Add the `RECAP` subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads.

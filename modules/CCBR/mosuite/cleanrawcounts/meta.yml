@@ -1,0 +1,66 @@
+name: mosuite_cleanrawcounts
+description: Clean raw counts and consolidate duplicate features.
+keywords:
+  - mosuite
+  - multiomics
+  - counts
+tools:
+  - mosuite:
+      description: R package for differential multi-omics analysis.
+      homepage: https://github.com/CCBR/MOSuite
+      documentation: https://ccbr.github.io/MOSuite/
+      licence:
+        - MIT
+input:
+  - - meta:
+        type: map
+        description: Dataset metadata, including a unique id.
+    - moo:
+        type: file
+        description: Serialized MOSuite multiOmicDataSet.
+        pattern: "*.rds"
+  - options:
+      type: map
+      description: Named overrides for the defaults in main.nf. Pass an empty map to use defaults.
+output:
+  moo:
+    - - meta:
+          type: map
+          description: Dataset metadata, including a unique id.
+      - ${prefix}.rds:
+          type: file
+          description: Serialized MOSuite multiOmicDataSet.
+          pattern: "*.rds"
+  figures:
+    - - meta:
+          type: map
+          description: Dataset metadata, including a unique id.
+      - figures/**:
+          type: file
+          description: Analysis figures.
+          pattern: figures/**
+  versions_mosuite:
+    - - ${task.process}:
+          type: string
+          description: Name of the process.
+      - mosuite:
+          type: string
+          description: Name of the tool.
+      - Rscript -e 'cat(as.character(packageVersion("MOSuite")))':
+          type: eval
+          description: Installed MOSuite R package version.
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process.
+      - mosuite:
+          type: string
+          description: Name of the tool.
+      - Rscript -e 'cat(as.character(packageVersion("MOSuite")))':
+          type: eval
+          description: Installed MOSuite R package version.
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

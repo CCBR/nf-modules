@@ -1,0 +1,91 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_diff.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+
+                ],
+                "table": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "DEG_Analysis.csv"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_DIFFCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:46:08.564692",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_diff.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "mean-variance.png"
+                        ]
+                    ]
+                ],
+                "table": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "DEG_Analysis.csv"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_DIFFCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:46:02.816397",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

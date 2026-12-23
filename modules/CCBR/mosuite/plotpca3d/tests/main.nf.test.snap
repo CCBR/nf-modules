@@ -1,0 +1,58 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "pca_3D.html"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTPCA3D",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:50:45.579262",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "pca_3D.html"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTPCA3D",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:50:39.182796",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

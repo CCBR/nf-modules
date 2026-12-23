@@ -1,0 +1,95 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_filter.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+
+                ],
+                "tables": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "Filtered_Counts.csv",
+                            "Sample_Metadata.csv"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_FILTERCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:47:18.281798",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_filter.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "tables": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "Filtered_Counts.csv",
+                            "Sample_Metadata.csv"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_FILTERCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:47:13.299147",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

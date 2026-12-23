@@ -1,0 +1,79 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_clean.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "histogram.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_CLEANRAWCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:45:25.046531",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_clean.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "cpm_histogram.png",
+                            "read_depth.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_CLEANRAWCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:45:20.824355",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,78 @@
+{
+    "training counts - stub": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_plot_expr_heatmap.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "expr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTEXPRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:49:14.639929",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "training counts": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "moo_plot_expr_heatmap.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "training"
+                        },
+                        [
+                            "expr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTEXPRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:49:01.457344",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

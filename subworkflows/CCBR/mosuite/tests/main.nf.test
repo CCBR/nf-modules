@@ -1,0 +1,104 @@
+nextflow_workflow {
+    name "Test Subworkflow MOSUITE"
+    script "../main.nf"
+    workflow "MOSUITE"
+
+    tag "subworkflows"
+    tag "subworkflows_CCBR"
+    tag "subworkflows/mosuite"
+    tag "mosuite/createdataset"
+    tag "mosuite/cleanrawcounts"
+    tag "mosuite/filtercounts"
+    tag "mosuite/normalizecounts"
+    tag "mosuite/batchcorrectcounts"
+    tag "mosuite/diffcounts"
+    tag "mosuite/filterdiff"
+    tag "mosuite/plotexprheatmap"
+    tag "mosuite/plotcorrheatmap"
+    tag "mosuite/plotpca2d"
+    tag "mosuite/plotpca3d"
+    tag "mosuite/plotvolcanoenhanced"
+    tag "mosuite/plotvolcanosummary"
+    tag "mosuite/plotvenndiagram"
+    tag "mosuite/exportproperties"
+
+    test("rejects unknown module options") {
+        when {
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = [group_colname: 'Group', batch_colname: 'Batch', contrasts: 'B-A']
+                input[2] = [normalize_counts: [group_colname: 'Treatment']]
+                """
+            }
+        }
+
+        then {
+            assert !workflow.success
+            assert workflow.stdout.any { it.contains("Unknown MOSUITE option modules: normalize_counts") }
+        }
+    }
+
+    ["training counts", "training counts - stub"].each { name ->
+        test(name) {
+            if (name.endsWith(" - stub")) {
+                options "-stub-run"
+            }
+
+            when {
+                workflow {
+                    """
+                    input[0] = channel.of([
+                                        [id: 'training'],
+                                        file(params.test_data['mosuite']['samplesheet'], checkIfExists: true),
+                                        file(params.test_data['mosuite']['counts'], checkIfExists: true)
+                                    ])
+                    input[1] = [group_colname: 'Group', batch_colname: 'Batch', contrasts: 'B-A,C-A,B-C']
+                    input[2] = [plotexprheatmap: [image_width: 8, image_height: 6]]
+                    """
+                }
+            }
+
+            then {
+                assert workflow.success
+                assert workflow.out.versions.size() == 15
+                if (!name.endsWith(" - stub")) {
+                    def differentialTable = path(workflow.out.diff_table[0][1])
+                    assert differentialTable.readLines().first().contains("B-A_logFC")
+                    assert differentialTable.readLines().size() > 1
+                }
+                assert snapshot(
+                    create_moo: workflow.out.create_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    clean_moo: workflow.out.clean_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    clean_figures: workflow.out.clean_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    filter_moo: workflow.out.filter_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    filter_figures: workflow.out.filter_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    filter_tables: workflow.out.filter_tables.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    normalize_moo: workflow.out.normalize_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    normalize_figures: workflow.out.normalize_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    batch_moo: workflow.out.batch_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    batch_figures: workflow.out.batch_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    diff_moo: workflow.out.diff_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    diff_figures: workflow.out.diff_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    diff_table: workflow.out.diff_table.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    filter_diff_moo: workflow.out.filter_diff_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    filter_diff_figures: workflow.out.filter_diff_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    heatmap_moo: workflow.out.heatmap_moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    heatmap_figures: workflow.out.heatmap_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    corr_heatmap_figures: workflow.out.corr_heatmap_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    pca_2d_figures: workflow.out.pca_2d_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    pca_2d_html: workflow.out.pca_2d_html.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    pca_3d_figures: workflow.out.pca_3d_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    volcano_enhanced_data: workflow.out.volcano_enhanced_data.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    volcano_enhanced_figures: workflow.out.volcano_enhanced_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    volcano_summary_data: workflow.out.volcano_summary_data.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    volcano_summary_figures: workflow.out.volcano_summary_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    venn_data: workflow.out.venn_data.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    venn_figures: workflow.out.venn_figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    moo_properties: workflow.out.moo_properties.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    versions: workflow.out.versions.collect { row -> [row[0], row[1], row[2]] }.sort { it[0] }
+                ).match()
+            }
+        }
+    }
+}
