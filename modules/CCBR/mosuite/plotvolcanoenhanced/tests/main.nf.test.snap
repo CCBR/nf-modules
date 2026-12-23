@@ -1,0 +1,80 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced.png"
+                        ]
+                    ]
+                ],
+                "data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced_data.csv"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTVOLCANOENHANCED",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:52:17.824559",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced_B-A.png",
+                            "volcano_enhanced_B-C.png",
+                            "volcano_enhanced_C-A.png"
+                        ]
+                    ]
+                ],
+                "data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced_data.csv"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTVOLCANOENHANCED",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:52:09.273453",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

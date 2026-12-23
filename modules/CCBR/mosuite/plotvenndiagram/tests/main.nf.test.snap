@@ -1,0 +1,78 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram_data.csv"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTVENNDIAGRAM",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:51:30.567888",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram_data.csv"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTVENNDIAGRAM",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:51:23.139318",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

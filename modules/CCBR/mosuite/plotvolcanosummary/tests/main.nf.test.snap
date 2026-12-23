@@ -1,0 +1,78 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary_data.csv"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTVOLCANOSUMMARY",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:53:01.932212",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary_data.csv"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTVOLCANOSUMMARY",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:52:55.086578",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

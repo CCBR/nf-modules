@@ -1,0 +1,54 @@
+nextflow_process {
+    name "Test Process MOSUITE_CLEANRAWCOUNTS"
+    script "../main.nf"
+    process "MOSUITE_CLEANRAWCOUNTS"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "mosuite"
+    tag "mosuite/cleanrawcounts"
+    tag "mosuite/createdataset"
+
+    setup {
+        run("MOSUITE_CREATEDATASET") {
+            script "../../createdataset/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                                    [id: 'synthetic'],
+                                    file("${baseDir}/data/mosuite/samplesheet.csv", checkIfExists: true),
+                                    file("${baseDir}/data/mosuite/counts.csv", checkIfExists: true)
+                                ])
+                input[1] = [:]
+                """
+            }
+        }
+    }
+
+    ["synthetic counts", "synthetic counts - stub"].each { name ->
+        test(name) {
+            if (name.endsWith(" - stub")) {
+                options "-stub-run"
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = MOSUITE_CREATEDATASET.out.moo
+                    input[1] = [:]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.moo
+                assert snapshot(
+                    moo: process.out.moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    figures: process.out.figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    versions: process.out.versions_mosuite
+                ).match()
+            }
+        }
+    }
+}

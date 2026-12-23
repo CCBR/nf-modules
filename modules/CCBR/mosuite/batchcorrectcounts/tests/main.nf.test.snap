@@ -1,0 +1,73 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_batch.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_BATCHCORRECTCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:45:08.101081",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_batch.rds"
+                        ]
+                    ]
+                ],
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_BATCHCORRECTCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:45:02.039794",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,55 @@
+name: mosuite_exportproperties
+description: Export tables from a multiOmicDataSet.
+keywords:
+  - mosuite
+  - multiomics
+  - counts
+tools:
+  - mosuite:
+      description: R package for differential multi-omics analysis.
+      homepage: https://github.com/CCBR/MOSuite
+      documentation: https://ccbr.github.io/MOSuite/
+      licence:
+        - MIT
+input:
+  - - meta:
+        type: map
+        description: Dataset metadata, including a unique id.
+    - moo:
+        type: file
+        description: Serialized MOSuite multiOmicDataSet.
+        pattern: "*.rds"
+output:
+  properties:
+    - - meta:
+          type: map
+          description: Dataset metadata, including a unique id.
+      - ${prefix}:
+          type: file
+          description: Directory of exported dataset tables.
+          pattern: "*"
+  versions_mosuite:
+    - - ${task.process}:
+          type: string
+          description: Name of the process.
+      - mosuite:
+          type: string
+          description: Name of the tool.
+      - Rscript -e 'cat(as.character(packageVersion("MOSuite")))':
+          type: eval
+          description: Installed MOSuite R package version.
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process.
+      - mosuite:
+          type: string
+          description: Name of the tool.
+      - Rscript -e 'cat(as.character(packageVersion("MOSuite")))':
+          type: eval
+          description: Installed MOSuite R package version.
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

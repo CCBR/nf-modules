@@ -1,0 +1,64 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "pca_2D.png"
+                        ]
+                    ]
+                ],
+                "html": [
+
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTPCA2D",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:50:03.995915",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "pca_2D.png"
+                        ]
+                    ]
+                ],
+                "html": [
+
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_PLOTPCA2D",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:49:57.500538",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

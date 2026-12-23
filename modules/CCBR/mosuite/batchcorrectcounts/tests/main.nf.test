@@ -1,0 +1,84 @@
+nextflow_process {
+    name "Test Process MOSUITE_BATCHCORRECTCOUNTS"
+    script "../main.nf"
+    process "MOSUITE_BATCHCORRECTCOUNTS"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "mosuite"
+    tag "mosuite/batchcorrectcounts"
+    tag "mosuite/createdataset"
+    tag "mosuite/cleanrawcounts"
+    tag "mosuite/filtercounts"
+    tag "mosuite/normalizecounts"
+
+    setup {
+        run("MOSUITE_CREATEDATASET") {
+            script "../../createdataset/main.nf"
+            process {
+                """
+                input[0] = channel.of([
+                                    [id: 'synthetic'],
+                                    file("${baseDir}/data/mosuite/samplesheet.csv", checkIfExists: true),
+                                    file("${baseDir}/data/mosuite/counts.csv", checkIfExists: true)
+                                ])
+                input[1] = [:]
+                """
+            }
+        }
+        run("MOSUITE_CLEANRAWCOUNTS") {
+            script "../../cleanrawcounts/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_CREATEDATASET.out.moo
+                input[1] = [:]
+                """
+            }
+        }
+        run("MOSUITE_FILTERCOUNTS") {
+            script "../../filtercounts/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_CLEANRAWCOUNTS.out.moo
+                input[1] = [group_colname: 'Condition', label_colname: null]
+                """
+            }
+        }
+        run("MOSUITE_NORMALIZECOUNTS") {
+            script "../../normalizecounts/main.nf"
+            process {
+                """
+                input[0] = MOSUITE_FILTERCOUNTS.out.moo
+                input[1] = [group_colname: 'Condition', label_colname: null]
+                """
+            }
+        }
+    }
+
+    ["synthetic counts", "synthetic counts - stub"].each { name ->
+        test(name) {
+            if (name.endsWith(" - stub")) {
+                options "-stub-run"
+            }
+
+            when {
+                process {
+                    """
+                    input[0] = MOSUITE_NORMALIZECOUNTS.out.moo
+                    input[1] = [batch_colname: 'Batch', covariates_colnames: 'Condition', label_colname: null]
+                    """
+                }
+            }
+
+            then {
+                assert process.success
+                assert process.out.moo
+                assert snapshot(
+                    moo: process.out.moo.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    figures: process.out.figures.collect { row -> [row[0], row.drop(1).flatten().collect { file(it).name }.sort()] },
+                    versions: process.out.versions_mosuite
+                ).match()
+            }
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "properties": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo-properties"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_EXPORTPROPERTIES",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:46:51.935374",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "properties": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo-properties"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE_EXPORTPROPERTIES",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:46:45.498914",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,127 @@
+name: mosuite
+description:
+  Run differential multi-omics analysis with the MOSuite R package. Adapted from the CCBR/MOSuite-Nextflow
+  pipeline for use in other Nextflow workflows.
+keywords:
+  - mosuite
+  - multiomics
+  - differential analysis
+  - counts
+components:
+  - mosuite/createdataset
+  - mosuite/cleanrawcounts
+  - mosuite/filtercounts
+  - mosuite/normalizecounts
+  - mosuite/batchcorrectcounts
+  - mosuite/diffcounts
+  - mosuite/filterdiff
+  - mosuite/plotexprheatmap
+  - mosuite/plotpca2d
+  - mosuite/plotpca3d
+  - mosuite/plotvolcanoenhanced
+  - mosuite/plotvolcanosummary
+  - mosuite/plotvenndiagram
+  - mosuite/exportproperties
+input:
+  - ch_input:
+      type: file
+      description: Channel of [meta, samplesheet, counts] tuples. Use a unique meta.id per dataset.
+  - design:
+      type: map
+      description:
+        Metadata column names (group_colname, batch_colname, and optional label_colname) and
+        comma-separated contrasts such as B-A,C-A.
+  - options:
+      type: map
+      description:
+        "Optional named arguments by module subtool, for example [plotexprheatmap: [image_width:
+        12]]. Pass [:] to use defaults."
+output:
+  - create_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/createdataset.
+  - clean_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/cleanrawcounts.
+  - clean_figures:
+      type: file
+      description: Channel of [meta, figures/**] tuples from mosuite/cleanrawcounts.
+  - filter_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/filtercounts.
+  - filter_figures:
+      type: file
+      description: Channel of [meta, figures/**] tuples from mosuite/filtercounts.
+  - filter_tables:
+      type: file
+      description: Channel of [meta, Filtered_Counts.csv, Sample_Metadata.csv] tuples from mosuite/filtercounts.
+  - normalize_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/normalizecounts.
+  - normalize_figures:
+      type: file
+      description: Channel of [meta, figures/**] tuples from mosuite/normalizecounts.
+  - batch_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/batchcorrectcounts.
+  - batch_figures:
+      type: file
+      description: Channel of [meta, figures/**] tuples from mosuite/batchcorrectcounts.
+  - diff_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/diffcounts.
+  - diff_figures:
+      type: file
+      description: Channel of [meta, figures/**] tuples from mosuite/diffcounts.
+  - diff_table:
+      type: file
+      description: Channel of [meta, DEG_Analysis.csv] tuples from mosuite/diffcounts.
+  - filter_diff_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/filterdiff.
+  - filter_diff_figures:
+      type: file
+      description: Channel of [meta, figures/**] tuples from mosuite/filterdiff.
+  - heatmap_moo:
+      type: file
+      description: Channel of [meta, *.rds] tuples from mosuite/plotexprheatmap.
+  - heatmap_figures:
+      type: file
+      description: Channel of [meta, figures/heatmap/expr_heatmap.png] tuples from mosuite/plotexprheatmap.
+  - pca_2d_figures:
+      type: file
+      description: Channel of [meta, figures/pca/*.png] tuples from mosuite/plotpca2d.
+  - pca_2d_html:
+      type: file
+      description: Channel of [meta, figures/pca/*.html] tuples from mosuite/plotpca2d.
+  - pca_3d_figures:
+      type: file
+      description: Channel of [meta, figures/pca/*.html] tuples from mosuite/plotpca3d.
+  - volcano_enhanced_data:
+      type: file
+      description: Channel of [meta, volcano_enhanced_data.csv] tuples from mosuite/plotvolcanoenhanced.
+  - volcano_enhanced_figures:
+      type: file
+      description: Channel of [meta, figures/diff/*] tuples from mosuite/plotvolcanoenhanced.
+  - volcano_summary_data:
+      type: file
+      description: Channel of [meta, volcano_summary_data.csv] tuples from mosuite/plotvolcanosummary.
+  - volcano_summary_figures:
+      type: file
+      description: Channel of [meta, figures/diff/*] tuples from mosuite/plotvolcanosummary.
+  - venn_data:
+      type: file
+      description: Channel of [meta, venn_diagram_data.csv] tuples from mosuite/plotvenndiagram.
+  - venn_figures:
+      type: file
+      description: Channel of [meta, figures/diff/*] tuples from mosuite/plotvenndiagram.
+  - moo_properties:
+      type: file
+      description: Channel of [meta, *] tuples from mosuite/exportproperties.
+  - versions:
+      type: list
+      description: "Versions emitted by this subworkflow: [process, tool, version]."
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

@@ -1,0 +1,670 @@
+{
+    "synthetic counts - stub": {
+        "content": [
+            {
+                "create_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo.rds"
+                        ]
+                    ]
+                ],
+                "clean_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_clean.rds"
+                        ]
+                    ]
+                ],
+                "clean_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "histogram.png"
+                        ]
+                    ]
+                ],
+                "filter_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_filter.rds"
+                        ]
+                    ]
+                ],
+                "filter_figures": [
+
+                ],
+                "filter_tables": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "Filtered_Counts.csv",
+                            "Sample_Metadata.csv"
+                        ]
+                    ]
+                ],
+                "normalize_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_norm.rds"
+                        ]
+                    ]
+                ],
+                "normalize_figures": [
+
+                ],
+                "batch_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_batch.rds"
+                        ]
+                    ]
+                ],
+                "batch_figures": [
+
+                ],
+                "diff_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_diff.rds"
+                        ]
+                    ]
+                ],
+                "diff_figures": [
+
+                ],
+                "diff_table": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "DEG_Analysis.csv"
+                        ]
+                    ]
+                ],
+                "filter_diff_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_filter_diff.rds"
+                        ]
+                    ]
+                ],
+                "filter_diff_figures": [
+
+                ],
+                "heatmap_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_plot_expr_heatmap.rds"
+                        ]
+                    ]
+                ],
+                "heatmap_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "expr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "pca_2D.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_html": [
+
+                ],
+                "pca_3d_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "pca_3D.html"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced.png"
+                        ]
+                    ]
+                ],
+                "volcano_summary_data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_summary_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary.png"
+                        ]
+                    ]
+                ],
+                "venn_data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram_data.csv"
+                        ]
+                    ]
+                ],
+                "venn_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram.png"
+                        ]
+                    ]
+                ],
+                "moo_properties": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo-properties"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE:MOSUITE_BATCHCORRECTCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CLEANRAWCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CREATEDATASET",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_DIFFCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_EXPORTPROPERTIES",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERDIFF",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_NORMALIZECOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTEXPRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA2D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA3D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVENNDIAGRAM",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOENHANCED",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOSUMMARY",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:42:16.414048",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "synthetic counts": {
+        "content": [
+            {
+                "create_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo.rds"
+                        ]
+                    ]
+                ],
+                "clean_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_clean.rds"
+                        ]
+                    ]
+                ],
+                "clean_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "cpm_histogram.png",
+                            "read_depth.png"
+                        ]
+                    ]
+                ],
+                "filter_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_filter.rds"
+                        ]
+                    ]
+                ],
+                "filter_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "filter_tables": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "Filtered_Counts.csv",
+                            "Sample_Metadata.csv"
+                        ]
+                    ]
+                ],
+                "normalize_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_norm.rds"
+                        ]
+                    ]
+                ],
+                "normalize_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "batch_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_batch.rds"
+                        ]
+                    ]
+                ],
+                "batch_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "corr_heatmap.png",
+                            "histogram.png",
+                            "pca.png"
+                        ]
+                    ]
+                ],
+                "diff_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_diff.rds"
+                        ]
+                    ]
+                ],
+                "diff_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "mean-variance.png"
+                        ]
+                    ]
+                ],
+                "diff_table": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "DEG_Analysis.csv"
+                        ]
+                    ]
+                ],
+                "filter_diff_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_filter_diff.rds"
+                        ]
+                    ]
+                ],
+                "filter_diff_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "barchart.png"
+                        ]
+                    ]
+                ],
+                "heatmap_moo": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo_plot_expr_heatmap.rds"
+                        ]
+                    ]
+                ],
+                "heatmap_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "expr_heatmap.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "pca_2D.png"
+                        ]
+                    ]
+                ],
+                "pca_2d_html": [
+
+                ],
+                "pca_3d_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "pca_3D.html"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_enhanced_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_enhanced_B-A.png",
+                            "volcano_enhanced_B-C.png",
+                            "volcano_enhanced_C-A.png"
+                        ]
+                    ]
+                ],
+                "volcano_summary_data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary_data.csv"
+                        ]
+                    ]
+                ],
+                "volcano_summary_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "volcano_summary.png"
+                        ]
+                    ]
+                ],
+                "venn_data": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram_data.csv"
+                        ]
+                    ]
+                ],
+                "venn_figures": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "venn_diagram.png"
+                        ]
+                    ]
+                ],
+                "moo_properties": [
+                    [
+                        {
+                            "id": "synthetic"
+                        },
+                        [
+                            "moo-properties"
+                        ]
+                    ]
+                ],
+                "versions": [
+                    [
+                        "MOSUITE:MOSUITE_BATCHCORRECTCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CLEANRAWCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_CREATEDATASET",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_DIFFCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_EXPORTPROPERTIES",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERCOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_FILTERDIFF",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_NORMALIZECOUNTS",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTEXPRHEATMAP",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA2D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTPCA3D",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVENNDIAGRAM",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOENHANCED",
+                        "mosuite",
+                        "0.5.1"
+                    ],
+                    [
+                        "MOSUITE:MOSUITE_PLOTVOLCANOSUMMARY",
+                        "mosuite",
+                        "0.5.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T15:43:18.280888",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
