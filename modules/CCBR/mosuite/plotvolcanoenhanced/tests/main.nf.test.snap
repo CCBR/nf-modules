@@ -1,11 +1,11 @@
 {
-    "synthetic counts - stub": {
+    "training counts - stub": {
         "content": [
             {
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "volcano_enhanced.png"
@@ -15,7 +15,7 @@
                 "data": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "volcano_enhanced_data.csv"
@@ -37,13 +37,13 @@
             "nextflow": "25.10.4"
         }
     },
-    "synthetic counts": {
+    "training counts": {
         "content": [
             {
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "volcano_enhanced_B-A.png",
@@ -55,7 +55,7 @@
                 "data": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "volcano_enhanced_data.csv"

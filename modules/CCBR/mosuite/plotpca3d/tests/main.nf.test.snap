@@ -1,11 +1,11 @@
 {
-    "synthetic counts - stub": {
+    "training counts - stub": {
         "content": [
             {
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "pca_3D.html"
@@ -27,13 +27,13 @@
             "nextflow": "25.10.4"
         }
     },
-    "synthetic counts": {
+    "training counts": {
         "content": [
             {
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "pca_3D.html"

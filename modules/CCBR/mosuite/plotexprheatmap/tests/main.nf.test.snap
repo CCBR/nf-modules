@@ -1,11 +1,11 @@
 {
-    "synthetic counts - stub": {
+    "training counts - stub": {
         "content": [
             {
                 "moo": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "moo_plot_expr_heatmap.rds"
@@ -15,7 +15,7 @@
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "expr_heatmap.png"
@@ -37,13 +37,13 @@
             "nextflow": "25.10.4"
         }
     },
-    "synthetic counts": {
+    "training counts": {
         "content": [
             {
                 "moo": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "moo_plot_expr_heatmap.rds"
@@ -53,7 +53,7 @@
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "expr_heatmap.png"

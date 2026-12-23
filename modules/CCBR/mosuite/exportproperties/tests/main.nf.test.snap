@@ -1,11 +1,11 @@
 {
-    "synthetic counts - stub": {
+    "training counts - stub": {
         "content": [
             {
                 "properties": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "moo-properties"
@@ -27,13 +27,13 @@
             "nextflow": "25.10.4"
         }
     },
-    "synthetic counts": {
+    "training counts": {
         "content": [
             {
                 "properties": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "moo-properties"

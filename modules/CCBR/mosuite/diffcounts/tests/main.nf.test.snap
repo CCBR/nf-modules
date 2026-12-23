@@ -1,11 +1,11 @@
 {
-    "synthetic counts - stub": {
+    "training counts - stub": {
         "content": [
             {
                 "moo": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "moo_diff.rds"
@@ -18,7 +18,7 @@
                 "table": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "DEG_Analysis.csv"
@@ -40,13 +40,13 @@
             "nextflow": "25.10.4"
         }
     },
-    "synthetic counts": {
+    "training counts": {
         "content": [
             {
                 "moo": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "moo_diff.rds"
@@ -56,7 +56,7 @@
                 "figures": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "mean-variance.png"
@@ -66,7 +66,7 @@
                 "table": [
                     [
                         {
-                            "id": "synthetic"
+                            "id": "training"
                         },
                         [
                             "DEG_Analysis.csv"

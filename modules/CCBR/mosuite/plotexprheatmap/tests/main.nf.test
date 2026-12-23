@@ -18,9 +18,9 @@ nextflow_process {
             process {
                 """
                 input[0] = channel.of([
-                                    [id: 'synthetic'],
-                                    file("${baseDir}/data/mosuite/samplesheet.csv", checkIfExists: true),
-                                    file("${baseDir}/data/mosuite/counts.csv", checkIfExists: true)
+                                    [id: 'training'],
+                                    file(params.test_data['mosuite']['samplesheet'], checkIfExists: true),
+                                    file(params.test_data['mosuite']['counts'], checkIfExists: true)
                                 ])
                 input[1] = [:]
                 """
@@ -40,7 +40,7 @@ nextflow_process {
             process {
                 """
                 input[0] = MOSUITE_CLEANRAWCOUNTS.out.moo
-                input[1] = [group_colname: 'Condition', label_colname: null]
+                input[1] = [group_colname: 'Group', label_colname: null]
                 """
             }
         }
@@ -49,13 +49,13 @@ nextflow_process {
             process {
                 """
                 input[0] = MOSUITE_FILTERCOUNTS.out.moo
-                input[1] = [group_colname: 'Condition', label_colname: null]
+                input[1] = [group_colname: 'Group', label_colname: null]
                 """
             }
         }
     }
 
-    ["synthetic counts", "synthetic counts - stub"].each { name ->
+    ["training counts", "training counts - stub"].each { name ->
         test(name) {
             if (name.endsWith(" - stub")) {
                 options "-stub-run"
@@ -65,7 +65,7 @@ nextflow_process {
                 process {
                     """
                     input[0] = MOSUITE_NORMALIZECOUNTS.out.moo
-                    input[1] = [group_colname: 'Condition', label_colname: null, group_columns: 'Condition,Batch']
+                    input[1] = [group_colname: 'Group', label_colname: null, group_columns: 'Group,Batch']
                     """
                 }
             }
