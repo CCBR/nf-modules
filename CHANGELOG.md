@@ -1,5 +1,8 @@
 ## nf-modules development version
 
+- Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads. (#49, @kelly-sovacool)
+- Add the RECAP preparation subworkflow for sorting and indexing BAM files. (#49, @kelly-sovacool)
+
 ## nf-modules 0.2.0
 
 ### New modules
