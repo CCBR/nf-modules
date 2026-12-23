@@ -43,68 +43,33 @@ process MOSUITE_PLOTPCA2D {
         log_transform_pseudocount: 0.5,
         log_transform_base: 'ln',
     ] + options + (task.ext.args ?: [:])
-    def rString = { value -> JsonOutput.toJson(value == null ? 'null' : value.toString()) }
     def rScalar = { value ->
         if (value != null && !(value instanceof Number) && !(value instanceof Boolean)) {
             error "Expected a number or boolean; got ${value}"
         }
         return value
     }
+    [
+        'point_size',
+        'legend_font_size',
+        'label_font_size',
+        'label_offset_x_',
+        'label_offset_y_',
+        'interactive_plots',
+        'log_transform',
+        'log_transform_pseudocount',
+    ].each { field -> rScalar(args[field]) }
+    def scriptArgs = args + [
+        moo: moo.toString(),
+        prefix: prefix,
+    ]
     """
-    Rscript - <<'RSCRIPT'
+    cat <<'MOSUITE_ARGS' > mosuite_args.json
+    ${JsonOutput.toJson(scriptArgs)}
+    MOSUITE_ARGS
 
-    options(moo_save_plots = TRUE)
-    library(MOSuite)
-
-    true <- TRUE
-    false <- FALSE
-    null <- NULL
-
-    sub_count_type <- if (stringr::str_detect(${rString(args.sub_count_type)}, '^null\$')) { NULL } else { ${rString(args.sub_count_type)} }
-    sample_id_colname <- if (stringr::str_detect(${rString(args.sample_id_colname)}, '^null\$')) { NULL } else { ${rString(args.sample_id_colname)} }
-    feature_id_colname <- if (stringr::str_detect(${rString(args.feature_id_colname)}, '^null\$')) { NULL } else { ${rString(args.feature_id_colname)} }
-    label_colname <- if (stringr::str_detect(${rString(args.label_colname)}, '^null\$')) { NULL } else { ${rString(args.label_colname)} }
-    # "old:new,old2:new2" -> c("old:new", "old2:new2"), the format rename_samples() expects
-    samples_to_rename <- if (stringr::str_detect(${rString(args.samples_to_rename)}, '^(null)?\$')) { NULL } else { stringr::str_trim(stringr::str_split(${rString(args.samples_to_rename)}, ',')[[1]]) }
-    color_values <- if (stringr::str_detect(${rString(args.color_values)}, '^null\$')) { NULL } else { stringr::str_split(${rString(args.color_values)}, ',')[[1]] }
-    principal_components <- as.integer(stringr::str_split(${rString(args.principal_components)}, ',')[[1]])
-
-    moo <- readr::read_rds(${rString(moo)})
-
-    pca_args <- list(
-        moo_counts = moo,
-        count_type = ${rString(args.count_type)},
-        sub_count_type = sub_count_type,
-        sample_id_colname = sample_id_colname,
-        feature_id_colname = feature_id_colname,
-        group_colname = ${rString(args.group_colname)},
-        label_colname = label_colname,
-        samples_to_rename = samples_to_rename,
-        color_values = color_values,
-        principal_components = principal_components,
-        legend_position = ${rString(args.legend_position)},
-        point_size = ${rScalar(args.point_size)},
-        legend_font_size = ${rScalar(args.legend_font_size)},
-        label_font_size = ${rScalar(args.label_font_size)},
-        label_offset_x_ = ${rScalar(args.label_offset_x_)},
-        label_offset_y_ = ${rScalar(args.label_offset_y_)},
-        interactive_plots = ${rScalar(args.interactive_plots)},
-        log_transform = ${rScalar(args.log_transform)},
-        log_transform_pseudocount = ${rScalar(args.log_transform_pseudocount)},
-        log_transform_base = ${rString(args.log_transform_base)}
-    )
-
-    # always render the static PNG; additionally save the plotly widget as HTML when requested
-    static_args <- pca_args
-    static_args\$interactive_plots <- FALSE
-    static_args\$plot_filename <- "${prefix}.png"
-    do.call(plot_pca_2d, static_args)
-    if (isTRUE(pca_args\$interactive_plots)) {
-        interactive_args <- pca_args
-        interactive_args\$interactive_plots <- TRUE
-        interactive_args\$plot_filename <- "${prefix}.html"
-        do.call(plot_pca_2d, interactive_args)
-    }
+    Rscript - mosuite_args.json <<'RSCRIPT'
+    ${template('plot_pca_2d.R').text.indent(4)}
     RSCRIPT
     """
 

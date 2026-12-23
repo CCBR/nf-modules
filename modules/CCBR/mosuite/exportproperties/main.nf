@@ -20,14 +20,17 @@ process MOSUITE_EXPORTPROPERTIES {
     if (!(prefix ==~ /[A-Za-z0-9_][A-Za-z0-9_.-]*/)) {
         error "Invalid output prefix: ${prefix}"
     }
-    def rString = { value -> JsonOutput.toJson(value == null ? 'null' : value.toString()) }
+    def scriptArgs = [
+        moo: moo.toString(),
+        prefix: prefix,
+    ]
     """
-    Rscript - <<'RSCRIPT'
+    cat <<'MOSUITE_ARGS' > mosuite_args.json
+    ${JsonOutput.toJson(scriptArgs)}
+    MOSUITE_ARGS
 
-    library(MOSuite)
-
-    moo <- readr::read_rds(${rString(moo)})
-    write_multiOmicDataSet_properties(moo = moo, output_dir = "${prefix}")
+    Rscript - mosuite_args.json <<'RSCRIPT'
+    ${template('export_properties.R').text.indent(4)}
     RSCRIPT
     """
 

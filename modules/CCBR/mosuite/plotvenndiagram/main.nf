@@ -50,71 +50,38 @@ process MOSUITE_PLOTVENNDIAGRAM {
         image_height: 3000,
         dpi: 300,
     ] + options + (task.ext.args ?: [:])
-    def rString = { value -> JsonOutput.toJson(value == null ? 'null' : value.toString()) }
     def rScalar = { value ->
         if (value != null && !(value instanceof Number) && !(value instanceof Boolean)) {
             error "Expected a number or boolean; got ${value}"
         }
         return value
     }
+    [
+        'venn_force_unique',
+        'venn_significant_digits',
+        'venn_fill_transparency',
+        'venn_font_size_for_category_names',
+        'venn_font_size_for_counts',
+        'venn_outer_margin',
+        'display_empty_intersections',
+        'intersection_point_size',
+        'intersection_line_width',
+        'table_font_size',
+        'image_width',
+        'image_height',
+        'dpi',
+    ].each { field -> rScalar(args[field]) }
+    def scriptArgs = args + [
+        moo: moo.toString(),
+        prefix: prefix,
+    ]
     """
-    Rscript - <<'RSCRIPT'
+    cat <<'MOSUITE_ARGS' > mosuite_args.json
+    ${JsonOutput.toJson(scriptArgs)}
+    MOSUITE_ARGS
 
-    options(moo_save_plots = TRUE)
-    library(MOSuite)
-
-    true <- TRUE
-    false <- FALSE
-    null <- NULL
-
-    parse_numeric <- function(x) {
-        if (stringr::str_detect(x, '^(null)?\$')) { NULL } else { as.numeric(trimws(stringr::str_split(x, ',')[[1]])) }
-    }
-
-    feature_id_colname <- if (stringr::str_detect(${rString(args.feature_id_colname)}, '^null\$')) { NULL } else { ${rString(args.feature_id_colname)} }
-    select_contrasts <- if (stringr::str_detect(${rString(args.select_contrasts)}, '^(null)?\$')) { NULL } else { stringr::str_split(${rString(args.select_contrasts)}, ',')[[1]] }
-    venn_fill_colors <- if (stringr::str_detect(${rString(args.venn_fill_colors)}, '^(null)?\$')) { NULL } else { stringr::str_split(${rString(args.venn_fill_colors)}, ',')[[1]] }
-    intersection_ids <- parse_numeric(${rString(args.intersection_ids)})
-    venn_category_names_distance <- parse_numeric(${rString(args.venn_category_names_distance)})
-    venn_category_names_position <- parse_numeric(${rString(args.venn_category_names_position)})
-
-    volcano_summary <- plot_volcano_summary(
-        readr::read_rds(${rString(moo)}), print_plots = FALSE, save_plots = FALSE
-    )
-
-    venn_args <- list(
-        moo_diff_summary_dat = volcano_summary,
-        feature_id_colname = feature_id_colname,
-        contrasts_colname = ${rString(args.contrasts_colname)},
-        select_contrasts = select_contrasts,
-        plot_type = ${rString(args.plot_type)},
-        intersection_ids = intersection_ids,
-        venn_force_unique = ${rScalar(args.venn_force_unique)},
-        venn_numbers_format = ${rString(args.venn_numbers_format)},
-        venn_significant_digits = ${rScalar(args.venn_significant_digits)},
-        venn_fill_colors = venn_fill_colors,
-        venn_fill_transparency = ${rScalar(args.venn_fill_transparency)},
-        venn_border_colors = ${rString(args.venn_border_colors)},
-        venn_font_size_for_category_names = ${rScalar(args.venn_font_size_for_category_names)},
-        venn_category_names_distance = venn_category_names_distance,
-        venn_category_names_position = venn_category_names_position,
-        venn_font_size_for_counts = ${rScalar(args.venn_font_size_for_counts)},
-        venn_outer_margin = ${rScalar(args.venn_outer_margin)},
-        intersections_order = ${rString(args.intersections_order)},
-        display_empty_intersections = ${rScalar(args.display_empty_intersections)},
-        intersection_bar_color = ${rString(args.intersection_bar_color)},
-        intersection_point_size = ${rScalar(args.intersection_point_size)},
-        intersection_line_width = ${rScalar(args.intersection_line_width)},
-        table_font_size = ${rScalar(args.table_font_size)},
-        table_content = ${rString(args.table_content)},
-        image_width = ${rScalar(args.image_width)},
-        image_height = ${rScalar(args.image_height)},
-        dpi = ${rScalar(args.dpi)},
-        plot_filename = "${prefix}.png"
-    )
-    venn_dat <- do.call(plot_venn_diagram, venn_args)
-
-    readr::write_csv(venn_dat, "venn_diagram_data.csv")
+    Rscript - mosuite_args.json <<'RSCRIPT'
+    ${template('plot_venn_diagram.R').text.indent(4)}
     RSCRIPT
     """
 

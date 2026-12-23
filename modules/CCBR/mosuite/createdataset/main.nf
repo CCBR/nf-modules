@@ -27,24 +27,18 @@ process MOSUITE_CREATEDATASET {
         sample_id_colname: null,
         feature_id_colname: null,
     ] + options + (task.ext.args ?: [:])
-    def rString = { value -> JsonOutput.toJson(value == null ? 'null' : value.toString()) }
+    def scriptArgs = args + [
+        samplesheet: samplesheet.toString(),
+        counts: counts.toString(),
+        prefix: prefix,
+    ]
     """
-    Rscript - <<'RSCRIPT'
+    cat <<'MOSUITE_ARGS' > mosuite_args.json
+    ${JsonOutput.toJson(scriptArgs)}
+    MOSUITE_ARGS
 
-    library(MOSuite)
-    delim <- if (${rString(args.delim)} == "null") NULL else ${rString(args.delim)}
-    sample_id_colname <- if (${rString(args.sample_id_colname)} == "null") NULL else ${rString(args.sample_id_colname)}
-    feature_id_colname <- if (${rString(args.feature_id_colname)} == "null") NULL else ${rString(args.feature_id_colname)}
-    args <- list(
-        sample_meta_filepath = ${rString(samplesheet)},
-        feature_counts_filepath = ${rString(counts)},
-        count_type = ${rString(args.count_type)},
-        delim = delim,
-        sample_id_colname = sample_id_colname,
-        feature_id_colname = feature_id_colname
-    )
-    moo <- do.call(create_multiOmicDataSet_from_files, args)
-    readr::write_rds(moo, "${prefix}.rds")
+    Rscript - mosuite_args.json <<'RSCRIPT'
+    ${template('create_dataset.R').text.indent(4)}
     RSCRIPT
     """
 

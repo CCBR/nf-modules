@@ -38,52 +38,29 @@ process MOSUITE_PLOTPCA3D {
         log_transform_pseudocount: 0.5,
         log_transform_base: 'ln',
     ] + options + (task.ext.args ?: [:])
-    def rString = { value -> JsonOutput.toJson(value == null ? 'null' : value.toString()) }
     def rScalar = { value ->
         if (value != null && !(value instanceof Number) && !(value instanceof Boolean)) {
             error "Expected a number or boolean; got ${value}"
         }
         return value
     }
+    [
+        'point_size',
+        'label_font_size',
+        'log_transform',
+        'log_transform_pseudocount',
+    ].each { field -> rScalar(args[field]) }
+    def scriptArgs = args + [
+        moo: moo.toString(),
+        prefix: prefix,
+    ]
     """
-    Rscript - <<'RSCRIPT'
+    cat <<'MOSUITE_ARGS' > mosuite_args.json
+    ${JsonOutput.toJson(scriptArgs)}
+    MOSUITE_ARGS
 
-    options(moo_save_plots = TRUE)
-    library(MOSuite)
-
-    true <- TRUE
-    false <- FALSE
-    null <- NULL
-
-    sub_count_type <- if (stringr::str_detect(${rString(args.sub_count_type)}, '^null\$')) { NULL } else { ${rString(args.sub_count_type)} }
-    feature_id_colname <- if (stringr::str_detect(${rString(args.feature_id_colname)}, '^null\$')) { NULL } else { ${rString(args.feature_id_colname)} }
-    sample_id_colname <- if (stringr::str_detect(${rString(args.sample_id_colname)}, '^null\$')) { NULL } else { ${rString(args.sample_id_colname)} }
-    samples_to_rename <- if (stringr::str_detect(${rString(args.samples_to_rename)}, '^null\$')) { NULL } else { parse_samples_to_rename(${rString(args.samples_to_rename)}) }
-    principal_components <- as.integer(stringr::str_split(${rString(args.principal_components)}, ',')[[1]])
-    color_values <- if (stringr::str_detect(${rString(args.color_values)}, '^null\$')) { NULL } else { stringr::str_split(${rString(args.color_values)}, ',')[[1]] }
-
-    moo <- readr::read_rds(${rString(moo)})
-
-    pca_args <- list(
-        moo_counts = moo,
-        count_type = ${rString(args.count_type)},
-        sub_count_type = sub_count_type,
-        feature_id_colname = feature_id_colname,
-        sample_id_colname = sample_id_colname,
-        samples_to_rename = samples_to_rename,
-        group_colname = ${rString(args.group_colname)},
-        label_colname = if (${rString(args.label_colname)} == "null") NULL else ${rString(args.label_colname)},
-        principal_components = principal_components,
-        point_size = ${rScalar(args.point_size)},
-        label_font_size = ${rScalar(args.label_font_size)},
-        color_values = color_values,
-        plot_title = ${rString(args.plot_title)},
-        plot_filename = "${prefix}.html",
-        log_transform = ${rScalar(args.log_transform)},
-        log_transform_pseudocount = ${rScalar(args.log_transform_pseudocount)},
-        log_transform_base = ${rString(args.log_transform_base)}
-    )
-    do.call(plot_pca_3d, pca_args)
+    Rscript - mosuite_args.json <<'RSCRIPT'
+    ${template('plot_pca_3d.R').text.indent(4)}
     RSCRIPT
     """
 
