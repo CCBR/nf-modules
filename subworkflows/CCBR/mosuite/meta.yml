@@ -36,7 +36,8 @@ input:
       type: map
       description:
         "Optional named arguments by module subtool, for example [plotexprheatmap: [image_width:
-        12]]. Pass [:] to use defaults."
+        12]]. Pass [:] to use defaults. Unknown subtools are rejected. The exportproperties module
+        does not take options."
 output:
   - create_moo:
       type: file

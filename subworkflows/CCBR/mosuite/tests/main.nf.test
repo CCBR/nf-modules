@@ -22,6 +22,23 @@ nextflow_workflow {
     tag "mosuite/plotvenndiagram"
     tag "mosuite/exportproperties"
 
+    test("rejects unknown module options") {
+        when {
+            workflow {
+                """
+                input[0] = channel.empty()
+                input[1] = [group_colname: 'Group', batch_colname: 'Batch', contrasts: 'B-A']
+                input[2] = [normalize_counts: [group_colname: 'Treatment']]
+                """
+            }
+        }
+
+        then {
+            assert !workflow.success
+            assert workflow.stdout.any { it.contains("Unknown MOSUITE option modules: normalize_counts") }
+        }
+    }
+
     ["training counts", "training counts - stub"].each { name ->
         test(name) {
             if (name.endsWith(" - stub")) {

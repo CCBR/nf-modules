@@ -55,6 +55,10 @@ workflow MOSUITE {
         plotvolcanosummary: [:],
         plotvenndiagram: [:],
     ]
+    def unknownModules = options.keySet() - defaults.keySet()
+    if (unknownModules) {
+        error "Unknown MOSUITE option modules: ${unknownModules.join(', ')}"
+    }
 
     MOSUITE_CREATEDATASET(ch_input, defaults.createdataset + (options.createdataset ?: [:]))
     MOSUITE_CLEANRAWCOUNTS(MOSUITE_CREATEDATASET.out.moo, defaults.cleanrawcounts + (options.cleanrawcounts ?: [:]))
