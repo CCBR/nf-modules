@@ -1,6 +1,63 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Plot the expression heatmap",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--count_type", nargs = "?", default = "norm")
+parser$add_argument("--sub_count_type", nargs = "?", default = "voom")
+parser$add_argument("--group_colname", nargs = "?", default = "Group")
+parser$add_argument("--label_colname", nargs = "?", default = "Label")
+parser$add_argument("--samples_to_include", nargs = "?")
+parser$add_argument("--color_values", nargs = "?")
+parser$add_argument("--include_all_genes", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--filter_top_genes_by_variance", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--top_genes_by_variance_to_include", type = "integer", nargs = "?", default = 500)
+parser$add_argument("--specific_genes_to_include_in_heatmap", nargs = "?", default = "None")
+parser$add_argument("--cluster_genes", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--gene_distance_metric", nargs = "?", default = "correlation")
+parser$add_argument("--gene_clustering_method", nargs = "?", default = "average")
+parser$add_argument("--display_gene_dendrograms", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--display_gene_names", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--center_and_rescale_expression", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--cluster_samples", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--arrange_sample_columns", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--order_by_gene_expression", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--gene_to_order_columns", nargs = "?", default = " ")
+parser$add_argument("--gene_expression_order", nargs = "?", default = "low_to_high")
+parser$add_argument("--smpl_distance_metric", nargs = "?", default = "correlation")
+parser$add_argument("--smpl_clustering_method", nargs = "?", default = "average")
+parser$add_argument("--display_smpl_dendrograms", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--reorder_dendrogram", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--reorder_dendrogram_order", nargs = "?")
+parser$add_argument("--display_sample_names", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--group_columns", nargs = "?")
+parser$add_argument("--assign_group_colors", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--assign_color_to_sample_groups", nargs = "?")
+parser$add_argument("--group_colors", nargs = "?", default = "#5954d6,#e1562c,#b80058,#00c6f8,#d163e6,#00a76c,#ff9287,#008cf9,#006e00,#796880,#FFA500,#878500")
+parser$add_argument("--heatmap_color_scheme", nargs = "?", default = "Default")
+parser$add_argument("--autoscale_heatmap_color", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--set_min_heatmap_color", type = "double", nargs = "?", default = -2)
+parser$add_argument("--set_max_heatmap_color", type = "double", nargs = "?", default = 2)
+parser$add_argument("--aspect_ratio", nargs = "?", default = "Auto")
+parser$add_argument("--legend_font_size", type = "double", nargs = "?", default = 10)
+parser$add_argument("--gene_name_font_size", type = "double", nargs = "?", default = 4)
+parser$add_argument("--sample_name_font_size", type = "double", nargs = "?", default = 8)
+parser$add_argument("--display_numbers", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--image_width", type = "double", nargs = "?", default = 10)
+parser$add_argument("--image_height", type = "double", nargs = "?", default = 10)
+parser$add_argument("--dpi", type = "integer", nargs = "?", default = 300)
+parser$add_argument("--prefix", nargs = "?", default = "moo_plot_expr_heatmap")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

@@ -1,6 +1,40 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Filter differential analysis results",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--significance_column", nargs = "?", default = "adjpval")
+parser$add_argument("--significance_cutoff", type = "double", nargs = "?", default = 0.05)
+parser$add_argument("--change_column", nargs = "?", default = "logFC")
+parser$add_argument("--change_cutoff", type = "double", nargs = "?", default = 1)
+parser$add_argument("--filtering_mode", nargs = "?", default = "any")
+parser$add_argument("--include_estimates", nargs = "?", default = "FC,logFC,tstat,pval,adjpval")
+parser$add_argument("--round_estimates", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--rounding_decimal_for_percent_cells", type = "integer", nargs = "?", default = 0)
+parser$add_argument("--contrast_filter", nargs = "?", default = "none")
+parser$add_argument("--contrasts", nargs = "?")
+parser$add_argument("--groups", nargs = "?")
+parser$add_argument("--groups_filter", nargs = "?", default = "none")
+parser$add_argument("--label_font_size", type = "double", nargs = "?", default = 6)
+parser$add_argument("--label_distance", type = "double", nargs = "?", default = 1)
+parser$add_argument("--y_axis_expansion", type = "double", nargs = "?", default = 0.08)
+parser$add_argument("--fill_colors", nargs = "?", default = "steelblue1,whitesmoke")
+parser$add_argument("--pie_chart_in_3d", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--bar_width", type = "double", nargs = "?", default = 0.4)
+parser$add_argument("--draw_bar_border", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--plot_type", nargs = "?", default = "bar")
+parser$add_argument("--plot_titles_fontsize", type = "double", nargs = "?", default = 12)
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--prefix", nargs = "?", default = "moo_filter_diff")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

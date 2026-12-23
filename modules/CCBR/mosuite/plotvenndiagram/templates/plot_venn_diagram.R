@@ -1,6 +1,44 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Plot the Venn diagram of significant features",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--contrasts_colname", nargs = "?", default = "Contrast")
+parser$add_argument("--select_contrasts", nargs = "?")
+parser$add_argument("--plot_type", nargs = "?", default = "Venn diagram")
+parser$add_argument("--intersection_ids", nargs = "?")
+parser$add_argument("--venn_force_unique", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--venn_numbers_format", nargs = "?", default = "raw")
+parser$add_argument("--venn_significant_digits", type = "integer", nargs = "?", default = 2)
+parser$add_argument("--venn_fill_colors", nargs = "?", default = "darkgoldenrod2,darkolivegreen2,mediumpurple3,darkorange2,lightgreen")
+parser$add_argument("--venn_fill_transparency", type = "double", nargs = "?", default = 0.2)
+parser$add_argument("--venn_border_colors", nargs = "?", default = "fill colors")
+parser$add_argument("--venn_font_size_for_category_names", type = "double", nargs = "?", default = 3)
+parser$add_argument("--venn_category_names_distance", nargs = "?")
+parser$add_argument("--venn_category_names_position", nargs = "?")
+parser$add_argument("--venn_font_size_for_counts", type = "double", nargs = "?", default = 6)
+parser$add_argument("--venn_outer_margin", type = "double", nargs = "?", default = 0)
+parser$add_argument("--intersections_order", nargs = "?", default = "degree")
+parser$add_argument("--display_empty_intersections", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--intersection_bar_color", nargs = "?", default = "steelblue4")
+parser$add_argument("--intersection_point_size", type = "double", nargs = "?", default = 2.2)
+parser$add_argument("--intersection_line_width", type = "double", nargs = "?", default = 0.7)
+parser$add_argument("--table_font_size", type = "double", nargs = "?", default = 0.7)
+parser$add_argument("--table_content", nargs = "?", default = "all intersections")
+parser$add_argument("--image_width", type = "integer", nargs = "?", default = 4000)
+parser$add_argument("--image_height", type = "integer", nargs = "?", default = 3000)
+parser$add_argument("--dpi", type = "integer", nargs = "?", default = 300)
+parser$add_argument("--prefix", nargs = "?", default = "venn_diagram")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

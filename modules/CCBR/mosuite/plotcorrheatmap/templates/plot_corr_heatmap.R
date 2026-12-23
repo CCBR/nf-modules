@@ -2,7 +2,29 @@
 
 library(MOSuite)
 
-args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Plot the sample correlation heatmap",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--count_type", nargs = "?", default = "norm")
+parser$add_argument("--sub_count_type", nargs = "?", default = "voom")
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--group_colname", nargs = "?", default = "Group")
+parser$add_argument("--label_colname", nargs = "?", default = "Label")
+parser$add_argument("--color_values", nargs = "?")
+parser$add_argument("--image_width", type = "double", nargs = "?", default = 10)
+parser$add_argument("--image_height", type = "double", nargs = "?", default = 10)
+parser$add_argument("--dpi", type = "integer", nargs = "?", default = 300)
+parser$add_argument("--prefix", nargs = "?", default = "corr_heatmap")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 moo <- readr::read_rds(args[["moo"]])
 sample_col <- args[["sample_id_colname"]]
 if (is.null(sample_col) || identical(sample_col, "null")) {

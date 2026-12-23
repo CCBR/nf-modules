@@ -1,6 +1,48 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Filter feature counts",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--group_colname", nargs = "?", default = "Group")
+parser$add_argument("--label_colname", nargs = "?", default = "Label")
+parser$add_argument("--minimum_count_value_to_be_considered_nonzero", type = "integer", nargs = "?", default = 8)
+parser$add_argument("--minimum_number_of_samples_with_nonzero_counts_in_total", type = "integer", nargs = "?", default = 2)
+parser$add_argument("--minimum_number_of_samples_with_nonzero_counts_in_a_group", type = "integer", nargs = "?", default = 2)
+parser$add_argument("--use_cpm_counts_to_filter", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--use_group_based_filtering", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--count_type", nargs = "?", default = "clean")
+parser$add_argument("--samples_to_include", nargs = "?")
+parser$add_argument("--samples_to_rename", nargs = "?", default = "")
+parser$add_argument("--colors_for_plots", nargs = "?")
+parser$add_argument("--interactive_plots", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--add_label_to_pca", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--principal_component_on_x_axis", type = "integer", nargs = "?", default = 1)
+parser$add_argument("--principal_component_on_y_axis", type = "integer", nargs = "?", default = 2)
+parser$add_argument("--legend_position_for_pca", nargs = "?", default = "top")
+parser$add_argument("--point_size_for_pca", type = "double", nargs = "?", default = 5)
+parser$add_argument("--label_font_size", type = "double", nargs = "?", default = 3)
+parser$add_argument("--label_offset_x_", type = "double", nargs = "?", default = 2)
+parser$add_argument("--label_offset_y_", type = "double", nargs = "?", default = 2)
+parser$add_argument("--color_histogram_by_group", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--set_min_max_for_x_axis_for_histogram", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--minimum_for_x_axis_for_histogram", type = "double", nargs = "?", default = -1)
+parser$add_argument("--maximum_for_x_axis_for_histogram", type = "double", nargs = "?", default = 1)
+parser$add_argument("--legend_position_for_histogram", nargs = "?", default = "top")
+parser$add_argument("--legend_font_size_for_histogram", type = "double", nargs = "?")
+parser$add_argument("--number_of_histogram_legend_columns", type = "integer", nargs = "?", default = 6)
+parser$add_argument("--plot_corr_matrix_heatmap", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--prefix", nargs = "?", default = "moo_filter")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

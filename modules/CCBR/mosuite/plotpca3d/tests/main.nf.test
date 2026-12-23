@@ -65,7 +65,7 @@ nextflow_process {
                 process {
                     """
                     input[0] = MOSUITE_NORMALIZECOUNTS.out.moo
-                    input[1] = [group_colname: 'Group', label_colname: null]
+                    input[1] = [group_colname: 'Group', label_colname: null, plot_title: "Group A's PCA #1"]
                     """
                 }
             }

@@ -1,6 +1,29 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Run differential count analysis",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--covariates_colnames", nargs = "?")
+parser$add_argument("--contrast_colname", nargs = "?", default = "Group")
+parser$add_argument("--contrasts", nargs = "?")
+parser$add_argument("--input_in_log_counts", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--return_mean_and_sd", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--voom_normalization_method", nargs = "?", default = "quantile")
+parser$add_argument("--count_type", nargs = "?", default = "filt")
+parser$add_argument("--sub_count_type", nargs = "?")
+parser$add_argument("--samples_to_include", nargs = "?")
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--prefix", nargs = "?", default = "moo_diff")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

@@ -1,6 +1,33 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Plot PCA in three dimensions",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--count_type", nargs = "?", default = "filt")
+parser$add_argument("--sub_count_type", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--samples_to_rename", nargs = "?", default = "")
+parser$add_argument("--group_colname", nargs = "?", default = "Group")
+parser$add_argument("--label_colname", nargs = "?", default = "Label")
+parser$add_argument("--principal_components", nargs = "?", default = "1,2,3")
+parser$add_argument("--point_size", type = "integer", nargs = "?", default = 8)
+parser$add_argument("--label_font_size", type = "integer", nargs = "?", default = 24)
+parser$add_argument("--color_values", nargs = "?", default = "#5954d6,#e1562c,#b80058,#00c6f8,#d163e6,#00a76c,#ff9287,#008cf9,#006e00,#796880,#FFA500,#878500")
+parser$add_argument("--plot_title", nargs = "?", default = "PCA 3D")
+parser$add_argument("--log_transform", type = "logical", nargs = "?", default = FALSE)
+parser$add_argument("--log_transform_pseudocount", type = "double", nargs = "?", default = 0.5)
+parser$add_argument("--log_transform_base", nargs = "?", default = "ln")
+parser$add_argument("--prefix", nargs = "?", default = "pca_3D")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

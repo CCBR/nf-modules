@@ -1,6 +1,28 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Clean raw counts in a MOSuite dataset",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--moo",
+  required = TRUE,
+  help = "Input MOSuite dataset RDS"
+)
+parser$add_argument("--aggregate_rows_with_duplicate_gene_names", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--cleanup_column_names", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--split_gene_name", type = "logical", nargs = "?", default = TRUE)
+parser$add_argument("--gene_name_column_to_use_for_collapsing_duplicates", nargs = "?", default = "")
+parser$add_argument("--count_type", nargs = "?", default = "raw")
+parser$add_argument("--samples_to_rename", nargs = "?", default = "")
+parser$add_argument("--group_colname", nargs = "?", default = "")
+parser$add_argument("--colors_for_plots", nargs = "?")
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--prefix", nargs = "?", default = "moo_clean")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }

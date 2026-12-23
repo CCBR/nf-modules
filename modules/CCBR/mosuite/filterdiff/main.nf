@@ -1,5 +1,3 @@
-import groovy.json.JsonOutput
-
 process MOSUITE_FILTERDIFF {
     tag "$meta.id"
     label 'process_low'
@@ -69,12 +67,11 @@ process MOSUITE_FILTERDIFF {
         moo: moo.toString(),
         prefix: prefix,
     ]
+    def cliArgs = scriptArgs.collect { name, value ->
+        value == null ? "--${name}" : "--${name}='${value.toString().replace("'", "'\"'\"'")}'"
+    }.join(' ')
     """
-    cat <<'MOSUITE_ARGS' > mosuite_args.json
-    ${JsonOutput.toJson(scriptArgs)}
-    MOSUITE_ARGS
-
-    Rscript - mosuite_args.json <<'RSCRIPT'
+    Rscript - ${cliArgs} <<'RSCRIPT'
     ${template('filter_diff.R').text.indent(4)}
     RSCRIPT
     """

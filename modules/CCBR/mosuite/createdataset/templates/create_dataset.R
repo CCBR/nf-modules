@@ -1,6 +1,23 @@
 #!/usr/bin/env Rscript
 
-r_args <- jsonlite::read_json(commandArgs(trailingOnly = TRUE)[[1]])
+parser <- argparse::ArgumentParser(
+  description = "Create a MOSuite dataset from sample metadata and counts",
+  allow_abbrev = FALSE
+)
+parser$add_argument(
+  "--samplesheet",
+  required = TRUE,
+  help = "Sample metadata table"
+)
+parser$add_argument("--counts", required = TRUE, help = "Raw counts table")
+parser$add_argument("--count_type", nargs = "?", default = "raw")
+parser$add_argument("--delim", nargs = "?")
+parser$add_argument("--sample_id_colname", nargs = "?")
+parser$add_argument("--feature_id_colname", nargs = "?")
+parser$add_argument("--prefix", nargs = "?", default = "moo")
+# argparse embeds each argument in a single-quoted Python string.
+argv <- encodeString(commandArgs(trailingOnly = TRUE), quote = "'")
+r_args <- parser$parse_args(substr(argv, 2L, nchar(argv) - 1L))
 r_string <- function(value) {
   if (is.null(value)) "null" else as.character(value)
 }
