@@ -34,6 +34,11 @@ nextflow_process {
         )
     '''
 
+    def emptySicerInput = '''
+        def empty = java.nio.file.Files.createTempFile(workflow.workDir, 'empty-sicer-', '.txt')
+        input[0] = Channel.of([[id: 'empty'], file(empty, checkIfExists: true)])
+    '''
+
     test("converts MACS2, SICER2, diffReps, and generic RECAP reports") {
         when {
             process { reportInput }
@@ -74,4 +79,16 @@ nextflow_process {
             ]).match()
         }
     }
+
+    test("accepts an empty SICER2 report") {
+        when {
+            process { emptySicerInput }
+        }
+        then {
+            assert process.success
+            def (_, peaks) = process.out.peaks[0]
+            assert path(peaks).size() == 0
+        }
+    }
+
 }

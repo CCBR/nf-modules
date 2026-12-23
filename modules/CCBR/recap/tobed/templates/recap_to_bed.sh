@@ -38,7 +38,7 @@ def main(input_filename, output_filename):
     with open(input_filename, newline="") as infile:
         lines = [line for line in infile if line.strip() and not line.startswith("#")]
         first = lines[0].split("\\t") if lines else []
-        headerless = len(first) > 1 and first[1].strip().isdigit()
+        headerless = not lines or (len(first) > 1 and first[1].strip().isdigit())
         rows = csv.DictReader(
             lines, fieldnames=SICER_COLUMNS if headerless else None, delimiter="\\t"
         )
