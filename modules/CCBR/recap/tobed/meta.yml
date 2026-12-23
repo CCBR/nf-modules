@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_tobed"
+description: Convert MACS2 RECAP peak tables to BED5 with zero-based coordinates and -log10(RECAP p-value) scores.
+keywords:
+  - RECAP
+  - bed
+  - ChIP-seq
+tools:
+  - RECAP:
+      description: RE-CAlibration of P-values from ChIP-seq peak calling.
+      homepage: "https://github.com/CCBR/RECAP"
+      documentation: "https://github.com/CCBR/RECAP"
+      tool_dev_url: "https://github.com/CCBR/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - report:
+        type: file
+        description: MACS2 peak table containing chr, start, end, name, and RECAP columns
+        pattern: "*.xls"
+output:
+  peaks:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "${task.ext.prefix ?: report.baseName}.bed":
+          type: file
+          description: |
+            BED5 peaks with zero-based coordinates and a -log10(RECAP p-value) score.
+            Zero p-values are floored to the smallest positive normal float.
+          pattern: "*.bed"
+  versions_python:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - python:
+          type: string
+          description: Name of the tool
+      - 'python3 --version | sed "s/^Python //"':
+          type: eval
+          description: Expression that returns the Python version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - python:
+          type: string
+          description: Name of the tool
+      - 'python3 --version | sed "s/^Python //"':
+          type: eval
+          description: Expression that returns the Python version
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

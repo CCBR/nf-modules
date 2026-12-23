@@ -1,0 +1,54 @@
+nextflow_process {
+
+    name "Test Process RECAP_TOBED"
+    script "../main.nf"
+    process "RECAP_TOBED"
+    tag "modules"
+    tag "modules_CCBR"
+    tag "recap"
+    tag "recap/tobed"
+
+    def reportInput = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-report-')
+        def report = fixture.resolve('peaks.xls').toFile()
+        report.text = '# RECAP report\\n\\n' +
+            'chr\\tstart\\tend\\tname\\tRECAP\\tBH(RECAP)\\n' +
+            'chr1\\t1\\t50\\tpeak1\\t0.01\\t0.02\\n' +
+            'chr1\\t101\\t150\\tpeak2\\t0\\t0\\n' +
+            'chr2\\t201\\t250\\tpeak3\\t1\\t1\\n'
+        input[0] = Channel.of([[id: 'test'], file(report, checkIfExists: true)])
+    '''
+
+    test("converts RECAP reports including zero and unit p-values") {
+        when {
+            process { reportInput }
+        }
+        then {
+            assert process.success
+            assert process.out.peaks.size() == 1
+            def (meta, bed) = process.out.peaks[0]
+            assert meta == [id: 'test']
+            def rows = path(bed).readLines().collect { it.split('\t').toList() }
+            assert rows.collect { it.take(4) } == [
+                ['chr1', '0', '50', 'peak1'],
+                ['chr1', '100', '150', 'peak2'],
+                ['chr2', '200', '250', 'peak3']
+            ]
+            assert rows[0][4].toDouble() == 2.0
+            assert Math.abs(rows[1][4].toDouble() + Math.log10(Double.MIN_NORMAL)) < 1e-10
+            assert rows[2][4].toDouble() == 0.0
+            assert snapshot(process.out.peaks).match()
+        }
+    }
+
+    test("stub creates a BED file") {
+        options "-stub-run"
+        when {
+            process { reportInput }
+        }
+        then {
+            assert process.success
+            assert snapshot(process.out.peaks).match()
+        }
+    }
+}

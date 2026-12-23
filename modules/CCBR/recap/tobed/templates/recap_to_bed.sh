@@ -1,4 +1,5 @@
-#!/usr/bin/env python3
+#!/bin/bash
+python3 - <<'PY'
 import csv
 import math
 import sys
@@ -32,4 +33,5 @@ def main(input_filename, output_filename):
 
 
 if __name__ == "__main__":
-    main("${report}", "${report.baseName}.bed")
+    main("${report}", "${task.ext.prefix ?: report.baseName}.bed")
+PY

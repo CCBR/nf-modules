@@ -7,6 +7,7 @@ keywords:
   - tagAlign
 components:
   - recap/macs
+  - recap/tobed
 input:
   - ch_tagalign:
       type: file

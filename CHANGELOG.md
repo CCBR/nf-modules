@@ -2,6 +2,8 @@
 
 - Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads. (#49, @kelly-sovacool)
 - Add the `RECAP` subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads. (#49, @kelly-sovacool)
+- Update `RECAP_MACS` to use the RECAP `0.3.3` container. (#49, @kelly-sovacool)
+- Add `recap/tobed` as a reusable module for converting RECAP peak tables to BED5. (#49, @kelly-sovacool)
 
 ## nf-modules 0.2.0
 

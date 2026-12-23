@@ -1,0 +1,36 @@
+{
+    "converts RECAP reports including zero and unit p-values": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "peaks.bed:md5,ccf497fbb5b954bdbd2e5bc25d9c361e"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-23T13:18:23.823479131",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "stub creates a BED file": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "peaks.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-23T13:17:06.267905778",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

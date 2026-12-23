@@ -8,6 +8,7 @@ nextflow_workflow {
     tag "subworkflows_CCBR"
     tag "subworkflows/recap"
     tag "recap/macs"
+    tag "recap/tobed"
     test("emits recalibrated peaks in the BED5 format used by MSPC") {
 
         when {
