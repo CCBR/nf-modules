@@ -7,6 +7,11 @@ import sys
 CHROM_COLUMNS = ("chr", "chrom", "Chrom", "chromosome", "seqnames")
 START_COLUMNS = ("start", "Start", "chromStart")
 END_COLUMNS = ("end", "End", "chromEnd")
+# SICER2 summaries have no header row, so RECAP.pl --header 0 output has none either.
+SICER_COLUMNS = (
+    "chrom", "start", "end", "ChIP_island_read_count", "CONTROL_island_read_count",
+    "p_value", "fold_change", "FDR", "RECAP", "BH(RECAP)",
+)
 
 
 def pick(columns, candidates, input_filename):
@@ -31,9 +36,11 @@ def detect_format(columns):
 
 def main(input_filename, output_filename):
     with open(input_filename, newline="") as infile:
+        lines = [line for line in infile if line.strip() and not line.startswith("#")]
+        first = lines[0].split("\\t") if lines else []
+        headerless = len(first) > 1 and first[1].strip().isdigit()
         rows = csv.DictReader(
-            (line for line in infile if line.strip() and not line.startswith("#")),
-            delimiter="\\t",
+            lines, fieldnames=SICER_COLUMNS if headerless else None, delimiter="\\t"
         )
         columns = rows.fieldnames or []
         if "RECAP" not in columns:

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "recap_sicer"
-description: Call ChIP-seq islands with SICER2 and recalibrate their p-values with RECAP. Configure re-mixing with `ext.args` (default `-m unequal -b 1 -s 20241211`) and SICER2 with `ext.args2` (default `-w 200 -g 600`; `-fdr 1` is always used).
+description: Call ChIP-seq islands with SICER2 and recalibrate their p-values with RECAP. Runs `RECAP_SICER.sh`; set its options with `ext.args` (default `-b 1 -e 0 -w 200 -g 600 -s 20241211`).
 keywords:
   - RECAP
   - SICER2
@@ -44,7 +44,7 @@ output:
           description: Groovy map containing sample information
       - "${task.ext.prefix ?: meta.id}/SICER_RECAP/*-islands-summary":
           type: file
-          description: SICER2 islands summary with a header row and RECAP and BH(RECAP) columns appended
+          description: Headerless SICER2 islands summary with RECAP and BH(RECAP) columns appended
           pattern: "*-islands-summary"
   versions_sicer2:
     - - ${task.process}:

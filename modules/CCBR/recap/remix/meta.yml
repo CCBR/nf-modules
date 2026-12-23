@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "recap_remix"
-description: Re-mix ChIP-seq treatment and control reads with RECAP for bootstrapped p-value recalibration with any peak caller. Configure the re-mix method, bootstrap count, and seed with `ext.args` (default `-m unequal -b 1 -s 20241211`); each bootstrap uses seed + index - 1.
+description: Re-mix ChIP-seq treatment and control reads with RECAP for bootstrapped p-value recalibration with any peak caller. Configure the re-mix method, bootstrap count, and seed with `ext.args` (default `-m unequal -b 1 -s 20241211`).
 keywords:
   - RECAP
   - bootstrap

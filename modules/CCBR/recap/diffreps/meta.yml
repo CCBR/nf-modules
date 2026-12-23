@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
 name: "recap_diffreps"
-description: Call enriched ChIP-seq sites with diffReps and recalibrate their p-values with RECAP. Configure re-mixing with `ext.args` (default `-m unequal -b 1 -s 20241211`) and diffReps with `ext.args2` (default `-meth gt --mode n --nohs --noanno --nsd 20`; `--pval 1` is always used).
+description: Call enriched ChIP-seq sites with diffReps and recalibrate their p-values with RECAP. Runs `RECAP_diffReps.sh`; set its options with `ext.args` (default `-b 1 -e 33 -s 20241211`, where `-e` is the number of diffReps header lines).
 keywords:
   - RECAP
   - diffReps

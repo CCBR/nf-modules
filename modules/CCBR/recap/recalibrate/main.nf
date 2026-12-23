@@ -4,7 +4,7 @@ process RECAP_RECALIBRATE {
     container 'nciccbr/recap:v0.4.0'
 
     input:
-    tuple val(meta), path(original, stageAs: 'original/*'), path(remix, stageAs: 'remix/*')
+    tuple val(meta), path(original, stageAs: 'original/*'), path(remix, stageAs: 'remix/remix.bootstrap_?')
 
     output:
     tuple val(meta), path("${task.ext.prefix ?: "${original.baseName}.RECAP"}.${original.extension ?: 'txt'}"), emit: recap
@@ -16,29 +16,19 @@ process RECAP_RECALIBRATE {
     script:
     def args = task.ext.args ?: ''
     def prefix = task.ext.prefix ?: "${original.baseName}.RECAP"
-    def header_match = args =~ /--header[ =]+(\d+)/
-    if (!header_match.find() || !(args =~ /--pvalCol/) || !(args =~ /--delim/) || !(args =~ /--software/)) {
+    def bootstrap = remix instanceof List ? remix.size() : 1
+    if (!(args =~ /--header/) || !(args =~ /--pvalCol/) || !(args =~ /--delim/) || !(args =~ /--software/)) {
         error "RECAP_RECALIBRATE requires --header, --pvalCol, --delim, and --software in task.ext.args"
     }
-    def header = header_match.group(1)
     """
-    # RECAP.pl over-weights earlier bootstraps when given several files, so pool all re-mixed tables into one.
-    mkdir -p pooled
-    {
-        head -n ${header} "${original}"
-        for table in remix/*; do
-            tail -n +\$(( ${header} + 1 )) "\$table"
-        done
-    } > pooled/remix.bootstrap_pooled
-
     RECAP.pl \\
         --dirOrig "\$PWD/original" \\
         --nameOrig "\$(basename "${original}")" \\
-        --dirRemix "\$PWD/pooled" \\
+        --dirRemix "\$PWD/remix" \\
         --nameRemix remix \\
         --dirOutput "\$PWD" \\
         --nameOutput "${prefix}.${original.extension ?: 'txt'}" \\
-        --bootstrap 1 \\
+        --bootstrap ${bootstrap} \\
         ${args}
     """
 

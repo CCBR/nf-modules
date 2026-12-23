@@ -27,7 +27,7 @@ input:
     - remix:
         type: file
         description: |
-          Peak tables called from RECAP re-mixed reads, one per bootstrap, with unique file names.
+          Peak tables called from RECAP re-mixed reads, one per bootstrap.
           Each table must have the same number of header lines as the original table.
         pattern: "*"
 output:

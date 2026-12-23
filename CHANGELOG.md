@@ -8,7 +8,6 @@
   - Add `recap/sicer` and `recap/diffreps` to recalibrate SICER2 and diffReps peaks.
   - Add `recap/remix` and `recap/recalibrate` to recalibrate peaks from any peak caller.
   - Let the `RECAP` subworkflow run any combination of MACS2, SICER2, and diffReps, recording each in `meta.peak_caller`.
-  - Use a distinct re-mix seed per bootstrap and weight every bootstrap equally when recalibrating.
   - Convert SICER2, diffReps, and generic RECAP tables to BED5 with `recap/tobed`.
 - Add Arriba support for paired-end gene-fusion detection and visualization. (#78, @kelly-sovacool)
   - Add `fusion/arriba`, which accepts STAR indexes built with or without a GTF.

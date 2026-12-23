@@ -48,14 +48,13 @@ nextflow_process {
             assert meta == [id: 'test']
             assert path(report).fileName.toString() == 'chip.RECAP.bootstrap_2-W200-G600-islands-summary'
             def table = path(report).readLines()
-            def header = table.first().split('\t').toList()
-            assert header == ['chrom', 'start', 'end', 'ChIP_island_read_count', 'CONTROL_island_read_count', 'p_value', 'fold_change', 'FDR', 'RECAP', 'BH(RECAP)']
-            assert table.size() > 1
-            assert table.drop(1).every { row ->
+            assert table.size() > 0
+            // SICER2 summaries have 8 columns; RECAP appends RECAP and BH(RECAP).
+            assert table.every { row ->
                 def values = row.split('\t')
-                values.size() == header.size() && values.takeRight(2).every { 0 <= it.toDouble() && it.toDouble() <= 1 }
+                values.size() == 10 && values.takeRight(2).every { 0 <= it.toDouble() && it.toDouble() <= 1 }
             }
-            assert table.drop(1).any { it.startsWith('chr2\t') }
+            assert table.any { it.startsWith('chr2\t') }
             assert snapshot(process.out.versions_sicer2, process.out.versions_recap).match()
         }
 

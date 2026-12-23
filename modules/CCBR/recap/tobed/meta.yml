@@ -20,7 +20,7 @@ input:
     - report:
         type: file
         description: |
-          RECAP peak table with a header row and a RECAP column.
+          RECAP peak table with a header row and a RECAP column, or a headerless SICER2 RECAP table.
           MACS2, SICER2, and diffReps tables are detected from their headers and converted to BED coordinates.
           Other tables need chromosome, start, and end columns in BED coordinates, such as chr/chrom, start, and end.
           Peaks are named from a name column when present, otherwise as chrom:start-end.
