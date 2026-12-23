@@ -1,5 +1,6 @@
 ## nf-modules development version
 
+- Allow Cutadapt trimming flags and minimum read length to be configured, capture diagnostics in the log, and publish the version on the `versions` topic without removing `versions.yml`. (#86, @kelly-sovacool)
 - Add RECAP support for recalibrating peak p-values and producing BED5 peaks. (#49, @kelly-sovacool)
   - Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads.
   - Add the `RECAP` subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads.

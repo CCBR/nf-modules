@@ -1,0 +1,82 @@
+nextflow_process {
+
+    name "Test Process CUTADAPT"
+    script "../main.nf"
+    process "CUTADAPT"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "cutadapt"
+
+    test("single-end defaults preserve output naming and minimum length") {
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [id: 'sample_1', single_end: true],
+                    file(params.test_data['sarscov2']['illumina']['test_1_fastq_gz'], checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def log = path(process.out.log[0][1])
+            assert log.text.contains(' -m 20 -o sample_1.trim.fastq.gz ')
+            assert snapshot(
+                process.out.reads,
+                log.fileName.toString(),
+                process.out.versions,
+                process.out.versions_cutadapt
+            ).match()
+        }
+    }
+
+    test("paired-end minimum length and single-end argument override") {
+        config "./nextflow.config"
+
+        when {
+            process {
+                """
+                def reads = ['test_1_fastq_gz', 'test_2_fastq_gz'].collect {
+                    file(params.test_data['sarscov2']['illumina'][it], checkIfExists: true)
+                }
+                input[0] = Channel.of(
+                    [[id: 'paired', single_end: false], reads],
+                    [[id: 'override', single_end: true], reads[0]]
+                )
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def logs = process.out.log.collectEntries { meta, log ->
+                [meta.id, path(log).readLines().find { it.startsWith('Command line parameters:') }]
+            }
+            assert logs.paired.contains(' -m 35:35 -o paired_1.trim.fastq.gz -p paired_2.trim.fastq.gz ')
+            assert logs.override == 'Command line parameters: --cores 2 -m 10 -o override.trim.fastq.gz test_1.fastq.gz'
+        }
+    }
+
+    test("stub preserves output filenames and version channels") {
+        options "-stub-run"
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [id: 'sample_1', single_end: true],
+                    file(params.test_data['sarscov2']['illumina']['test_1_fastq_gz'], checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+    }
+}

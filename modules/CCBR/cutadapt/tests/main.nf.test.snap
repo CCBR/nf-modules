@@ -1,0 +1,98 @@
+{
+    "stub preserves output filenames and version channels": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "sample_1",
+                            "single_end": true
+                        },
+                        "sample_1.trim.fastq.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "sample_1",
+                            "single_end": true
+                        },
+                        "sample_1.cutadapt.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    "versions.yml:md5,78379523422ff45634bcd395663462ee"
+                ],
+                "3": [
+                    [
+                        "CUTADAPT",
+                        "cutadapt",
+                        "1.18"
+                    ]
+                ],
+                "log": [
+                    [
+                        {
+                            "id": "sample_1",
+                            "single_end": true
+                        },
+                        "sample_1.cutadapt.log:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "reads": [
+                    [
+                        {
+                            "id": "sample_1",
+                            "single_end": true
+                        },
+                        "sample_1.trim.fastq.gz:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,78379523422ff45634bcd395663462ee"
+                ],
+                "versions_cutadapt": [
+                    [
+                        "CUTADAPT",
+                        "cutadapt",
+                        "1.18"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T17:23:40.763590515",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "single-end defaults preserve output naming and minimum length": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "sample_1",
+                        "single_end": true
+                    },
+                    "sample_1.trim.fastq.gz:md5,c045439eb1e916cee4e3794031bdaa01"
+                ]
+            ],
+            "sample_1.cutadapt.log",
+            [
+                "versions.yml:md5,78379523422ff45634bcd395663462ee"
+            ],
+            [
+                [
+                    "CUTADAPT",
+                    "cutadapt",
+                    "1.18"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-23T17:22:49.372207119",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}
