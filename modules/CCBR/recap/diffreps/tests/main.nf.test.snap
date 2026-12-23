@@ -1,0 +1,80 @@
+{
+    "synthetic BED reads produce recalibrated diffReps sites": {
+        "content": [
+            [
+                [
+                    "RECAP_DIFFREPS",
+                    "diffreps",
+                    "1.55.6"
+                ]
+            ],
+            [
+                [
+                    "RECAP_DIFFREPS",
+                    "recap",
+                    "1.2.6"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-23T16:13:21.435403531",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "stub creates a RECAP report": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip.RECAP.bootstrap_1.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RECAP_DIFFREPS",
+                        "diffreps",
+                        "1.55.6"
+                    ]
+                ],
+                "2": [
+                    [
+                        "RECAP_DIFFREPS",
+                        "recap",
+                        "1.2.6"
+                    ]
+                ],
+                "recap": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip.RECAP.bootstrap_1.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_diffreps": [
+                    [
+                        "RECAP_DIFFREPS",
+                        "diffreps",
+                        "1.55.6"
+                    ]
+                ],
+                "versions_recap": [
+                    [
+                        "RECAP_DIFFREPS",
+                        "recap",
+                        "1.2.6"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T16:13:27.311241673",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_diffreps"
+description: Call enriched ChIP-seq sites with diffReps and recalibrate their p-values with RECAP. Configure re-mixing with `ext.args` (default `-m unequal -b 1 -s 20241211`) and diffReps with `ext.args2` (default `-meth gt --mode n --nohs --noanno --nsd 20`; `--pval 1` is always used).
+keywords:
+  - RECAP
+  - diffReps
+  - bootstrap
+  - ChIP-seq
+tools:
+  - "RECAP":
+      description: "RE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
+      homepage: "https://github.com/CCBR/RECAP"
+      documentation: "https://github.com/CCBR/RECAP"
+      tool_dev_url: "https://github.com/CCBR/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+  - "diffReps":
+      description: "Detect differential sites from ChIP-seq with biological replicates."
+      homepage: "https://github.com/shenlab-sinai/diffreps"
+      documentation: "https://github.com/shenlab-sinai/diffreps"
+      tool_dev_url: "https://github.com/shenlab-sinai/diffreps"
+      doi: "10.1371/journal.pone.0065598"
+      licence: ["GPL-3.0-or-later"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - chip:
+        type: file
+        description: BED file of ChIP-seq treatment reads
+        pattern: "*.bed"
+    - control:
+        type: file
+        description: BED file of control reads
+        pattern: "*.bed"
+  - chrom_sizes:
+      type: file
+      description: Tab-delimited chromosome sizes file passed to diffReps `--chrlen`
+      pattern: "*.{sizes,txt,tsv}"
+output:
+  recap:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "${task.ext.prefix ?: meta.id}/diffReps_RECAP/*.txt":
+          type: file
+          description: diffReps report of up-regulated sites with RECAP and BH(RECAP) columns appended
+          pattern: "*.txt"
+  versions_diffreps:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - diffreps:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .VERSION" "$(command -v diffReps.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the diffReps version
+  versions_recap:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - diffreps:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .VERSION" "$(command -v diffReps.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the diffReps version
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

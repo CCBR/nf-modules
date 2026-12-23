@@ -1,0 +1,100 @@
+{
+    "re-mixes reads with a distinct seed per bootstrap": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "chip.bootstrap_1.bed:md5,4c9c76ab58d81a7a11bb1f335c873706",
+                            "chip.bootstrap_2.bed:md5,ab10670b71d013f0dbbb7eceb93e0938"
+                        ],
+                        [
+                            "control.bootstrap_1.bed:md5,d8b1f9709572955158c3ed6081cd27d3",
+                            "control.bootstrap_2.bed:md5,0819d3edf2360585b30394ac46e3246d"
+                        ]
+                    ]
+                ],
+                "1": [
+                    [
+                        "RECAP_REMIX",
+                        "recap_remix",
+                        "1.0.2"
+                    ]
+                ],
+                "remix": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        [
+                            "chip.bootstrap_1.bed:md5,4c9c76ab58d81a7a11bb1f335c873706",
+                            "chip.bootstrap_2.bed:md5,ab10670b71d013f0dbbb7eceb93e0938"
+                        ],
+                        [
+                            "control.bootstrap_1.bed:md5,d8b1f9709572955158c3ed6081cd27d3",
+                            "control.bootstrap_2.bed:md5,0819d3edf2360585b30394ac46e3246d"
+                        ]
+                    ]
+                ],
+                "versions_recap": [
+                    [
+                        "RECAP_REMIX",
+                        "recap_remix",
+                        "1.0.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T13:44:16.380803557",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    },
+    "stub creates re-mixed BED files": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "control.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        "RECAP_REMIX",
+                        "recap_remix",
+                        "1.0.2"
+                    ]
+                ],
+                "remix": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "chip.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "control.bootstrap_1.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_recap": [
+                    [
+                        "RECAP_REMIX",
+                        "recap_remix",
+                        "1.0.2"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-23T13:44:20.799221069",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

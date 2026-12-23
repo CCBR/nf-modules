@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_remix"
+description: Re-mix ChIP-seq treatment and control reads with RECAP for bootstrapped p-value recalibration with any peak caller. Configure the re-mix method, bootstrap count, and seed with `ext.args` (default `-m unequal -b 1 -s 20241211`); each bootstrap uses seed + index - 1.
+keywords:
+  - RECAP
+  - bootstrap
+  - re-mix
+  - ChIP-seq
+tools:
+  - "RECAP":
+      description: "RE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
+      homepage: "https://github.com/CCBR/RECAP"
+      documentation: "https://github.com/CCBR/RECAP"
+      tool_dev_url: "https://github.com/CCBR/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - chip:
+        type: file
+        description: BED file of ChIP-seq treatment reads
+        pattern: "*.bed"
+    - control:
+        type: file
+        description: BED file of control reads
+        pattern: "*.bed"
+output:
+  remix:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "re-mix/${chip.baseName}.bootstrap_*.bed":
+          type: file
+          description: Re-mixed treatment reads, one file per bootstrap
+          pattern: "*.bootstrap_*.bed"
+      - "re-mix/${control.baseName}.bootstrap_*.bed":
+          type: file
+          description: Re-mixed control reads, one file per bootstrap
+          pattern: "*.bootstrap_*.bed"
+  versions_recap:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap_remix:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^VERSION=" "$(command -v RECAP_Re-Mix.sh)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP re-mix version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap_remix:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^VERSION=" "$(command -v RECAP_Re-Mix.sh)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP re-mix version
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

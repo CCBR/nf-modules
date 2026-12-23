@@ -1,0 +1,60 @@
+nextflow_process {
+
+    name "Test Process RECAP_REMIX"
+    script "../main.nf"
+    process "RECAP_REMIX"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "recap"
+    tag "recap/remix"
+
+    def bedInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-remix-')
+        def chip = fixture.resolve('chip.bed').toFile()
+        def control = fixture.resolve('control.bed').toFile()
+        chip.text = (1..200).collect { "chr1\\t${it * 100}\\t${it * 100 + 50}\\tchip${it}\\t0\\t+" }.join('\\n') + '\\n'
+        control.text = (1..100).collect { "chr1\\t${it * 100}\\t${it * 100 + 50}\\tcontrol${it}\\t0\\t-" }.join('\\n') + '\\n'
+        input[0] = Channel.of([[id: 'test'], file(chip, checkIfExists: true), file(control, checkIfExists: true)])
+    '''
+
+    test("re-mixes reads with a distinct seed per bootstrap") {
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assert process.success
+            def (meta, chips, controls) = process.out.remix[0]
+            assert meta == [id: 'test']
+            chips = chips.sort { it.toString() }
+            controls = controls.sort { it.toString() }
+            assert chips*.toString()*.tokenize('/')*.last() == ['chip.bootstrap_1.bed', 'chip.bootstrap_2.bed']
+            assert controls*.toString()*.tokenize('/')*.last() == ['control.bootstrap_1.bed', 'control.bootstrap_2.bed']
+            def reads = (0..1).collect { i -> [path(chips[i]).readLines(), path(controls[i]).readLines()] }
+            assert reads.every { chip, control -> chip.size() == 200 && control.size() == 100 }
+            assert reads.every { chip, control -> (chip + control).count { it.contains('\tchip') } == 200 }
+            assert reads[0][0].toSet() != reads[1][0].toSet()
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+    test("stub creates re-mixed BED files") {
+
+        options "-stub"
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}

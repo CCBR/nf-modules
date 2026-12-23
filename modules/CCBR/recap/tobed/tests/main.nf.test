@@ -10,34 +10,52 @@ nextflow_process {
 
     def reportInput = '''
         def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-report-')
-        def report = fixture.resolve('peaks.xls').toFile()
-        report.text = '# RECAP report\\n\\n' +
-            'chr\\tstart\\tend\\tname\\tRECAP\\tBH(RECAP)\\n' +
-            'chr1\\t1\\t50\\tpeak1\\t0.01\\t0.02\\n' +
-            'chr1\\t101\\t150\\tpeak2\\t0\\t0\\n' +
-            'chr2\\t201\\t250\\tpeak3\\t1\\t1\\n'
-        input[0] = Channel.of([[id: 'test'], file(report, checkIfExists: true)])
+        def write = { name, text ->
+            def report = fixture.resolve(name).toFile()
+            report.text = text
+            file(report, checkIfExists: true)
+        }
+        input[0] = Channel.of(
+            [[id: 'macs'], write('macs.xls',
+                '# RECAP report\\n\\n' +
+                'chr\\tstart\\tend\\tlength\\tabs_summit\\t-log10(pvalue)\\tname\\tRECAP\\tBH(RECAP)\\t\\n' +
+                'chr1\\t1\\t50\\t50\\t25\\t3\\tpeak1\\t0.01\\t0.02\\t\\n' +
+                'chr1\\t101\\t150\\t50\\t125\\t9\\tpeak2\\t0\\t0\\t\\n' +
+                'chr2\\t201\\t250\\t50\\t225\\t0\\tpeak3\\t1\\t1\\t\\n')],
+            [[id: 'sicer'], write('sicer-W200-G600-islands-summary',
+                'chrom\\tstart\\tend\\tChIP_island_read_count\\tCONTROL_island_read_count\\tp_value\\tfold_change\\tFDR\\tRECAP\\tBH(RECAP)\\t\\n' +
+                'chr1\\t400\\t599\\t4\\t4\\t1\\t0.55\\t1\\t0.1\\t0.2\\t\\n')],
+            [[id: 'diffreps'], write('diffreps.txt',
+                '# diffReps version\\t1.55.6\\n' +
+                'Chrom\\tStart\\tEnd\\tLength\\tTreatment.cnt\\tControl.cnt\\tEvent\\tlog2FC\\tpval\\tpadj\\tRECAP\\tBH(RECAP)\\t\\n' +
+                'chr2\\t99821\\t100520\\t700\\t60\\t1\\tUp\\t5.91\\t0\\t0\\t0.001\\t0.002\\t\\n')],
+            [[id: 'other'], write('other.tsv',
+                'chrom\\tstart\\tend\\tpvalue\\tRECAP\\tBH(RECAP)\\t\\n' +
+                'chr3\\t10\\t20\\t0.5\\t0.5\\t0.5\\t\\n')]
+        )
     '''
 
-    test("converts RECAP reports including zero and unit p-values") {
+    test("converts MACS2, SICER2, diffReps, and generic RECAP reports") {
         when {
             process { reportInput }
         }
         then {
             assert process.success
-            assert process.out.peaks.size() == 1
-            def (meta, bed) = process.out.peaks[0]
-            assert meta == [id: 'test']
-            def rows = path(bed).readLines().collect { it.split('\t').toList() }
-            assert rows.collect { it.take(4) } == [
+            def bed = process.out.peaks.collectEntries { meta, peaks ->
+                [(meta.id): path(peaks).readLines().collect { it.split('\t').toList() }]
+            }
+            assert bed.macs.collect { it.take(4) } == [
                 ['chr1', '0', '50', 'peak1'],
                 ['chr1', '100', '150', 'peak2'],
                 ['chr2', '200', '250', 'peak3']
             ]
-            assert rows[0][4].toDouble() == 2.0
-            assert Math.abs(rows[1][4].toDouble() + Math.log10(Double.MIN_NORMAL)) < 1e-10
-            assert rows[2][4].toDouble() == 0.0
-            assert snapshot(process.out.peaks).match()
+            assert bed.macs[0][4].toDouble() == 2.0
+            assert Math.abs(bed.macs[1][4].toDouble() + Math.log10(Double.MIN_NORMAL)) < 1e-10
+            assert bed.macs[2][4].toDouble() == 0.0
+            assert bed.sicer == [['chr1', '400', '600', 'chr1:400-600', '1.0']]
+            assert bed.diffreps == [['chr2', '99820', '100520', 'chr2:99820-100520', '3.0']]
+            assert bed.other.collect { it.take(4) } == [['chr3', '10', '20', 'chr3:10-20']]
+            assert snapshot(process.out.peaks.sort { it[0].id }).match()
         }
     }
 
@@ -48,7 +66,7 @@ nextflow_process {
         }
         then {
             assert process.success
-            assert snapshot(process.out.peaks).match()
+            assert snapshot(process.out.peaks.sort { it[0].id }).match()
         }
     }
 }

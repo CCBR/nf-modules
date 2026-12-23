@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_sicer"
+description: Call ChIP-seq islands with SICER2 and recalibrate their p-values with RECAP. Configure re-mixing with `ext.args` (default `-m unequal -b 1 -s 20241211`) and SICER2 with `ext.args2` (default `-w 200 -g 600`; `-fdr 1` is always used).
+keywords:
+  - RECAP
+  - SICER2
+  - bootstrap
+  - ChIP-seq
+tools:
+  - "RECAP":
+      description: "RE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
+      homepage: "https://github.com/CCBR/RECAP"
+      documentation: "https://github.com/CCBR/RECAP"
+      tool_dev_url: "https://github.com/CCBR/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+  - "SICER2":
+      description: "Spatial clustering approach for the identification of ChIP-enriched regions."
+      homepage: "https://zanglab.github.io/SICER2/"
+      documentation: "https://zanglab.github.io/SICER2/"
+      tool_dev_url: "https://github.com/zanglab/SICER2"
+      doi: "10.1093/bioinformatics/btp340"
+      licence: ["MIT"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - chip:
+        type: file
+        description: BED file of ChIP-seq treatment reads
+        pattern: "*.bed"
+    - control:
+        type: file
+        description: BED file of control reads
+        pattern: "*.bed"
+  - species:
+      type: string
+      description: SICER2 built-in species/genome name, such as hg38 or mm10
+output:
+  recap:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "${task.ext.prefix ?: meta.id}/SICER_RECAP/*-islands-summary":
+          type: file
+          description: SICER2 islands summary with a header row and RECAP and BH(RECAP) columns appended
+          pattern: "*-islands-summary"
+  versions_sicer2:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - sicer2:
+          type: string
+          description: Name of the tool
+      - 'python3 -c "from importlib.metadata import version; print(version(''SICER2''))"':
+          type: eval
+          description: Expression that returns the SICER2 version
+  versions_recap:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - sicer2:
+          type: string
+          description: Name of the tool
+      - 'python3 -c "from importlib.metadata import version; print(version(''SICER2''))"':
+          type: eval
+          description: Expression that returns the SICER2 version
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

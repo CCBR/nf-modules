@@ -1,12 +1,17 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "recap"
-description: Recalibrate MACS2 peak p-values from treatment and control tagAlign reads and emit BED5 peaks for benchmarking.
+description: Recalibrate peak p-values from MACS2, SICER2, and/or diffReps with RECAP from treatment and control tagAlign reads, and emit BED5 peaks for benchmarking.
 keywords:
   - RECAP
   - ChIP-seq
   - tagAlign
+  - MACS2
+  - SICER2
+  - diffReps
 components:
   - recap/macs
+  - recap/sicer
+  - recap/diffreps
   - recap/tobed
 input:
   - ch_tagalign:
@@ -15,24 +20,38 @@ input:
         Channel containing paired treatment and control reads in stranded BED (tagAlign) format.
         Structure: [ val(meta), path(treatment), path(control) ]
       pattern: "*.bed"
+  - peak_callers:
+      type: list
+      description: |
+        Peak callers to run with RECAP, as a list or comma-separated string.
+        Choose one or more of: macs, sicer, diffreps.
+  - sicer_species:
+      type: string
+      description: SICER2 built-in species/genome name, such as hg38 or mm10. Required when running sicer.
+  - chrom_sizes:
+      type: file
+      description: Tab-delimited chromosome sizes file for diffReps. Required when running diffreps.
+      pattern: "*.{sizes,txt,tsv}"
 output:
   - recap:
       type: file
       description: |
-        MACS2 peak table with raw and adjusted RECAP p-values.
+        Peak tables from each selected peak caller with raw and adjusted RECAP p-values.
+        meta.peak_caller records the peak caller (macs, sicer, or diffreps).
         Structure: [ val(meta), path(report) ]
-      pattern: "*.xls"
+      pattern: "*"
   - peaks:
       type: file
       description: |
         BED5 peaks with zero-based coordinates and a -log10(RECAP p-value) score for MSPC.
         Zero p-values are floored to the smallest positive normal float before conversion.
+        meta.peak_caller records the peak caller (macs, sicer, or diffreps).
         Structure: [ val(meta), path(peaks) ]
       pattern: "*.bed"
   - versions:
       type: tuple
       description: |
-        MACS2 version, also available on the versions topic.
+        Versions of the selected peak callers and RECAP, also available on the versions topic.
         Structure: [ val(process), val(tool), val(version) ]
 authors:
   - "@kelly-sovacool"

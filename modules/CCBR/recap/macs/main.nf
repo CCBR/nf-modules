@@ -1,7 +1,7 @@
 process RECAP_MACS {
 
     label 'process_single'
-    container 'nciccbr/recap:0.3.3'
+    container 'nciccbr/recap:v0.4.0'
 
     input:
         tuple val(meta), path(chip), path(input)

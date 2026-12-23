@@ -1,0 +1,83 @@
+nextflow_process {
+
+    name "Test Process RECAP_DIFFREPS"
+    script "../main.nf"
+    process "RECAP_DIFFREPS"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "recap"
+    tag "recap/diffreps"
+
+    def bedInputs = '''
+        def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'recap-inputs-')
+        def chip = fixture.resolve('chip.bed').toFile()
+        def control = fixture.resolve('control.bed').toFile()
+        def sizes = fixture.resolve('genome.sizes').toFile()
+        def bedLine = { chr, start, strand ->
+            [chr, start, start + 50, '.', 0, strand].join('\\t')
+        }
+        def background = { writer ->
+            (1..999).each { writer.writeLine(bedLine('chr1', it * 2000, '+')) }
+            (0..199).each { k -> (0..3).each { j -> writer.writeLine(bedLine('chr1', k * 9000 + 500 + j * 10, '-')) } }
+        }
+
+        // diffReps normalization needs sparse background bins plus some shared multi-read bins.
+        chip.withWriter('UTF-8') { writer ->
+            background(writer)
+            (0..29).each { k -> (0..59).each { j -> writer.writeLine(bedLine('chr2', 100000 + k * 20000 + j * 5, j % 2 ? '-' : '+')) } }
+        }
+        control.withWriter('UTF-8') { writer ->
+            background(writer)
+            (1..199).each { writer.writeLine(bedLine('chr2', it * 5000 + 7, '+')) }
+        }
+        sizes.text = 'chr1\\t2000000\\nchr2\\t1000000\\n'
+
+        input[0] = Channel.of([[id: 'test'], file(chip, checkIfExists: true), file(control, checkIfExists: true)])
+        input[1] = file(sizes, checkIfExists: true)
+    '''
+
+    test("synthetic BED reads produce recalibrated diffReps sites") {
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assert process.success
+            def (meta, report) = process.out.recap[0]
+            assert meta == [id: 'test']
+            assert path(report).fileName.toString() == 'chip.RECAP.bootstrap_2.txt'
+            def table = path(report).readLines().findAll { !it.startsWith('#') }
+            def header = table.first().split('\t').toList()
+            assert header.take(3) == ['Chrom', 'Start', 'End']
+            assert header.takeRight(2) == ['RECAP', 'BH(RECAP)']
+            assert table.size() > 1
+            assert table.drop(1).every { row ->
+                def values = row.split('\t')
+                values.size() == header.size() &&
+                    values[header.indexOf('Event')] == 'Up' &&
+                    values.takeRight(2).every { 0 <= it.toDouble() && it.toDouble() <= 1 }
+            }
+            assert snapshot(process.out.versions_diffreps, process.out.versions_recap).match()
+        }
+
+    }
+
+    test("stub creates a RECAP report") {
+
+        options "-stub"
+
+        when {
+            process { bedInputs }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out).match()
+        }
+
+    }
+
+}

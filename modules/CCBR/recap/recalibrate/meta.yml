@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_recalibrate"
+description: Recalibrate peak p-values from any peak caller with RECAP, using peak tables called on the original and RECAP re-mixed reads. Set `--header`, `--pvalCol`, `--delim`, and `--software` with `ext.args`.
+keywords:
+  - RECAP
+  - p-value
+  - recalibration
+  - peaks
+  - ChIP-seq
+tools:
+  - "RECAP":
+      description: "RE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
+      homepage: "https://github.com/CCBR/RECAP"
+      documentation: "https://github.com/CCBR/RECAP"
+      tool_dev_url: "https://github.com/CCBR/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - original:
+        type: file
+        description: Peak table called from the original treatment and control reads
+        pattern: "*"
+    - remix:
+        type: file
+        description: |
+          Peak tables called from RECAP re-mixed reads, one per bootstrap, with unique file names.
+          Each table must have the same number of header lines as the original table.
+        pattern: "*"
+output:
+  recap:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - '${task.ext.prefix ?: "${original.baseName}.RECAP"}.${original.extension ?: ''txt''}':
+          type: file
+          description: Original peak table with RECAP and BH(RECAP) columns appended
+          pattern: "*"
+  versions_recap:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"
