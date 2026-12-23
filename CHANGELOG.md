@@ -1,9 +1,14 @@
 ## nf-modules development version
 
-- Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads. (#49, @kelly-sovacool)
-- Add the `RECAP` subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads. (#49, @kelly-sovacool)
-- Update `RECAP_MACS` to use the RECAP `0.3.3` container. (#49, @kelly-sovacool)
-- Add `recap/tobed` as a reusable module for converting RECAP peak tables to BED5. (#49, @kelly-sovacool)
+- Add RECAP support for recalibrating peak p-values and producing BED5 peaks. (#49, @kelly-sovacool)
+  - Add the RECAP/MACS module for recalibrating peak p-values from stranded BED reads.
+  - Add the `RECAP` subworkflow to produce recalibrated BED peaks from treatment and control tagAlign reads.
+  - Use the RECAP `0.3.3` container.
+  - Add `recap/tobed` to convert RECAP peak tables to BED5.
+- Add Arriba support for paired-end gene-fusion detection and visualization. (#78, @kelly-sovacool)
+  - Add `fusion/arriba`, which accepts STAR indexes built with or without a GTF.
+  - Add `arriba/visualisation` to plot fusion calls as PDFs.
+  - Add the `arriba` subworkflow to call fusions, sort and index the chimeric BAM, and render fusion plots using RENEE's container.
 
 ## nf-modules 0.2.0
 

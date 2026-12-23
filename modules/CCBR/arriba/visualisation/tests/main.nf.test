@@ -1,0 +1,32 @@
+nextflow_process {
+
+    name "Test Process ARRIBA_VISUALISATION"
+    script "../main.nf"
+    process "ARRIBA_VISUALISATION"
+
+    tag "modules"
+    tag "modules_CCBR"
+    tag "arriba"
+    tag "arriba/visualisation"
+
+    test("renders fusion calls without optional tracks") {
+        when {
+            process {
+                """
+                def ref = 'https://raw.githubusercontent.com/nf-core/test-datasets/06a88a55d6a52ab8faaf6bfd1ac75fef3ed7b2b2/testdata/reference'
+                input[0] = [[id: 'test'], [], [], file("\${ref}/arriba/test_fastqs.arriba.fusions.tsv", checkIfExists: true)]
+                input[1] = [[id: 'genome'], file("\${ref}/ensembl/Homo_sapiens.GRCh38.102.chr4.gtf", checkIfExists: true)]
+                input[2] = [[:], []]
+                input[3] = [[:], []]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert process.out.pdf.size() == 1
+            def pdf = file(process.out.pdf[0][1])
+            assert pdf.withInputStream { new String(it.readNBytes(5), "US-ASCII") } == '%PDF-'
+        }
+    }
+}
