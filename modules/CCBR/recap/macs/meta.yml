@@ -1,0 +1,85 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: "recap_macs"
+description: RE-CAlibration of P-values from ChIP-seq peak calling with macs2
+keywords:
+  - RECAP
+  - macs2
+  - bootstrap
+  - ChIP-seq
+tools:
+  - "RECAP":
+      description: "RE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks."
+      homepage: "https://github.com/theodorejperkins/RECAP"
+      documentation: "https://github.com/theodorejperkins/RECAP"
+      tool_dev_url: "https://github.com/theodorejperkins/RECAP"
+      doi: "10.1093/bioinformatics/btz150"
+      licence: ["MIT"]
+
+input:
+  - - meta:
+        type: map
+        description: Groovy map containing sample information
+    - chip:
+        type: file
+        description: Stranded BED file of ChIP-seq treatment reads
+        pattern: "*.bed"
+    - input:
+        type: file
+        description: Stranded BED file of control reads
+        pattern: "*.bed"
+
+output:
+  recap:
+    - - meta:
+          type: map
+          description: Groovy map containing sample information
+      - "${meta.id}/MACS_RECAP/*.xls":
+          type: file
+          description: MACS2 peak table with RECAP and adjusted RECAP p-values
+          pattern: "*.xls"
+  versions_macs2:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - macs2:
+          type: string
+          description: Name of the tool
+      - 'macs2 --version | sed "s/^macs2 //"':
+          type: eval
+          description: Expression that returns the MACS2 version
+  versions_recap:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - macs2:
+          type: string
+          description: Name of the tool
+      - 'macs2 --version | sed "s/^macs2 //"':
+          type: eval
+          description: Expression that returns the MACS2 version
+    - - ${task.process}:
+          type: string
+          description: Name of the process
+      - recap:
+          type: string
+          description: Name of the tool
+      - 'grep -m1 "^our .version" "$(command -v RECAP.pl)" | tr -dc 0-9.':
+          type: eval
+          description: Expression that returns the RECAP.pl version
+
+authors:
+  - "@kelly-sovacool"
+maintainers:
+  - "@kelly-sovacool"

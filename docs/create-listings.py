@@ -5,6 +5,7 @@ import shutil
 from ruamel.yaml import YAML
 
 yaml = YAML(typ="rt")
+yaml.preserve_quotes = True  # Keep quoted command keys from wrapping as plain scalars.
 yaml_str = YAML(typ=["rt", "string"])
 
 

@@ -1,0 +1,139 @@
+nextflow_workflow {
+
+    name "Test Subworkflow RECAP"
+    script "../main.nf"
+    workflow "RECAP"
+
+    tag "subworkflows"
+    tag "subworkflows_CCBR"
+    tag "subworkflows/recap"
+    tag "recap/macs"
+    tag "recap/sicer"
+    tag "recap/diffreps"
+    tag "recap/tobed"
+    test("macs emits recalibrated peaks in the BED5 format used by MSPC") {
+
+        when {
+            workflow {
+                '''
+                def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'tagalign-')
+                def treatment = fixture.resolve('treatment.TagAlign.dedup.bed').toFile()
+                def control = fixture.resolve('control.TagAlign.dedup.bed').toFile()
+                def bedLine = { chr, start, strand ->
+                    [chr, start, start + 50, '.', 0, strand].join('\\t')
+                }
+
+                treatment.withWriter('UTF-8') { writer ->
+                    (1..150000).each { writer.writeLine(bedLine('chrI', it * 2000, '+')) }
+                }
+                java.nio.file.Files.copy(treatment.toPath(), control.toPath())
+                treatment.withWriterAppend('UTF-8') { writer ->
+                    (1..640).each {
+                        writer.writeLine(bedLine('chrII', it * 2000, '+'))
+                        writer.writeLine(bedLine('chrII', it * 2000 + 100, '-'))
+                    }
+                }
+                control.withWriterAppend('UTF-8') { writer ->
+                    writer.writeLine(bedLine('chrII', 1500000, '+'))
+                }
+                input[0] = Channel.of([
+                    [id: 'test', rep: '1', rep_type: 'bio', motif: 'CTCF'],
+                    file(treatment, checkIfExists: true),
+                    file(control, checkIfExists: true)
+                ])
+                input[1] = ['macs']
+                input[2] = null
+                input[3] = null
+                '''
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert workflow.out.recap.size() == 1
+            assert workflow.out.peaks.size() == 1
+            def (reportMeta, report) = workflow.out.recap[0]
+            def (peakMeta, peaks) = workflow.out.peaks[0]
+            assert peakMeta == reportMeta && peakMeta == [id: 'test', rep: '1', rep_type: 'bio', motif: 'CTCF', peak_caller: 'macs']
+            assert workflow.out.versions.collect { it[1] }.toSet() == ['macs2', 'recap', 'python'] as Set
+
+            def table = path(report).readLines().findAll { it && !it.startsWith('#') }
+            def columns = table.first().split('\t').toList()
+            assert columns.takeRight(2) == ['RECAP', 'BH(RECAP)']
+            assert table.size() > 1
+            def bed = path(peaks).readLines()
+            assert bed.size() == table.size() - 1
+            table.drop(1).eachWithIndex { row, i ->
+                def peak = row.split('\t')
+                def fields = bed[i].split('\t').toList()
+                assert fields.size() == 5
+                assert fields.take(4) == ['chrII', (peak[1].toInteger() - 1).toString(), peak[2], peak[columns.indexOf('name')]]
+                def p = peak[columns.indexOf('RECAP')].toDouble()
+                assert 0 <= p && p <= 1
+                assert Math.abs(fields[4].toDouble() + Math.log10(Math.max(p, Double.MIN_NORMAL))) < 1e-10
+            }
+        }
+    }
+
+    test("sicer and diffreps each emit recalibrated BED5 peaks") {
+
+        when {
+            workflow {
+                '''
+                def fixture = java.nio.file.Files.createTempDirectory(workflow.workDir, 'tagalign-')
+                def treatment = fixture.resolve('treatment.TagAlign.dedup.bed').toFile()
+                def control = fixture.resolve('control.TagAlign.dedup.bed').toFile()
+                def sizes = fixture.resolve('genome.sizes').toFile()
+                def bedLine = { chr, start, strand ->
+                    [chr, start, start + 50, '.', 0, strand].join('\\t')
+                }
+                def background = { writer ->
+                    (1..999).each { writer.writeLine(bedLine('chr1', it * 2000, '+')) }
+                    (0..199).each { k -> (0..3).each { j -> writer.writeLine(bedLine('chr1', k * 9000 + 500 + j * 10, '-')) } }
+                }
+
+                // Shared chr1 background plus treatment-enriched chr2 clusters.
+                treatment.withWriter('UTF-8') { writer ->
+                    background(writer)
+                    (0..29).each { k -> (0..59).each { j -> writer.writeLine(bedLine('chr2', 100000 + k * 20000 + j * 5, j % 2 ? '-' : '+')) } }
+                }
+                control.withWriter('UTF-8') { writer ->
+                    background(writer)
+                    (1..199).each { writer.writeLine(bedLine('chr2', it * 5000 + 7, '+')) }
+                }
+                sizes.text = 'chr1\\t2000000\\nchr2\\t1000000\\n'
+
+                input[0] = Channel.of([
+                    [id: 'test'],
+                    file(treatment, checkIfExists: true),
+                    file(control, checkIfExists: true)
+                ])
+                input[1] = 'sicer,diffreps'
+                input[2] = 'hg38'
+                input[3] = file(sizes, checkIfExists: true)
+                '''
+            }
+        }
+
+        then {
+            assert workflow.success
+            def reports = workflow.out.recap.collectEntries { meta, report -> [(meta.peak_caller): report] }
+            def peaks = workflow.out.peaks.collectEntries { meta, bed -> [(meta.peak_caller): bed] }
+            assert reports.keySet() == ['sicer', 'diffreps'] as Set
+            assert peaks.keySet() == ['sicer', 'diffreps'] as Set
+            assert workflow.out.versions.collect { it[1] }.toSet() == ['sicer2', 'diffreps', 'recap', 'python'] as Set
+
+            peaks.each { caller, bed ->
+                def table = path(reports[caller]).readLines().findAll { it && !it.startsWith('#') }
+                def rows = path(bed).readLines()*.split('\t')*.toList()
+                assert rows.size() > 0
+                assert rows.every { it.size() == 5 && it[1].toInteger() < it[2].toInteger() && it[3] == "${it[0]}:${it[1]}-${it[2]}" }
+                assert rows.any { it[0] == 'chr2' }
+            }
+            def sicer = path(reports.sicer).readLines()[0].split('\t')
+            assert path(peaks.sicer).readLines()[0].split('\t').take(3) == [sicer[0], sicer[1], (sicer[2].toInteger() + 1).toString()]
+            def diffreps = path(reports.diffreps).readLines().findAll { !it.startsWith('#') }[1].split('\t')
+            assert path(peaks.diffreps).readLines()[0].split('\t').take(3) == [diffreps[0], (diffreps[1].toInteger() - 1).toString(), diffreps[2]]
+        }
+    }
+}

@@ -126,7 +126,7 @@ jobs:
         uses: nf-core/setup-nextflow@v3
 
       - name: Lint module ${{ matrix.tags }}
-        run: nf-core modules lint --registry quay.io,community.wave.seqera.io/library,docker.io/nciccbr/ ${{ matrix.tags }}
+        run: nf-core modules lint --registry quay.io,community.wave.seqera.io/library,docker.io/nciccbr/,nciccbr/ ${{ matrix.tags }}
         if: ${{ !startsWith(matrix.tags, 'subworkflows/') }}
 
       - name: Remove substring from matrix.tags
