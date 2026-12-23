@@ -1,22 +1,19 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/subworkflows/yaml-schema.json
 name: "recap"
-description: RE-CAlibration of P-values from ChIP-seq peak calling, by method of RE-sampling reads and re-CAlling Peaks.
+description: Sort and index alignments for RECAP.
 keywords:
   - RECAP
   - ChIP-seq
-## TODO nf-core: Add a list of the modules and/or subworkflows used in the subworkflow
+  - BAM
 components:
   - samtools/sort
-  - samtools/index
-## TODO nf-core: List all of the channels used as input with a description and their structure
 input:
   - ch_bam:
       type: file
       description: |
         The input channel containing the BAM/CRAM/SAM files
         Structure: [ val(meta), path(bam) ]
-      pattern: "*.{bam/cram/sam}"
-## TODO nf-core: List all of the channels used as output with a descriptions and their structure
+      pattern: "*.{bam,cram,sam}"
 output:
   - bam:
       type: file

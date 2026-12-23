@@ -1,5 +1,3 @@
-// TODO nf-core: Once you have added the required tests, please run the following command to build this file:
-// nf-core subworkflows test recap
 nextflow_workflow {
 
     name "Test Subworkflow RECAP"
@@ -9,37 +7,34 @@ nextflow_workflow {
     tag "subworkflows"
     tag "subworkflows_CCBR"
     tag "subworkflows/recap"
-    // TODO nf-core: Add tags for all modules used within this subworkflow. Example:
-    tag "samtools"
     tag "samtools/sort"
-    tag "samtools/index"
-
-
-    // TODO nf-core: Change the test name preferably indicating the test-data and file-format used
-    test("sarscov2 - bam - single_end") {
+    test("emits a sorted BAM and its index on separate channels") {
 
         when {
             workflow {
                 """
-                // TODO nf-core: define inputs of the workflow here. Example:
-                input[0] = [
-                    [ id:'test', single_end:false ], // meta map
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
-                input[1] = [
-                    [ id:'genome' ],
-                    file(params.modules_testdata_base_path + 'genomics/sarscov2/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true),
-                ]
+                input[0] = Channel.of([
+                    [id: 'test'],
+                    file(params.test_data.homo_sapiens.illumina.test_paired_end_name_sorted_bam, checkIfExists: true)
+                ])
                 """
             }
         }
 
         then {
-            assertAll(
-                { assert workflow.success},
-                { assert snapshot(workflow.out).match()}
-                //TODO nf-core: Add all required assertions to verify the test output.
-            )
+            assert workflow.success
+            assert workflow.out.bam.size() == 1
+            assert workflow.out.bai.size() == 1
+            def bam = workflow.out.bam[0]
+            def bai = workflow.out.bai[0]
+            assert bam.size() == 2 && bai.size() == 2
+            assert bam[0].id == 'test' && bai[0] == bam[0]
+            assert bam[1].endsWith('.sorted.bam')
+            assert bai[1] == "${bam[1]}.bai".toString()
+            assert path(bam[1]).toFile().length() > 0
+            assert path(bai[1]).toFile().length() > 0
+            assert workflow.out.csi.isEmpty()
+            assert path(workflow.out.versions[0]).readLines().any { it.contains('samtools:') }
         }
     }
 }
