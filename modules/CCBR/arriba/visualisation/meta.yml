@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/meta-schema.json
+name: arriba_visualisation
+description: Render gene-fusion calls as a PDF with Arriba. Adapted from nf-core/modules.
+keywords:
+  - visualisation
+  - arriba
+  - fusion
+  - RNA-seq
+tools:
+  - arriba:
+      description: Gene fusion detection and visualization for RNA-seq data.
+      homepage: https://github.com/suhrig/arriba
+      documentation: https://arriba.readthedocs.io/en/latest/
+      tool_dev_url: https://github.com/suhrig/arriba
+      doi: 10.1101/gr.257246.119
+      licence: ["MIT"]
+      identifier: biotools:Arriba
+input:
+  - - meta:
+        type: map
+        description: Sample metadata, e.g. `[id:'test', single_end:false]`.
+    - bam:
+        type: file
+        description: Optional coordinate-sorted BAM. Pass an empty list to omit.
+        pattern: "*.bam"
+    - bai:
+        type: file
+        description: Index for the BAM. Pass an empty list if no BAM is supplied.
+        pattern: "*.bai"
+    - fusions:
+        type: file
+        description: Arriba fusion calls.
+        pattern: "*.tsv"
+  - - meta2:
+        type: map
+        description: Reference annotation metadata.
+    - gtf:
+        type: file
+        description: Genome annotation.
+        pattern: "*.gtf"
+  - - meta3:
+        type: map
+        description: Protein-domain reference metadata.
+    - protein_domains:
+        type: file
+        description: Optional protein-domain annotations. Pass an empty list to omit.
+        pattern: "*.gff3"
+  - - meta4:
+        type: map
+        description: Cytoband reference metadata.
+    - cytobands:
+        type: file
+        description: Optional Giemsa staining band coordinates. Pass an empty list to omit.
+        pattern: "*.tsv"
+output:
+  pdf:
+    - - meta:
+          type: map
+          description: Sample metadata.
+      - "*.pdf":
+          type: file
+          description: Gene-fusion plots.
+          pattern: "*.pdf"
+  versions_arriba:
+    - - ${task.process}:
+          type: string
+          description: Process name.
+      - arriba:
+          type: string
+          description: Tool name.
+      - arriba -h | grep "Version:" 2>&1 | sed "s/Version:\s//":
+          type: eval
+          description: Arriba version command.
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name.
+      - arriba:
+          type: string
+          description: Tool name.
+      - arriba -h | grep "Version:" 2>&1 | sed "s/Version:\s//":
+          type: eval
+          description: Arriba version command.
+authors:
+  - "@rannick"
