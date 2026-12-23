@@ -3,6 +3,8 @@ name: "fusion_arriba"
 description: |
   Align paired-end RNA-seq reads to a reference genome using STAR and detect
   gene fusions using Arriba in a single streaming pipeline.
+  Use `ext.args` to override the default STAR flags and `ext.args2` to
+  pass additional arguments to Arriba.
 keywords:
   - alignment
   - fusion detection
@@ -81,24 +83,6 @@ input:
         Arriba blacklist file listing recurrent artifactual fusions to be
         filtered out.
       pattern: "*.tsv.gz"
-  - known_fusions:
-      type: file
-      description: |
-        Arriba known fusions file used to boost sensitivity for previously
-        reported fusions.
-      pattern: "*.tsv.gz"
-  - cytobands:
-      type: file
-      description: |
-        Arriba cytobands file for annotating fusion breakpoints with
-        chromosomal band information.
-      pattern: "*.tsv"
-  - protein_domains:
-      type: file
-      description: |
-        Arriba protein domains GFF3 file used to annotate fusions with
-        affected protein domains.
-      pattern: "*.gff3"
 
 output:
   fusions:
@@ -125,6 +109,16 @@ output:
           pattern: "*.fusions.discarded.tsv"
           ontologies:
             - edam: http://edamontology.org/format_3475 # TSV
+  bam:
+    - - meta:
+          type: map
+          description: Sample metadata
+      - "*.Aligned.out.bam":
+          type: file
+          description: Unsorted STAR BAM streamed to Arriba
+          pattern: "*.Aligned.out.bam"
+          ontologies:
+            - edam: http://edamontology.org/format_2572 # BAM
   log_final:
     - - meta:
           type: map
@@ -172,9 +166,30 @@ output:
       - arriba:
           type: string
           description: The name of the tool
-      - "arriba -h | grep 'Version:' 2>&1 | sed 's/Version:\\s//'":
+      - arriba -h | grep 'Version:' 2>&1 |  sed 's/Version:\s//':
           type: eval
           description: The expression to obtain the version of Arriba
+
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - star:
+          type: string
+          description: The name of the tool
+      - STAR --version | sed "s/STAR_//":
+          type: eval
+          description: The expression to obtain the version of STAR
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - arriba:
+          type: string
+          description: The name of the tool
+      - arriba -h | grep 'Version:' 2>&1 |  sed 's/Version:\s//':
+          type: eval
+          description: The expression to obtain the version of the tool
 
 authors:
   - "@AlecSilver"

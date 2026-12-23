@@ -6,6 +6,7 @@ nextflow_process {
 
     tag "modules"
     tag "modules_CCBR"
+    tag "fusion"
     tag "fusion/arriba"
 
     test("fusion_arriba full - biowulf") {

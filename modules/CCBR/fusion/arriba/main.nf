@@ -8,7 +8,7 @@ process FUSION_ARRIBA {
 
     // TODO nf-core: See section in main README for further information regarding finding and adding container addresses to the section below.
     conda "${moduleDir}/environment.yml"
-    container "nciccbr/ccbr_arriba_2.0.0:v0.0.1"
+    container "docker.io/nciccbr/ccbr_arriba_2.0.0:v0.0.1"
 
     input:
     tuple val(meta), path(reads, stageAs: "input*/*")
@@ -31,7 +31,7 @@ process FUSION_ARRIBA {
     task.ext.when == null || task.ext.when
 
     script:
-    def args_STAR  = task.ext.args_STAR  ?: [
+    def args_STAR  = task.ext.args ?: [
         '--outFilterMultimapNmax 50',
         '--peOverlapNbasesMin 10',
         '--alignSplicedMateMapLminOverLmate 0.5',
@@ -45,7 +45,7 @@ process FUSION_ARRIBA {
         '--chimSegmentReadGapMax 3',
         '--chimMultimapNmax 50'
     ].join(' ')
-    def args_arriba = task.ext.args_arriba ?: ''
+    def args_arriba = task.ext.args2 ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
 
     if (meta.single_end) {
@@ -89,8 +89,8 @@ process FUSION_ARRIBA {
     """
 
     stub:
-    def args = task.ext.args_STAR ?: ''
-    def args2 = task.ext.args_arriba ?: ''
+    def args = task.ext.args ?: ''
+    def args2 = task.ext.args2 ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     if (meta.single_end) {
         error "FUSION_ARRIBA requires paired-end reads, but single-end data was provided for sample: ${meta.id}"
